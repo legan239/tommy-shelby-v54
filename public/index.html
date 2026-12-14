@@ -3,96 +3,114 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tommy Shelby</title>
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0b141a">
+<meta name="theme-color" content="#111b21">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b141a;color:#fff;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
-header{background:#1f2c34;padding:8px;display:flex;align-items:center;gap:8px}
-.back{font-size:24px;color:#fff;background:none;border:0}
-.dp{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#333}
+body{margin:0;background:#0b141a;color:#e9edef;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
+/* HEADER - LIKE YOUR PHOTO - META AI STYLE */
+header{background:#111b21;height:60px;display:flex;align-items:center;padding:0 6px;gap:6px}
+.back{font-size:26px;color:#e9edef;background:none;border:0}
+.dp{width:42px;height:42px;border-radius:50%;overflow:hidden;background:#7c3aed;flex-shrink:0}
 .dp img{width:100%;height:100%;object-fit:cover}
-.hname{flex:1}.hname b{font-size:16px;display:block}.hname span{font-size:12px;color:#a7a18f}
-.dots{font-size:22px;background:none;border:0;color:#fff}
-#chat{flex:1;overflow:auto;padding:12px 10px;background:#0b141a;background-image:url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');background-size:300px}
-.today{text-align:center;margin:8px 0}.today span{background:#1f2c34;color:#ffd279;padding:6px 14px;border-radius:8px;font-size:12px}
-.msg{max-width:82%;padding:8px 10px;margin:6px 0;border-radius:8px;font-size:15px;white-space:pre-wrap;line-height:1.4}
-.you{background:#005c4b;margin-left:auto;border-top-right-radius:0}
+.hname{flex:1}
+.hname b{font-size:18px;font-weight:500}
+.hname b i{color:#53bdeb;font-style:normal;font-size:16px}
+.hname span{font-size:12px;color:#8696a0}
+.hicon{font-size:22px;background:none;border:0;color:#e9edef;padding:0 6px}
+/* CHAT - LIKE YOUR PHOTO */
+#chat{flex:1;overflow:auto;padding:12px 10px;background:#0b141a;background-image:url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');background-size:320px}
+.msg{max-width:85%;padding:9px 11px;margin:6px 0;border-radius:14px;font-size:16px;line-height:1.4;white-space:pre-wrap}
+.you{background:#005c4b;margin-left:auto;border-bottom-right-radius:4px}
+.tommy{background:#1f2c34;margin-right:auto;border-bottom-left-radius:4px}
 .msg img{max-width:100%;border-radius:8px;display:block}
 .msg video{max-width:100%;border-radius:8px}
-.msg small{display:block;text-align:right;font-size:10px;color:#cfe8d8;margin-top:4px}
-.composer{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#0b141a}
-.inputbox{flex:1;display:flex;align-items:center;gap:4px;background:#1f2c34;border-radius:24px;padding:4px 8px}
-.inputbox input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-size:16px;padding:8px 2px}
-.iconbtn{background:none;border:0;font-size:22px;color:#a7a18f}
-.mic,.sendbtn{width:48px;height:48px;border-radius:50%;background:#00a884;border:0;font-size:22px;flex-shrink:0}
-.sendbtn{display:none}
-#emojiPanel{display:none;background:#1f2c34;border-top:1px solid #333}
-.emojiTabs{display:flex;overflow-x:auto;background:#2a3942;padding:4px}
-.emojiTabs button{background:none;border:0;font-size:22px;padding:8px 10px;opacity:.6}
-.emojiTabs button.active{opacity:1;background:#005c4b;border-radius:8px}
-#emojiGrid{padding:10px;max-height:210px;overflow:auto;display:flex;flex-wrap:wrap;gap:2px}
-#emojiGrid span{font-size:28px;padding:6px;cursor:pointer}
-#attachPanel{display:none;background:#1f2c34;padding:12px;gap:10px}
-#attachPanel button{flex:1;background:#2a3942;border:0;color:#fff;padding:12px;border-radius:12px;font-size:14px}
-.rec{background:#ff5252!important}
+.msg audio{width:210px}
+.msg small{display:block;text-align:right;font-size:11px;color:#a7d8c5;margin-top:4px}
+#emojiPanel{display:none;background:#1f2c34;max-height:210px;overflow:auto;padding:8px}
+#emojiPanel span{font-size:29px;padding:7px;display:inline-block}
+#attachPanel{display:none;background:#1f2c34;padding:12px;gap:8px;flex-wrap:wrap}
+#attachPanel button{flex:1;min-width:30%;background:#2a3942;border:0;color:#fff;padding:14px 4px;border-radius:10px;font-size:13px}
+#recBar{display:none;background:#1f2c34;padding:8px;text-align:center;color:#ff6b6b;font-weight:bold}
+/* BOTTOM - LIKE YOUR PHOTO - META AI STYLE */
+.composer{display:flex;gap:8px;align-items:center;padding:8px;background:#0b141a}
+.inputbox{flex:1;display:flex;align-items:center;gap:4px;background:#1f2c34;border-radius:26px;padding:4px 8px;min-height:52px}
+.inputbox input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-size:16px;padding:10px 4px}
+.inputbox input::placeholder{color:#8696a0}
+.wbtn{background:none;border:0;font-size:24px;color:#8696a0;width:40px;height:40px}
+.sendbtn{width:52px;height:52px;border-radius:50%;background:#00a884;border:0;font-size:24px;color:#111b21;flex-shrink:0;font-weight:bold}
+.micbtn{width:52px;height:52px;border-radius:50%;background:#00a884;border:0;font-size:22px;flex-shrink:0}
+.musicbtn{width:52px;height:52px;border-radius:50%;background:#2a3942;border:0;font-size:22px;flex-shrink:0}
 </style></head>
 <body>
-<header><button class="back">←</button>
-<div class="dp"><img src="/dp.jpg" alt="T"></div>
-<div class="hname"><b>TOMMY SHELBY</b><span>Online</span></div><button class="dots">⋮</button></header>
-<div id="chat"><div class="today"><span>Today</span></div></div>
-<div id="emojiPanel"><div class="emojiTabs" id="emojiTabs"></div><div id="emojiGrid"></div></div>
-<div id="attachPanel"><button id="btnPhoto">🖼️ Photo / Video</button><button id="btnDoc">📄 Document</button><button id="btnCamera2">📷 Camera</button></div>
-<div class="composer">
-<div class="inputbox"><button class="iconbtn" id="emojiBtn">😊</button><input id="input" placeholder="Message"><button class="iconbtn" id="attachBtn">📎</button><button class="iconbtn" id="cameraBtn">📷</button></div>
-<button class="mic" id="micBtn">🎤</button><button class="sendbtn" id="sendBtn">➤</button>
+<header>
+<button class="back" onclick="history.back()">←</button>
+<div class="dp"><img src="/dp.jpg" onerror="this.src='https://i.pravatar.cc/100?img=12'"></div>
+<div class="hname"><b>TOMMY SHELBY <i>✓</i></b><br><span>Online</span></div>
+<button class="hicon">🔒</button>
+<button class="hicon">⋮</button>
+</header>
+<div id="chat">
+<div class="msg tommy">Welcome, Sir. I am Tommy Shelby. Ask me anything.<small>5:30 PM</small></div>
 </div>
-<input type="file" id="fileInput" accept="image/*,video/*,.pdf,.doc,.docx,.txt,.zip" hidden>
-<input type="file" id="cameraInput" accept="image/*,video/*" hidden>
+<div id="recBar">🔴 Recording Voice Note... <span id="recTime">0:00</span> — Tap 🎤 to STOP & SEND</div>
+<div id="emojiPanel"></div>
+<div id="attachPanel">
+<button onclick="openGallery()">🖼️ Gallery</button>
+<button onclick="openCamera()">📷 Camera</button>
+<button onclick="openMusic()">🎵 Music / Songs</button>
+<button onclick="openGallery()">📄 File</button>
+<button onclick="openVoice()">🎤 Voice Note</button>
+</div>
+<div class="composer">
+<div class="inputbox">
+<button class="wbtn" onclick="toggleEmoji()">😊</button>
+<input id="input" placeholder="Message">
+<button class="wbtn" onclick="toggleAttach()">📎</button>
+</div>
+<button class="musicbtn" onclick="openMusic()" title="Send Song">🎵</button>
+<button class="micbtn" id="micBtn" onclick="toggleMic()">🎤</button>
+<button class="sendbtn" id="sendBtn" onclick="sendText()">➤</button>
+</div>
+<input type="file" id="fileInput" accept="image/*,video/*,.pdf,.doc,.docx,.txt" hidden onchange="filePicked(this)">
+<input type="file" id="cameraInput" accept="image/*,video/*" hidden onchange="filePicked(this)">
+<input type="file" id="musicInput" accept="audio/*,.mp3,.m4a,.wav,.ogg" hidden onchange="musicPicked(this)">
 <script>
 var chat=document.getElementById("chat");
 var input=document.getElementById("input");
-var mic=document.getElementById("micBtn");
-var sendBtn=document.getElementById("sendBtn");
 var emojiPanel=document.getElementById("emojiPanel");
-var emojiTabs=document.getElementById("emojiTabs");
-var emojiGrid=document.getElementById("emojiGrid");
 var attachPanel=document.getElementById("attachPanel");
-var fileInput=document.getElementById("fileInput");
-var cameraInput=document.getElementById("cameraInput");
-function time(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
-function addBubble(html){var d=document.createElement("div");d.className="msg you";d.innerHTML=html+"<small>"+time()+" ✓✓</small>";chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
-function toggleSend(){if(input.value.trim()){mic.style.display="none";sendBtn.style.display="block";}else{mic.style.display="block";sendBtn.style.display="none";}}
+var recBar=document.getElementById("recBar");
+var recTime=document.getElementById("recTime");
+var micBtn=document.getElementById("micBtn");
+var sendBtn=document.getElementById("sendBtn");
+function tm(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+function addBubble(html){var d=document.createElement("div");d.className="msg you";d.innerHTML=html+'<small>'+tm()+' ✓✓</small>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function toggleSend(){if(input.value.trim()){micBtn.style.display="none";sendBtn.style.display="block";}else{micBtn.style.display="block";sendBtn.style.display="none";}}
+sendBtn.style.display="none";
 input.addEventListener("input",toggleSend);
-function sendText(){var m=input.value.trim();if(!m)return;input.value="";toggleSend();emojiPanel.style.display="none";addBubble(m.replace(/</g,"&lt;"));}
-sendBtn.onclick=sendText;
+function sendText(){var m=input.value.trim();if(!m)return;input.value="";toggleSend();emojiPanel.style.display="none";attachPanel.style.display="none";addBubble(m.replace(/</g,"&lt;"));}
 input.onkeydown=function(e){if(e.key==="Enter")sendText();};
-var EMOJI_CATS={
-"😀 Smileys":"😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🥸 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😡 😠 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾",
-"👋 People":"👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 💪 🦾 🦿 🦵 🦶 👂 🦻 👃 🧠 🦷 🦴 👀 👁️ 👅 👄 💋 🩸 👶 👧 🧒 👦 👩 🧑 👨 👩‍🦱 👨‍🦱 👩‍🦰 👨‍🦰 👱‍♀️ 👱 👴 👵 🙍‍♀️ 🙍‍♂️ 🙎‍♀️ 🙎‍♂️ 🙅‍♀️ 🙅‍♂️ 🙆‍♀️ 🙆‍♂️ 💁‍♀️ 💁‍♂️ 🙋‍♀️ 🙋‍♂️ 🧏‍♀️ 🧏‍♂️ 🙇‍♀️ 🙇‍♂️ 🤦‍♀️ 🤦‍♂️ 🤷‍♀️ 🤷‍♂️ 🧑‍⚕️ 🧑‍🎓 🧑‍🏫 🧑‍⚖️ 🧑‍🌾 🧑‍🍳 🧑‍🔧 🧑‍🏭 🧑‍💼 🧑‍🔬 🧑‍💻 🧑‍🎤 🧑‍🎨 🧑‍✈️ 🧑‍🚀 🧑‍🚒 👮‍♀️ 👮‍♂️ 🕵️‍♀️ 🕵️‍♂️ 💂‍♀️ 💂‍♂️ 👷‍♀️ 👷‍♂️ 🤴 👸 👳‍♀️ 👳‍♂️ 👲 🧕 🤵‍♀️ 🤵‍♂️ 👰‍♀️ 👰‍♂️ 🤰 🤱 👼 🎅 🤶 🦸‍♀️ 🦸‍♂️ 🦹‍♀️ 🦹‍♂️ 🧙‍♀️ 🧙‍♂️ 🧚‍♀️ 🧚‍♂️ 🧛‍♀️ 🧛‍♂️ 🧜‍♀️ 🧜‍♂️ 🧝‍♀️ 🧝‍♂️ 🧞‍♀️ 🧞‍♂️ 🧟‍♀️ 🧟‍♂️ 💃 🕺 🕴️ 👯‍♀️ 👯‍♂️ 🧖‍♀️ 🧖‍♂️ 🧗‍♀️ 🧗‍♂️ 🤺 🏇 ⛷️ 🏂 🏌️‍♀️ 🏌️‍♂️ 🏄‍♀️ 🏄‍♂️ 🚣‍♀️ 🚣‍♂️ 🚵‍♀️ 🚵‍♂️ 🤸‍♀️ 🤸‍♂️ 🤼‍♀️ 🤼‍♂️ 🤽‍♀️ 🤽‍♂️ 🤾‍♀️ 🤾‍♂️ 🤹‍♀️ 🤹‍♂️ 🧘‍♀️ 🧘‍♂️ 🛀 🛌 👭 👫 👬 💏 💑 👪",
-"🐶 Animals":"🐶 🐱 🐭 🐹 🐰 🦊 🦝 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐽 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🦟 🦗 🕷️ 🕸️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🦧 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🦮 🐈 🐓 🦃 🦤 🦚 🦜 🦢 🦩 🕊️ 🐇 🦁 🐿️ 🦔",
-"🍔 Food":"🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🫑 🌽 🥕 🫒 🧄 🧅 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🦴 🌭 🍔 🍟 🍕 🫓 🥪 🥙 🧆 🌮 🌯 🫔 🥗 🥘 🫕 🥫 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍵 🧃 🥤 🧋 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧉 🍾 🧊 🥄 🍴 🍽️ 🥢 🥡",
-"⚽ Activities":"⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🥍 🏏 🪃 🥅 ⛳ 🪁 🏹 🎣 🤿 🥊 🥋 🎽 🛹 🛷 ⛸️ 🥌 🎿 ⛷️ 🏂 🪂 🏋️‍♀️ 🏋️‍♂️ 🤼‍♀️ 🤼‍♂️ 🤸‍♀️ 🤸‍♂️ ⛹️‍♀️ ⛹️‍♂️ 🤺 🤾‍♀️ 🤾‍♂️ 🏌️‍♀️ 🏌️‍♂️ 🏇 🧘‍♀️ 🧘‍♂️ 🏄‍♀️ 🏄‍♂️ 🏊‍♀️ 🏊‍♂️ 🤽‍♀️ 🤽‍♂️ 🚣‍♀️ 🚣‍♂️ 🚵‍♀️ 🚵‍♂️ 🤹‍♀️ 🤹‍♂️ 🎪 🎭 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🎷 🎺 🎸 🪕 🎻 🎲 ♟️ 🎯 🎳 🎮 🎰 🧩",
-"🚗 Travel":"🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🦯 🦼 🦽 🛵 🏍️ 🛺 🚲 🛴 🛹 🛼 🚁 🛸 ✈️ 🛩️ 🛫 🛬 🪂 💺 🛰️ 🚀 🛸 🛶 ⛵ 🚤 🛳️ ⛴️ 🚢 ⚓ 🪝 ⛽ 🚨 🚥 🚦 🛑 🚧 ⚠️ 🚸 ⛔ 🚫 🚳 🚭 🚯 🚱 🚷 📵 🔞 ☢️ ☣️ ⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ ↩️ ↪️ ⤴️ ⤵️ 🔃 🔄 🔙 🔚 🔛 🔜 🔝 🛐 ⚛️ 🕉️ ✡️ ☸️ ☯️ ✝️ ☦️ ☪️ ☮️ 🕎 🔯 ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ ⛎ 🔀 🔁 🔂 ▶️ ⏩ ⏭️ ⏯️ ◀️ ⏪ ⏮️ 🔼 ⏫ 🔽 ⏬ ⏸️ ⏹️ ⏺️ ⏏️ 🎦 🔅 🔆 📶 📳 📴 ♿ 🛗 🛎️ 🧳",
-"💡 Objects":"⌚ 📱 📲 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🖲️ 🕹️ 🗜️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 🎞️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🎚️ 🎛️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🪫 🔌 💡 🔦 🕯️ 🪔 🧯 🛢️ 💸 💵 💴 💶 💷 🪙 💰 💳 💎 ⚖️ 🪜 🧰 🪛 🔧 🔨 ⚒️ 🛠️ ⛏️ 🪚 🔩 ⚙️ 🪤 🧲 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🪦 ⚱️ 🏺 🔮 📿 🧿 🪬 💈 ⚗️ 🔭 🔬 🕳️ 🩹 🩺 💊 💉 🩸 🧬 🦠 🧫 🧪 🌡️ 🧹 🪠 🧺 🧻 🚽 🚿 🛁 🪥 🪒 🧴 🛀 🧷 🧹 🪣 🧽 🪥 🧼 🪑 🛋️ 🛏️ 🪞 🪟 🛌 🧸 🪆 🪡 🧵 🪢",
-"❤️ Symbols":"❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ 🉑 ☢️ ☣️ 📴 📳 🈶 🈚 🈸 🈺 🈷️ ✴️ 🆚 💮 🉐 ㊙️ ㊗️ 🈴 🈵 🈹 🈲 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ⛔ 📛 🚫 ❌ ⭕ 💢 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆 🔱 ⚜️ 🔰 ♻️ ✅ 🈯 💹 ❇️ ✳️ ❎ 🌐 💠 Ⓜ️ 🌀 💤 🏧 🚾 ♿ 🅿️ 🈳 🈂️ 🛂 🛃 🛄 🛅 🚹 🚺 🚼 🚻 🚮 🎦 📶 🈁 🔣 ℹ️ 🔤 🔡 🔠 🆖 🆗 🆙 🆒 🆕 🆓 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🔢 #️⃣ *️⃣ ⏏️ ▶️ ⏸️ ⏯️ ⏹️ ⏺️ ⏭️ ⏮️ ⏩ ⏪ 🔼 🔽 ⏫ ⏬ ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↙️ ↖️ ↕️ ↔️ ↩️ ↪️ ⤴️ ⤵️ 🔀 🔁 🔂 🔄 🔙 🔚 🔛 🔜 🔝",
-"🚩 Flags":"🏳️ 🏴 🏴‍☠️ 🏁 🚩 🎌 🏳️‍🌈 🏳️‍⚧️ 🇦🇫 🇦🇱 🇩🇿 🇦🇩 🇦🇴 🇦🇮 🇦🇶 🇦🇬 🇦🇷 🇦🇲 🇦🇼 🇦🇺 🇦🇹 🇦🇿 🇧🇸 🇧🇭 🇧🇩 🇧🇧 🇧🇾 🇧🇪 🇧🇿 🇧🇯 🇧🇲 🇧🇹 🇧🇴 🇧🇦 🇧🇼 🇧🇷 🇧🇳 🇧🇬 🇧🇫 🇧🇮 🇰🇭 🇨🇲 🇨🇦 🇨🇻 🇰🇾 🇨🇫 🇹🇩 🇨🇱 🇨🇳 🇨🇴 🇰🇲 🇨🇬 🇨🇩 🇨🇷 🇨🇮 🇭🇷 🇨🇺 🇨🇾 🇨🇿 🇩🇰 🇩🇯 🇩🇲 🇩🇴 🇪🇨 🇪🇬 🇸🇻 🇬🇶 🇪🇷 🇪🇪 🇸🇿 🇪🇹 🇫🇯 🇫🇮 🇫🇷 🇬🇦 🇬🇲 🇬🇪 🇩🇪 🇬🇭 🇬🇮 🇬🇷 🇬🇱 🇬🇩 🇬🇵 🇬🇺 🇬🇹 🇬🇬 🇬🇳 🇬🇼 🇬🇾 🇭🇹 🇭🇳 🇭🇰 🇭🇺 🇮🇸 🇮🇳 🇮🇩 🇮🇷 🇮🇶 🇮🇪 🇮🇲 🇮🇱 🇮🇹 🇯🇲 🇯🇵 🇯🇪 🇯🇴 🇰🇿 🇰🇪 🇰🇮 🇰🇵 🇰🇷 🇰🇼 🇰🇬 🇱🇦 🇱🇻 🇱🇧 🇱🇸 🇱🇷 🇱🇾 🇱🇮 🇱🇹 🇱🇺 🇲🇴 🇲🇬 🇲🇼 🇲🇾 🇲🇻 🇲🇱 🇲🇹 🇲🇭 🇲🇷 🇲🇺 🇲🇽 🇲🇩 🇲🇨 🇲🇳 🇲🇪 🇲🇦 🇲🇿 🇲🇲 🇳🇦 🇳🇷 🇳🇵 🇳🇱 🇳🇨 🇳🇿 🇳🇮 🇳🇪 🇳🇬 🇳🇺 🇰🇵 🇲🇰 🇳🇴 🇴🇲 🇵🇰 🇵🇼 🇵🇸 🇵🇦 🇵🇬 🇵🇾 🇵🇪 🇵🇭 🇵🇱 🇵🇹 🇵🇷 🇶🇦 🇷🇴 🇷🇺 🇷🇼 🇼🇸 🇸🇲 🇸🇹 🇸🇦 🇸🇳 🇷🇸 🇸🇨 🇸🇱 🇸🇬 🇸🇽 🇸🇰 🇸🇮 🇸🇧 🇸🇴 🇿🇦 🇸🇸 🇪🇸 🇱🇰 🇸🇩 🇸🇷 🇸🇿 🇸🇪 🇨🇭 🇸🇾 🇹🇼 🇹🇯 🇹🇿 🇹🇭 🇹🇱 🇹🇬 🇹🇴 🇹🇹 🇹🇳 🇹🇷 🇹🇲 🇹🇨 🇹🇻 🇺🇬 🇺🇦 🇦🇪 🇬🇧 🇺🇸 🇺🇾 🇺🇿 🇻🇺 🇻🇦 🇻🇪 🇻🇳 🇾🇪 🇿🇲 🇿🇼"
-};
-var catNames=Object.keys(EMOJI_CATS);
-function renderCat(name){emojiGrid.innerHTML="";EMOJI_CATS[name].split(" ").forEach(function(e){if(!e)return;var s=document.createElement("span");s.textContent=e;s.onclick=function(){input.value+=e;input.focus();toggleSend();};emojiGrid.appendChild(s);});emojiTabs.querySelectorAll("button").forEach(function(b){b.classList.toggle("active",b.dataset.cat===name);});}
-catNames.forEach(function(name){var b=document.createElement("button");b.textContent=name.split(" ")[0];b.dataset.cat=name;b.onclick=function(){renderCat(name);};emojiTabs.appendChild(b);});
-renderCat(catNames[0]);
-document.getElementById("emojiBtn").onclick=function(){attachPanel.style.display="none";var show=emojiPanel.style.display!=="block";emojiPanel.style.display=show?"block":"none";if(show)renderCat(catNames[0]);};
-document.getElementById("attachBtn").onclick=function(){emojiPanel.style.display="none";attachPanel.style.display=attachPanel.style.display==="flex"?"none":"flex";};
-document.getElementById("btnPhoto").onclick=function(){fileInput.click();attachPanel.style.display="none";};
-document.getElementById("btnDoc").onclick=function(){fileInput.click();attachPanel.style.display="none";};
-document.getElementById("btnCamera2").onclick=function(){cameraInput.click();attachPanel.style.display="none";};
-document.getElementById("cameraBtn").onclick=function(){cameraInput.click();};
-function handleFile(file){if(!file)return;var url=URL.createObjectURL(file);if(file.type.startsWith("image/"))addBubble('<img src="'+url+'">');else if(file.type.startsWith("video/"))addBubble('<video src="'+url+'" controls></video>');else addBubble("📄 "+file.name);}
-fileInput.onchange=function(){handleFile(fileInput.files[0]);fileInput.value="";};
-cameraInput.onchange=function(){handleFile(cameraInput.files[0]);cameraInput.value="";};
-var recorder=null,chunks=[];
-mic.onclick=async function(){if(recorder){recorder.stop();return;}try{var stream=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(stream);chunks=[];mic.textContent="⏹️";mic.classList.add("rec");recorder.ondataavailable=function(e){chunks.push(e.data);};recorder.onstop=function(){var blob=new Blob(chunks,{type:"audio/webm"});var url=URL.createObjectURL(blob);addBubble('<audio controls src="'+url+'" style="width:200px"></audio>');mic.textContent="🎤";mic.classList.remove("rec");stream.getTracks().forEach(t=>t.stop());recorder=null;};recorder.start();}catch(e){alert("Allow microphone, Sir.");}};
-document.querySelector(".back").onclick=function(){history.back();};
+var allEmojis="😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😡 😠 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾 ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 💕 💞 💓 💗 💖 💘 💝 👍 👎 👏 🙌 🙏 💪 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✊ 👊 🤛 🤜 👐 🤲 🤝 👋 🖐️ ✋ 🖖 🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🦟 🕷️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🐈 🐓 🦃 🦚 🦜 🦢 🦩 🕊️ 🐇 🐿️ 🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🌽 🥕 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🥙 🌮 🌯 🥗 🥘 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍵 🧃 🥤 🧋 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧉 🍾 🧊 ⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🏓 🏸 🏒 🏑 🥍 🏏 ⛳ 🏹 🎣 🥊 🥋 🎽 🛹 ⛸️ 🎿 ⛷️ 🏂 🪂 🏋️ 🎪 🎭 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🎷 🎺 🎸 🎻 🎲 ♟️ 🎯 🎳 🎮 🎰 🧩 🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🚚 🚛 🚜 🏍️ 🚲 ✈️ 🚀 🛸 🛶 ⛵ 🚤 🛳️ ⛴️ 🚢 ⚓ ⛽ 🚨 🚥 🚦 🛑 🚧 ⚠️ ⛔ 🚫 🔞 ☢️ ☣️ ⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ ↩️ ↪️ 🔃 🔄 🔙 🔚 🔛 🔜 🔝 ⌚ 📱 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🕹️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🔌 💡 🔦 🕯️ 🧯 💸 💵 💴 💶 💷 🪙 💰 💳 💎 ⚖️ 🧰 🔧 🔨 ⛏️ 🔩 ⚙️ 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🔮 📿 🧿 💈 🔭 🔬 🕳️ 🩹 💊 💉 🩸 🧬 🦠 🧫 🧪 🌡️ 🧹 🧺 🧻 🚽 🚿 🛁 🪥 🪒 🧴 🛀 🧷 🪣 🧽 🧼 🪑 🛋️ 🛏️ 🪞 🪟 🧸 🪆 🪡 🧵 🇰🇪 🇺🇸 🇬🇧 🇦🇫 🇦🇱 🇩🇿 🇦🇷 🇦🇺 🇦🇹 🇧🇷 🇨🇦 🇨🇳 🇪🇬 🇫🇷 🇩🇪 🇬🇭 🇮🇳 🇮🇹 🇯🇵 🇰🇷 🇳🇬 🇵🇰 🇿🇦 🇪🇸 🇸🇪 🇨🇭 🇹🇷 🇺🇦 🇦🇪 🇺🇬 🇹🇿 🇪🇹 🇸🇴 🇷🇼 🎵 🎶 🎼 🎹 🎤 🎧 🎸 🥁 🎷 🎺 🎻 📻 🔊 🔔 🥃 👒 🎩";
+allEmojis.split(" ").forEach(function(e){if(!e)return;var s=document.createElement("span");s.textContent=e;s.onclick=function(){input.value+=e;input.focus();toggleSend();};emojiPanel.appendChild(s);});
+function toggleEmoji(){attachPanel.style.display="none";emojiPanel.style.display=emojiPanel.style.display==="block"?"none":"block";}
+function toggleAttach(){emojiPanel.style.display="none";attachPanel.style.display=attachPanel.style.display==="flex"?"none":"flex";}
+function openGallery(){document.getElementById("fileInput").click();}
+function openCamera(){document.getElementById("cameraInput").click();}
+function openMusic(){document.getElementById("musicInput").click();}
+function openVoice(){toggleMic();attachPanel.style.display="none";}
+function filePicked(el){var f=el.files[0];if(!f)return;var url=URL.createObjectURL(f);if(f.type.indexOf("image")===0)addBubble('<img src="'+url+'">');else if(f.type.indexOf("video")===0)addBubble('<video src="'+url+'" controls></video>');else addBubble("📄 "+f.name);el.value="";attachPanel.style.display="none";}
+function musicPicked(el){var f=el.files[0];if(!f)return;var url=URL.createObjectURL(f);addBubble("🎵 <b>"+f.name+"</b><br><audio controls src='"+url+"'></audio>");el.value="";attachPanel.style.display="none";}
+var recorder=null,chunks=[],recSec=0,recTimer=null;
+async function toggleMic(){
+if(recorder){recorder.stop();return;}
+try{
+var stream=await navigator.mediaDevices.getUserMedia({audio:true});
+recorder=new MediaRecorder(stream);chunks=[];recSec=0;recBar.style.display="block";micBtn.textContent="⏹️";
+recTimer=setInterval(function(){recSec++;var m=Math.floor(recSec/60);var s=recSec%60;recTime.textContent=m+":"+(s<10?"0"+s:s);},1000);
+recorder.ondataavailable=function(e){chunks.push(e.data);};
+recorder.onstop=function(){clearInterval(recTimer);recBar.style.display="none";var blob=new Blob(chunks,{type:"audio/webm"});var url=URL.createObjectURL(blob);addBubble("🎤 <b>Voice Note ("+recTime.textContent+")</b><br><audio controls src='"+url+"'></audio>");micBtn.textContent="🎤";stream.getTracks().forEach(function(t){t.stop();});recorder=null;};
+recorder.start();
+}catch(e){alert("Allow microphone for Voice Note, Sir");}
+}
 </script>
 </body></html>
