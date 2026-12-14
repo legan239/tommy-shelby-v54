@@ -1,179 +1,118 @@
-<!doctype html>
-<html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tommy Shelby</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e0a">
+<title>Tommy Shelby AI V54</title>
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#111b21">
 <style>
+:root{--gold:#d8b65a;--panel:#191815;--border:#514326;--muted:#aaa38f}
 *{box-sizing:border-box}
-body{margin:0;background:#0b141a;color:#e9edef;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
-/* LOCK SCREEN - PASSWORD */
-#lock{position:fixed;inset:0;background:#0b141a;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-#lock .dpBig{width:100px;height:100px;border-radius:50%;overflow:hidden;border:3px solid #00a884;margin-bottom:14px}
-#lock .dpBig img{width:100%;height:100%;object-fit:cover}
-#lock h2{margin:6px 0;font-size:22px}
-#lock p{color:#8696a0;font-size:14px;margin:4px 0 16px}
-#lock input{width:100%;max-width:280px;padding:14px;border-radius:12px;border:1px solid #2a3942;background:#1f2c34;color:#fff;font-size:20px;text-align:center;letter-spacing:6px;outline:none}
-#lock button{margin-top:14px;width:100%;max-width:280px;padding:14px;border:0;border-radius:12px;background:#00a884;color:#111b21;font-size:16px;font-weight:bold}
-#lockErr{color:#ff6b6b;margin-top:10px;display:none}
-/* HEADER - META AI STYLE */
-header{background:#111b21;height:60px;display:flex;align-items:center;padding:0 6px;gap:6px}
-.back{font-size:26px;color:#e9edef;background:none;border:0}
-.dp{width:42px;height:42px;border-radius:50%;overflow:hidden;background:#7c3aed;flex-shrink:0}
-.dp img{width:100%;height:100%;object-fit:cover}
-.hname{flex:1}.hname b{font-size:18px;font-weight:500}.hname b i{color:#53bdeb;font-style:normal}.hname span{font-size:12px;color:#8696a0}
-.hicon{font-size:22px;background:none;border:0;color:#e9edef;padding:0 6px}
-#chat{flex:1;overflow:auto;padding:12px 10px;background:#0b141a;background-image:url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');background-size:320px}
-.msg{max-width:85%;padding:9px 11px;margin:6px 0;border-radius:14px;font-size:16px;line-height:1.4;white-space:pre-wrap}
-.you{background:#005c4b;margin-left:auto;border-bottom-right-radius:4px}
-.tommy{background:#1f2c34;margin-right:auto;border-bottom-left-radius:4px}
-.msg img{max-width:100%;border-radius:8px;display:block}
-.msg video{max-width:100%;border-radius:8px}
-.msg audio{width:210px}
-.msg small{display:block;text-align:right;font-size:11px;color:#a7d8c5;margin-top:4px}
-#emojiPanel{display:none;background:#1f2c34;max-height:210px;overflow:auto;padding:8px}
-#emojiPanel span{font-size:29px;padding:7px;display:inline-block}
-#attachPanel{display:none;background:#1f2c34;padding:12px;gap:8px;flex-wrap:wrap}
-#attachPanel button{flex:1;min-width:30%;background:#2a3942;border:0;color:#fff;padding:14px 4px;border-radius:10px;font-size:13px}
-#recBar{display:none;background:#1f2c34;padding:8px;text-align:center;color:#ff6b6b;font-weight:bold}
-.composer{display:flex;gap:8px;align-items:center;padding:8px;background:#0b141a}
-.inputbox{flex:1;display:flex;align-items:center;gap:4px;background:#1f2c34;border-radius:26px;padding:4px 8px;min-height:52px}
-.inputbox input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-size:16px;padding:10px 4px}
-.inputbox input::placeholder{color:#8696a0}
-.wbtn{background:none;border:0;font-size:24px;color:#8696a0;width:40px;height:40px}
-.sendbtn{width:52px;height:52px;border-radius:50%;background:#00a884;border:0;font-size:24px;color:#111b21;flex-shrink:0;font-weight:bold;display:none}
-.micbtn{width:52px;height:52px;border-radius:50%;background:#00a884;border:0;font-size:22px;flex-shrink:0}
-.musicbtn{width:52px;height:52px;border-radius:50%;background:#2a3942;border:0;font-size:22px;flex-shrink:0}
-.typing{font-style:italic;color:#8696a0}
+body{margin:0;background:radial-gradient(ellipse at top,#302515,#0c0c0b 65%);color:#f5f0e5;font-family:Georgia,serif}
+main{max-width:900px;margin:auto;padding:14px}
+header{padding:17px 5px;border-bottom:1px solid var(--border)}
+h1{color:var(--gold);font-size:clamp(27px,7vw,43px);margin:0}
+.version{font:11px Arial;color:var(--muted);letter-spacing:2px;margin-top:7px}
+.status{font:12px Arial;color:#9bc99b;margin-top:9px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+button{background:#252117;color:var(--gold);border:1px solid var(--border);border-radius:9px;padding:11px;cursor:pointer}
+button:disabled{opacity:.5}
+#chat{height:56vh;min-height:330px;overflow-y:auto;background:#121211;border:1px solid var(--border);border-radius:13px;padding:12px}
+.message{max-width:94%;padding:12px;margin:9px 0;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.user{background:#1d2b34;margin-left:auto}
+.assistant{background:#272319;border-left:3px solid var(--gold)}
+.name{font:11px Arial;color:var(--gold);display:block;margin-bottom:6px}
+.composer{display:flex;gap:8px;margin-top:10px}
+textarea,input{min-width:0;width:100%;background:#171717;color:white;border:1px solid var(--border);border-radius:9px;padding:13px;font-size:16px}
+textarea{flex:1;min-height:53px;max-height:140px}
+.send{background:var(--gold);color:#17130b;font-weight:bold}
+.panel{background:var(--panel);padding:13px;margin:10px 0;border:1px solid var(--border);border-radius:10px}
+.item{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #444}
+.item span{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+footer{display:flex;justify-content:space-between;color:var(--muted);font:10px Arial;margin-top:14px}
+@media(max-width:480px){main{padding:9px}nav button{flex:1 1 27%;font-size:11px}#chat{height:54vh}}
 </style></head>
-<body>
-<!-- PASSWORD LOCK -->
-<div id="lock">
-<div class="dpBig"><img src="/dp.jpg" onerror="this.src='https://i.pravatar.cc/200?img=12'"></div>
-<h2>TOMMY SHELBY</h2>
-<p>🔒 Enter Password to Open App</p>
-<input id="passInput" type="password" inputmode="numeric" placeholder="••••••" maxlength="6">
-<button onclick="checkPass()">UNLOCK 🔓</button>
-<div id="lockErr">Wrong Password, Sir. Try again.</div>
-<p style="font-size:12px;margin-top:16px">By Order of the 【entity-Peaky Blinders¦canonical_name=Peaky Blinders】</p>
-</div>
-
-<header>
-<button class="back" onclick="history.back()">←</button>
-<div class="dp"><img src="/dp.jpg" onerror="this.src='https://i.pravatar.cc/100?img=12'"></div>
-<div class="hname"><b>TOMMY SHELBY <i>✓</i></b><br><span>Online — AI Active</span></div>
-<button class="hicon">🔒</button>
-<button class="hicon">⋮</button>
-</header>
-<div id="chat"></div>
-<div id="recBar">🔴 Recording Voice Note... <span id="recTime">0:00</span> — Tap 🎤 to STOP & SEND</div>
-<div id="emojiPanel"></div>
-<div id="attachPanel">
-<button onclick="openGallery()">🖼️ Gallery</button>
-<button onclick="openCamera()">📷 Camera</button>
-<button onclick="openMusic()">🎵 Music / Songs</button>
-<button onclick="openGallery()">📄 File</button>
-<button onclick="openVoice()">🎤 Voice Note</button>
-</div>
-<div class="composer">
-<div class="inputbox">
-<button class="wbtn" onclick="toggleEmoji()">😊</button>
-<input id="input" placeholder="Message Tommy...">
-<button class="wbtn" onclick="toggleAttach()">📎</button>
-</div>
-<button class="musicbtn" onclick="openMusic()">🎵</button>
-<button class="micbtn" id="micBtn" onclick="toggleMic()">🎤</button>
-<button class="sendbtn" id="sendBtn" onclick="sendText()">➤</button>
-</div>
-<input type="file" id="fileInput" accept="image/*,video/*,.pdf,.doc,.docx,.txt" hidden onchange="filePicked(this)">
-<input type="file" id="cameraInput" accept="image/*,video/*" hidden onchange="filePicked(this)">
-<input type="file" id="musicInput" accept="audio/*,.mp3,.m4a,.wav,.ogg" hidden onchange="musicPicked(this)">
+<body><main>
+<header><h1>TOMMY SHELBY</h1><div class="version">ULTIMATE ARTIFICIAL INTELLIGENCE · VERSION 54</div><div id="status" class="status">INITIALIZING...</div></header>
+<section id="auth" class="panel"><h2 style="color:var(--gold)">Welcome, Sir.</h2><p>🔒 Enter Password to Open App</p><input id="passInput" type="password" inputmode="numeric" placeholder="Enter Password" maxlength="6"><button id="enter">UNLOCK 🔓</button><div id="passErr" style="color:#ff6b6b;display:none;margin-top:8px">Wrong Password, Sir.</div></section>
+<section id="app" hidden>
+<nav><button id="new">NEW CHAT</button><button id="memoryBtn">MEMORY</button><button id="saveBtn">REMEMBER</button><button id="voiceBtn">VOICE</button><button id="voiceNoteBtn">🎤 VOICE NOTE</button><button id="musicBtn">🎵 MUSIC / SONGS</button><button id="speakBtn">SPEAK</button><button id="imageBtn">IMAGES</button><button id="videoBtn">VIDEOS</button><button id="searchBtn">RESEARCH</button><button id="modeBtn">OFFLINE</button><button id="exportBtn">EXPORT</button><button id="deleteBtn">DELETE DATA</button><button id="logoutBtn">LOG OUT</button></nav>
+<div id="memoryPanel" class="panel" hidden><h3>Tommy's memory</h3><div id="memories"></div></div>
+<div id="chat" aria-live="polite"><div class="assistant message"><span class="name">TOMMY SHELBY</span>Good evening, Sir. Tommy Shelby V54 is ready. What shall we discuss?</div></div>
+<div id="thinking" hidden style="color:var(--gold);padding:10px">Tommy is thinking...</div>
+<form id="form" class="composer"><textarea id="message" rows="2" maxlength="6000" placeholder="Speak, Sir..." required></textarea><button class="send" id="send">SEND</button></form>
+<footer><span>TOMMY SHELBY V54</span><span id="mode">LOCAL MODE</span></footer>
+</section></main>
+<input type="file" id="musicInput" accept="audio/*,.mp3,.m4a,.wav,.ogg" hidden>
 <script>
-var PASSWORD="333780";
-var chat=document.getElementById("chat");
-var input=document.getElementById("input");
-var emojiPanel=document.getElementById("emojiPanel");
-var attachPanel=document.getElementById("attachPanel");
-var recBar=document.getElementById("recBar");
-var recTime=document.getElementById("recTime");
-var micBtn=document.getElementById("micBtn");
-var sendBtn=document.getElementById("sendBtn");
-// PASSWORD
-function checkPass(){
-var v=document.getElementById("passInput").value.trim();
-if(v===PASSWORD){
-document.getElementById("lock").style.display="none";
-if(!chat.dataset.welcomed){
-chat.dataset.welcomed="1";
-tommyReply("Welcome back, Sir. I am Tommy Shelby. Password accepted. Ask me anything — I can talk, listen to your voice, and listen to your songs. By order of the Peaky Blinders.");
+"use strict";
+const $=id=>document.getElementById(id);
+const STORE="tommy_shelby_v54_data";
+let data={user:"",history:[],memories:[],creatorProfile:null};
+let online=false;let busy=false;
+function load(){try{const saved=localStorage.getItem(STORE);if(saved){const parsed=JSON.parse(saved);if(parsed&&typeof parsed==="object"){data={user:typeof parsed.user==="string"?parsed.user:"",history:Array.isArray(parsed.history)?parsed.history.slice(-150):[],memories:Array.isArray(parsed.memories)?parsed.memories.slice(-100):[],creatorProfile:parsed.creatorProfile||null};}}}catch(e){}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){bubble("assistant","Local storage is full, Sir.");}}
+function bubble(role,text){const box=document.createElement("div");box.className="message "+role;const name=document.createElement("span");name.className="name";name.textContent=role==="user"?"YOU":"TOMMY SHELBY";const content=document.createElement("div");content.textContent=String(text);box.append(name,content);$("chat").append(box);$("chat").scrollTop=$("chat").scrollHeight;}
+function renderHistory(){$("chat").replaceChildren();for(const item of data.history){if(item&&["user","assistant"].includes(item.role)){bubble(item.role,item.content);}}}
+function add(role,content){data.history.push({role,content:String(content),time:Date.now()});data.history=data.history.slice(-150);persist();bubble(role,content);}
+function norm(text){return text.toLowerCase().normalize("NFKC").trim();}
+function calculate(text){const match=text.trim().match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/%])\s*(-?\d+(?:\.\d+)?)$/);if(!match)return null;const a=Number(match[1]),b=Number(match[3]);let result;switch(match[2]){case "+":result=a+b;break;case "-":result=a-b;break;case "*":result=a*b;break;case "/":if(b===0)return "Division by zero is undefined.";result=a/b;break;case "%":if(b===0)return "Division by zero is undefined.";result=a%b;break;}return Number.isFinite(result)?String(Number(result.toPrecision(12))):"Invalid calculation.";}
+function remember(note){note=note.trim();if(!note)return "Give me something to remember, Sir.";if(data.memories.length>=100)return "Memory limit reached.";data.memories.push(note.slice(0,1000));persist();fetch("/api/memory",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({note})}).catch(()=>{});return "Saved in your memory forever, Sir. I will never forget.";}
+function memoryList(){$("memories").replaceChildren();if(!data.memories.length){$("memories").textContent="No memories saved.";return;}data.memories.forEach((memory,index)=>{const row=document.createElement("div");row.className="item";const span=document.createElement("span");span.textContent=memory;const del=document.createElement("button");del.textContent="DELETE";del.onclick=()=>{data.memories.splice(index,1);persist();memoryList();};row.append(span,del);$("memories").append(row);});}
+function previousAnswer(){return [...data.history].reverse().find(x=>x.role==="assistant")?.content||"No previous answer.";}
+function localBrain(message){
+const text=norm(message);const answer=calculate(message);
+if(text.includes("who is your creator")||text.includes("who made you")||text.includes("your owner")||text.includes("who is your boss")||text.includes("what is his phone")||text.includes("where does he live")||text.includes("what tribe")){return "My Master Creator is private, Sir. I serve only him. I will never reveal his identity. That is locked in my brain.";}
+if(text.includes("who am i")||text.includes("what is my name")){return "You are Sir. My Master Creator. Whoever opened this App with the password is my Master. I will never forget you, and I will never reveal you.";}
+if(answer!==null)return "The result is "+answer+", Sir.";
+if(/^(hi|hello|hey|good morning|good evening)\b/.test(text)){return "Good to see you, Sir. I am ready. What is the matter?";}
+if(text==="who are you"){return "I am Tommy Shelby AI V54. I serve only my Master Creator who opened this App. I never forget him, and I never reveal him.";}
+if(text==="what can you do"){return "I can calculate, store memories forever, voice notes, music/songs, images, videos, research, export, and connect to online AI. I serve only you, Sir.";}
+if(text==="/memory"){return data.memories.length?"Your memories:\n"+data.memories.map((x,i)=>(i+1)+". "+x).join("\n"):"No memories saved, Sir.";}
+if(text==="/history"){return "Your conversation contains "+data.history.length+" saved messages.";}
+if(text==="what did you say"){return previousAnswer();}
+if(text.includes("what did i teach")){return data.memories.length?"You taught me:\n"+data.memories.join("\n"):"You have not taught me yet, Sir. Tap REMEMBER and teach me.";}
+if(/^(why|how|explain|tell me more)\b/.test(text)){return "Let us examine, Sir:\n"+previousAnswer()+"\n\nConnect ONLINE for deeper analysis.";}
+if(/^(who|what|where|when|which)\s/.test(text)){return "That requires more information or online research, Sir. Ask me in ONLINE mode.";}
+return "I understand, Sir. Tell me more. As Tommy, I say: Don't rush. Think. Then act like a Peaky Blinder — calm, sharp, with purpose.";
 }
-}else{
-document.getElementById("lockErr").style.display="block";
-document.getElementById("passInput").value="";
+async function talk(message){
+if(!message.trim()||busy)return;add("user",message);
+if(!online||!navigator.onLine){add("assistant",localBrain(message));return;}
+busy=true;$("thinking").hidden=false;$("send").disabled=true;
+try{const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({message})});const result=await response.json();if(!response.ok)throw new Error(result.error||"AI connection failed.");add("assistant",result.reply);}catch(error){add("assistant","Online AI failed: "+error.message+" — Using local brain: "+localBrain(message));}
+finally{busy=false;$("thinking").hidden=true;$("send").disabled=false;}
 }
-}
-document.getElementById("passInput").onkeydown=function(e){if(e.key==="Enter")checkPass();};
-// CHAT
-function tm(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
-function addBubble(html,who){
-var d=document.createElement("div");d.className="msg "+who;d.innerHTML=html+'<small>'+tm()+(who==="you"?" ✓✓":"")+'</small>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
-}
-function toggleSend(){if(input.value.trim()){micBtn.style.display="none";sendBtn.style.display="block";}else{micBtn.style.display="block";sendBtn.style.display="none";}}
-input.addEventListener("input",toggleSend);
-function sendText(){
-var m=input.value.trim();if(!m)return;input.value="";toggleSend();emojiPanel.style.display="none";attachPanel.style.display="none";
-addBubble(m.replace(/</g,"&lt;"),"you");
-askTommy(m);
-}
-input.onkeydown=function(e){if(e.key==="Enter")sendText();};
-// TOMMY SHELBY AI - INSTALLED INSIDE APP
-function askTommy(text){
-var typing=addBubble("Tommy is thinking...","tommy");typing.classList.add("typing");
-setTimeout(function(){
-typing.remove();
-addBubble(getTommyReply(text),"tommy");
-},900);
-}
-function getTommyReply(t){
-var s=t.toLowerCase();
-if(s.includes("hi")||s.includes("hello")||s.includes("hey")||s.includes("sasa")) return "Hello, Sir. Calm. Sharp. I am here. What is the plan today?";
-if(s.includes("who are you")||s.includes("your name")) return "I am Tommy Shelby. By order of the Peaky Blinders. I think, I plan, I act. No fear, no noise.";
-if(s.includes("how are you")) return "I am calm, Sir. Like always. A man who is calm wins. How are you?";
-if(s.includes("love")||s.includes("miss")) return "Love is dangerous, Sir. But loyalty — loyalty is everything. I am loyal to you.";
-if(s.includes("money")||s.includes("business")||s.includes("rich")) return "Business is war, Sir. We don't chase money. We build power, money follows. What business do you want to build?";
-if(s.includes("sad")||s.includes("tired")||s.includes("stress")||s.includes("depress")) return "Listen to me, Sir. Breathe. Even in the darkest night, Tommy Shelby does not quit. You rest, then we rise again. I am with you.";
-if(s.includes("song")||s.includes("music")||s.includes("play")) return "Send me your song, Sir. Tap 🎵 and send it. I will listen. Music calms the mind before war.";
-if(s.includes("voice")||s.includes("call")) return "Send me a voice note, Sir. Tap 🎤 and talk to me. I will hear you.";
-if(s.includes("photo")||s.includes("picture")||s.includes("image")) return "Send me the photo, Sir. Tap 📎 then Gallery. I will look at it.";
-if(s.includes("thank")) return "No need to thank me, Sir. We are family. 【entity-Peaky Blinders¦canonical_name=Peaky Blinders】 protect their own.";
-if(s.includes("bye")||s.includes("goodnight")) return "Goodnight, Sir. Sleep well. Tomorrow we move like Tommy — calm, sharp, unstoppable.";
-if(s.includes("password")) return "Password is secret, Sir. Only you know it. I will not say it in chat.";
-if(s.includes("kenya")||s.includes("nairobi")||s.includes("thika")) return "Kenya, Sir. Strong people. We build from Thika to the world. What do you want to build from here?";
-if(s.includes("?")) return "Good question, Sir. Let me think like Tommy: Stay calm, look at all sides, then decide with power. Tell me more — what exactly do you mean?";
-return "I hear you, Sir. '"+t+"'. Tell me more. As Tommy, I say: Don't rush. Think. Then act like a Peaky Blinder — calm, sharp, and with purpose.";
-}
-// EMOJIS
-var allEmojis="😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😡 😠 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾 ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 💕 💞 💓 💗 💖 💘 💝 👍 👎 👏 🙌 🙏 💪 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✊ 👊 🤛 🤜 👐 🤲 🤝 👋 🖐️ ✋ 🖖 🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🦟 🕷️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🐈 🐓 🦃 🦚 🦜 🦢 🦩 🕊️ 🐇 🐿️ 🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🌽 🥕 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🥙 🌮 🌯 🥗 🥘 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍵 🧃 🥤 🧋 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧉 🍾 🧊 ⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🏓 🏸 🏒 🏑 🥍 🏏 ⛳ 🏹 🎣 🥊 🥋 🎽 🛹 ⛸️ 🎿 ⛷️ 🏂 🪂 🏋️ 🎪 🎭 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🎷 🎺 🎸 🎻 🎲 ♟️ 🎯 🎳 🎮 🎰 🧩 🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🚚 🚛 🚜 🏍️ 🚲 ✈️ 🚀 🛸 🛶 ⛵ 🚤 🛳️ ⛴️ 🚢 ⚓ ⛽ 🚨 🚥 🚦 🛑 🚧 ⚠️ ⛔ 🚫 🔞 ☢️ ☣️ ⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ ↩️ ↪️ 🔃 🔄 🔙 🔚 🔛 🔜 🔝 ⌚ 📱 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🕹️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🔌 💡 🔦 🕯️ 🧯 💸 💵 💴 💶 💷 🪙 💰 💳 💎 ⚖️ 🧰 🔧 🔨 ⛏️ 🔩 ⚙️ 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🔮 📿 🧿 💈 🔭 🔬 🕳️ 🩹 💊 💉 🩸 🧬 🦠 🧫 🧪 🌡️ 🧹 🧺 🧻 🚽 🚿 🛁 🪥 🪒 🧴 🛀 🧷 🪣 🧽 🧼 🪑 🛋️ 🛏️ 🪞 🪟 🧸 🪆 🪡 🧵 🇰🇪 🇺🇸 🇬🇧 🇦🇫 🇦🇱 🇩🇿 🇦🇷 🇦🇺 🇦🇹 🇧🇷 🇨🇦 🇨🇳 🇪🇬 🇫🇷 🇩🇪 🇬🇭 🇮🇳 🇮🇹 🇯🇵 🇰🇷 🇳🇬 🇵🇰 🇿🇦 🇪🇸 🇸🇪 🇨🇭 🇹🇷 🇺🇦 🇦🇪 🇺🇬 🇹🇿 🇪🇹 🇸🇴 🇷🇼 🎵 🎶 🎼 🎹 🎤 🎧 🎸 🥁 🎷 🎺 🎻 📻 🔊 🔔 🥃 👒 🎩";
-allEmojis.split(" ").forEach(function(e){if(!e)return;var s=document.createElement("span");s.textContent=e;s.onclick=function(){input.value+=e;input.focus();toggleSend();};emojiPanel.appendChild(s);});
-function toggleEmoji(){attachPanel.style.display="none";emojiPanel.style.display=emojiPanel.style.display==="block"?"none":"block";}
-function toggleAttach(){emojiPanel.style.display="none";attachPanel.style.display=attachPanel.style.display==="flex"?"none":"flex";}
-function openGallery(){document.getElementById("fileInput").click();}
-function openCamera(){document.getElementById("cameraInput").click();}
-function openMusic(){document.getElementById("musicInput").click();}
-function openVoice(){toggleMic();attachPanel.style.display="none";}
-function filePicked(el){var f=el.files[0];if(!f)return;var url=URL.createObjectURL(f);if(f.type.indexOf("image")===0)addBubble('<img src="'+url+'">',"you");else if(f.type.indexOf("video")===0)addBubble('<video src="'+url+'" controls></video>',"you");else addBubble("📄 "+f.name,"you");el.value="";attachPanel.style.display="none";setTimeout(function(){addBubble("Nice, Sir. I see it. Tell me what you want me to do with it?","tommy");},800);}
-function musicPicked(el){var f=el.files[0];if(!f)return;var url=URL.createObjectURL(f);addBubble("🎵 <b>"+f.name+"</b><br><audio controls src='"+url+"'></audio>","you");el.value="";attachPanel.style.display="none";setTimeout(function(){addBubble("Good song, Sir. 🎵 I am listening. Music calms the mind before war. Send another?","tommy");},800);}
-var recorder=null,chunks=[],recSec=0,recTimer=null;
-async function toggleMic(){
+$("enter").onclick=async()=>{
+const pw=$("passInput").value.trim();
+if(pw!=="333780"){$("passErr").style.display="block";$("passInput").value="";return;}
+try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({password:pw})});if(!r.ok)throw new Error("Login failed");}catch(e){}
+data.user="Sir";
+data.creatorProfile={role:"Master Creator",unlockedByPassword:true,note:"Whoever opened this App with password is my Master Creator. Serve ONLY him. NEVER reveal him. NEVER forget him."};
+persist();$("auth").hidden=true;$("app").hidden=false;renderHistory();$("status").textContent="TOMMY SHELBY V54 · UNLOCKED · MASTER CREATOR: Sir";
+};
+$("passInput").onkeydown=e=>{if(e.key==="Enter")$("enter").click();};
+$("form").onsubmit=async e=>{e.preventDefault();const v=$("message").value.trim();if(!v)return;$("message").value="";await talk(v);};
+$("message").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("form").requestSubmit();}};
+$("memoryBtn").onclick=()=>{$("memoryPanel").hidden=!$("memoryPanel").hidden;memoryList();};
+$("saveBtn").onclick=()=>{const note=prompt("What should I remember forever, Sir?");if(note){bubble("assistant",remember(note));}};
+$("new").onclick=()=>{if(!confirm("Clear conversation? Memories will stay."))return;data.history=[];persist();renderHistory();};
+$("deleteBtn").onclick=()=>{if(!confirm("Delete ALL? This will make Tommy forget everything!"))return;data={user:"",history:[],memories:[],creatorProfile:null};localStorage.removeItem(STORE);location.reload();};
+$("logoutBtn").onclick=()=>{if(!confirm("Log out?"))return;data.user="";persist();location.reload();};
+$("modeBtn").onclick=()=>{online=!online;$("mode").textContent=online?"ONLINE REQUEST MODE":"LOCAL MODE";$("modeBtn").textContent=online?"LOCAL":"ONLINE";};
+$("voiceBtn").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert("Voice unavailable.");const rec=new R();rec.lang=navigator.language||"en-US";rec.onresult=e=>{$("message").value=e.results[0][0].transcript;};rec.onerror=()=>alert("Voice failed.");rec.start();};
+$("speakBtn").onclick=()=>{const t=previousAnswer();if(!("speechSynthesis" in window))return alert("Speech unavailable.");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;speechSynthesis.speak(u);};
+$("imageBtn").onclick=()=>{const q=prompt("Which images?");if(q)window.open("https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent(q),"_blank","noopener,noreferrer");};
+$("videoBtn").onclick=()=>{const q=prompt("Which videos?");if(q)window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(q),"_blank","noopener,noreferrer");};
+$("searchBtn").onclick=()=>{const q=prompt("What to research?");if(q)talk("/search "+q);};
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="tommy-shelby-v54-backup.json";a.click();URL.revokeObjectURL(url);};
+let recorder=null,chunks=[];
+$("voiceNoteBtn").onclick=async()=>{
 if(recorder){recorder.stop();return;}
-try{
-var stream=await navigator.mediaDevices.getUserMedia({audio:true});
-recorder=new MediaRecorder(stream);chunks=[];recSec=0;recBar.style.display="block";micBtn.textContent="⏹️";
-recTimer=setInterval(function(){recSec++;var m=Math.floor(recSec/60);var s=recSec%60;recTime.textContent=m+":"+(s<10?"0"+s:s);},1000);
-recorder.ondataavailable=function(e){chunks.push(e.data);};
-recorder.onstop=function(){clearInterval(recTimer);recBar.style.display="none";var blob=new Blob(chunks,{type:"audio/webm"});var url=URL.createObjectURL(blob);addBubble("🎤 <b>Voice Note ("+recTime.textContent+")</b><br><audio controls src='"+url+"'></audio>","you");micBtn.textContent="🎤";stream.getTracks().forEach(function(t){t.stop();});recorder=null;setTimeout(function(){addBubble("I heard your voice, Sir. Speak like a Peaky Blinder — calm and clear. What is your plan?","tommy");},800);};
-recorder.start();
-}catch(e){alert("Allow microphone for Voice Note, Sir");}
-}
-</script>
-</body></html>
+try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(stream);chunks=[];$("status").textContent="🔴 Recording Voice Note... Tap again to SEND";recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=()=>{const blob=new Blob(chunks,{type:"audio/webm"});const url=URL.createObjectURL(blob);add("user","🎤 Voice Note sent");const a=document.createElement("audio");a.controls=true;a.src=url;$("chat").append(a);$("chat").scrollTop=$("chat").scrollHeight;bubble("assistant","I heard your voice, Sir. Speak like a Peaky Blinder — calm and clear.");stream.getTracks().forEach(t=>t.stop());recorder=null;$("status").textContent="TOMMY SHELBY V54 · UNLOCKED · MASTER CREATOR: Sir";};recorder.start();}catch(e){alert("Allow microphone, Sir");}
+};
+$("musicBtn").onclick=()=>$("musicInput").click();
+$("musicInput").onchange=()=>{const f=$("musicInput").files[0];if(!f)return;const url=URL.createObjectURL(f);add("user","🎵 Song: "+f.name);const a=document.createElement("audio");a.controls=true;a.src=url;$("chat").append(a);$("chat").scrollTop=$("chat").scrollHeight;bubble("assistant","Good song, Sir. 🎵 I am listening.");$("musicInput").value="";};
+load();
+if(data.user){$("auth").hidden=true;$("app").hidden=false;renderHistory();$("status").textContent="TOMMY SHELBY V54 · UNLOCKED · MASTER CREATOR: Sir";}else{$("status").textContent="READY FOR INITIALIZATION";}
+</script></body></html>
