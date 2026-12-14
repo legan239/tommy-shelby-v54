@@ -1017,8 +1017,7 @@ app.post("/api/chat", async (req,res)=>{
           model:"gpt-4o-mini",
           messages:[
           {role:"system", content: TOMMY_INSTRUCTIONS},
-...store.messages.slice(-40).map(m=>({role:m.role, content:m.content}))
-],
+...store.messages.slice(-40).map(m=>({role:m.role, content:m.content}))],
 max_tokens:3000, temperature:0.7
        })
 });       
