@@ -1021,7 +1021,7 @@ app.post("/api/chat", async (req,res)=>{
 max_tokens:3000, temperature:0.7
        })
 });       
-      const data await r.json();
+      const data = await r.json();
       if(data?.choices?.[0]?.message?.content) reply = data.choices[0].message.content;
     }catch(e){ console.log("OpenAI failed"); }
   }
