@@ -7,70 +7,92 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b141a;color:#fff;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
-/* HEADER - LIKE YOUR SCREENSHOT */
-header{background:#1f2c34;padding:8px 8px;display:flex;align-items:center;gap:8px}
+header{background:#1f2c34;padding:8px;display:flex;align-items:center;gap:8px}
 .back{font-size:24px;color:#fff;background:none;border:0}
 .dp{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#333}
 .dp img{width:100%;height:100%;object-fit:cover}
-.hname{flex:1;min-width:0}
-.hname b{font-size:16px;font-weight:600;display:block}
-.hname span{font-size:12px;color:#a7a18f}
-.dots{font-size:22px;background:none;border:0;color:#fff;padding:0 6px}
-/* CHAT - WHATSAPP DOODLE DARK */
+.hname{flex:1}.hname b{font-size:16px;display:block}.hname span{font-size:12px;color:#a7a18f}
+.dots{font-size:22px;background:none;border:0;color:#fff}
 #chat{flex:1;overflow:auto;padding:12px 10px;background:#0b141a;background-image:url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');background-size:300px}
-.today{text-align:center;margin:8px 0}
-.today span{background:#1f2c34;color:#ffd279;padding:6px 14px;border-radius:8px;font-size:12px}
-.msg{max-width:82%;padding:8px 10px;margin:6px 0;border-radius:8px;font-size:15px;white-space:pre-wrap;line-height:1.4;position:relative}
+.today{text-align:center;margin:8px 0}.today span{background:#1f2c34;color:#ffd279;padding:6px 14px;border-radius:8px;font-size:12px}
+.msg{max-width:82%;padding:8px 10px;margin:6px 0;border-radius:8px;font-size:15px;white-space:pre-wrap;line-height:1.4}
 .you{background:#005c4b;margin-left:auto;border-top-right-radius:0}
-.empty{color:#a7a18f;text-align:center;margin-top:60px;font-size:13px}
-/* BOTTOM - LIKE WHATSAPP */
+.msg img{max-width:100%;border-radius:8px;display:block}
+.msg video{max-width:100%;border-radius:8px}
+.msg small{display:block;text-align:right;font-size:10px;color:#cfe8d8;margin-top:4px}
 .composer{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#0b141a}
-.inputbox{flex:1;display:flex;align-items:center;gap:8px;background:#1f2c34;border-radius:24px;padding:6px 10px}
-.inputbox span{font-size:22px}
-.inputbox input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-size:16px;padding:8px 0}
-.inputbox button{background:none;border:0;color:#a7a18f;font-size:20px}
-.mic{width:48px;height:48px;border-radius:50%;background:#00a884;border:0;font-size:22px;flex-shrink:0}
-.sendbtn{width:48px;height:48px;border-radius:50%;background:#00a884;border:0;font-size:20px;flex-shrink:0;display:none}
+.inputbox{flex:1;display:flex;align-items:center;gap:4px;background:#1f2c34;border-radius:24px;padding:4px 8px}
+.inputbox input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-size:16px;padding:8px 2px}
+.iconbtn{background:none;border:0;font-size:22px;color:#a7a18f}
+.mic,.sendbtn{width:48px;height:48px;border-radius:50%;background:#00a884;border:0;font-size:22px;flex-shrink:0}
+.sendbtn{display:none}
+#emojiPanel{display:none;background:#1f2c34;border-top:1px solid #333}
+.emojiTabs{display:flex;overflow-x:auto;background:#2a3942;padding:4px}
+.emojiTabs button{background:none;border:0;font-size:22px;padding:8px 10px;opacity:.6}
+.emojiTabs button.active{opacity:1;background:#005c4b;border-radius:8px}
+#emojiGrid{padding:10px;max-height:210px;overflow:auto;display:flex;flex-wrap:wrap;gap:2px}
+#emojiGrid span{font-size:28px;padding:6px;cursor:pointer}
+#attachPanel{display:none;background:#1f2c34;padding:12px;gap:10px}
+#attachPanel button{flex:1;background:#2a3942;border:0;color:#fff;padding:12px;border-radius:12px;font-size:14px}
+.rec{background:#ff5252!important}
 </style></head>
 <body>
-<header>
-<button class="back">←</button>
-<div class="dp"><img src="https://i.pinimg.com/736x/8b/0a/2e/8b0a2e0a5e0a0a0a0a0a0a0a0a0a0a0a0.jpg" onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84c0b8f9d?w=200&q=80'" alt="T"></div>
-<div class="hname"><b>TOMMY SHELBY</b><span>Online</span></div>
-<button class="dots">⋮</button>
-</header>
-<div id="chat">
-<div class="today"><span>Today</span></div>
-<div class="empty">Tommy Shelby App<br>AI not installed yet</div>
-</div>
+<header><button class="back">←</button>
+<div class="dp"><img src="/dp.jpg" alt="T"></div>
+<div class="hname"><b>TOMMY SHELBY</b><span>Online</span></div><button class="dots">⋮</button></header>
+<div id="chat"><div class="today"><span>Today</span></div></div>
+<div id="emojiPanel"><div class="emojiTabs" id="emojiTabs"></div><div id="emojiGrid"></div></div>
+<div id="attachPanel"><button id="btnPhoto">🖼️ Photo / Video</button><button id="btnDoc">📄 Document</button><button id="btnCamera2">📷 Camera</button></div>
 <div class="composer">
-<div class="inputbox"><span>😊</span><input id="input" placeholder="Message"><button>📎</button><button>📷</button></div>
-<button class="mic" id="micBtn">🎤</button>
-<button class="sendbtn" id="sendBtn">➤</button>
+<div class="inputbox"><button class="iconbtn" id="emojiBtn">😊</button><input id="input" placeholder="Message"><button class="iconbtn" id="attachBtn">📎</button><button class="iconbtn" id="cameraBtn">📷</button></div>
+<button class="mic" id="micBtn">🎤</button><button class="sendbtn" id="sendBtn">➤</button>
 </div>
+<input type="file" id="fileInput" accept="image/*,video/*,.pdf,.doc,.docx,.txt,.zip" hidden>
+<input type="file" id="cameraInput" accept="image/*,video/*" hidden>
 <script>
 var chat=document.getElementById("chat");
 var input=document.getElementById("input");
 var mic=document.getElementById("micBtn");
 var sendBtn=document.getElementById("sendBtn");
-input.addEventListener("input",function(){
-if(input.value.trim()){mic.style.display="none";sendBtn.style.display="block";}
-else{mic.style.display="block";sendBtn.style.display="none";}
-});
-function send(){
-var m=input.value.trim();
-if(!m) return;
-input.value="";mic.style.display="block";sendBtn.style.display="none";
-var e=chat.querySelector(".empty");
-if(e) e.remove();
-var d=document.createElement("div");
-d.className="msg you";
-d.textContent=m;
-chat.appendChild(d);
-chat.scrollTop=chat.scrollHeight;
-}
-sendBtn.onclick=send;
-input.onkeydown=function(e){if(e.key==="Enter"){send();}};
+var emojiPanel=document.getElementById("emojiPanel");
+var emojiTabs=document.getElementById("emojiTabs");
+var emojiGrid=document.getElementById("emojiGrid");
+var attachPanel=document.getElementById("attachPanel");
+var fileInput=document.getElementById("fileInput");
+var cameraInput=document.getElementById("cameraInput");
+function time(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+function addBubble(html){var d=document.createElement("div");d.className="msg you";d.innerHTML=html+"<small>"+time()+" ✓✓</small>";chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function toggleSend(){if(input.value.trim()){mic.style.display="none";sendBtn.style.display="block";}else{mic.style.display="block";sendBtn.style.display="none";}}
+input.addEventListener("input",toggleSend);
+function sendText(){var m=input.value.trim();if(!m)return;input.value="";toggleSend();emojiPanel.style.display="none";addBubble(m.replace(/</g,"&lt;"));}
+sendBtn.onclick=sendText;
+input.onkeydown=function(e){if(e.key==="Enter")sendText();};
+var EMOJI_CATS={
+"😀 Smileys":"😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🥸 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😡 😠 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾",
+"👋 People":"👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 💪 🦾 🦿 🦵 🦶 👂 🦻 👃 🧠 🦷 🦴 👀 👁️ 👅 👄 💋 🩸 👶 👧 🧒 👦 👩 🧑 👨 👩‍🦱 👨‍🦱 👩‍🦰 👨‍🦰 👱‍♀️ 👱 👴 👵 🙍‍♀️ 🙍‍♂️ 🙎‍♀️ 🙎‍♂️ 🙅‍♀️ 🙅‍♂️ 🙆‍♀️ 🙆‍♂️ 💁‍♀️ 💁‍♂️ 🙋‍♀️ 🙋‍♂️ 🧏‍♀️ 🧏‍♂️ 🙇‍♀️ 🙇‍♂️ 🤦‍♀️ 🤦‍♂️ 🤷‍♀️ 🤷‍♂️ 🧑‍⚕️ 🧑‍🎓 🧑‍🏫 🧑‍⚖️ 🧑‍🌾 🧑‍🍳 🧑‍🔧 🧑‍🏭 🧑‍💼 🧑‍🔬 🧑‍💻 🧑‍🎤 🧑‍🎨 🧑‍✈️ 🧑‍🚀 🧑‍🚒 👮‍♀️ 👮‍♂️ 🕵️‍♀️ 🕵️‍♂️ 💂‍♀️ 💂‍♂️ 👷‍♀️ 👷‍♂️ 🤴 👸 👳‍♀️ 👳‍♂️ 👲 🧕 🤵‍♀️ 🤵‍♂️ 👰‍♀️ 👰‍♂️ 🤰 🤱 👼 🎅 🤶 🦸‍♀️ 🦸‍♂️ 🦹‍♀️ 🦹‍♂️ 🧙‍♀️ 🧙‍♂️ 🧚‍♀️ 🧚‍♂️ 🧛‍♀️ 🧛‍♂️ 🧜‍♀️ 🧜‍♂️ 🧝‍♀️ 🧝‍♂️ 🧞‍♀️ 🧞‍♂️ 🧟‍♀️ 🧟‍♂️ 💃 🕺 🕴️ 👯‍♀️ 👯‍♂️ 🧖‍♀️ 🧖‍♂️ 🧗‍♀️ 🧗‍♂️ 🤺 🏇 ⛷️ 🏂 🏌️‍♀️ 🏌️‍♂️ 🏄‍♀️ 🏄‍♂️ 🚣‍♀️ 🚣‍♂️ 🚵‍♀️ 🚵‍♂️ 🤸‍♀️ 🤸‍♂️ 🤼‍♀️ 🤼‍♂️ 🤽‍♀️ 🤽‍♂️ 🤾‍♀️ 🤾‍♂️ 🤹‍♀️ 🤹‍♂️ 🧘‍♀️ 🧘‍♂️ 🛀 🛌 👭 👫 👬 💏 💑 👪",
+"🐶 Animals":"🐶 🐱 🐭 🐹 🐰 🦊 🦝 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐽 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🦟 🦗 🕷️ 🕸️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🦧 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🦮 🐈 🐓 🦃 🦤 🦚 🦜 🦢 🦩 🕊️ 🐇 🦁 🐿️ 🦔",
+"🍔 Food":"🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🫑 🌽 🥕 🫒 🧄 🧅 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🦴 🌭 🍔 🍟 🍕 🫓 🥪 🥙 🧆 🌮 🌯 🫔 🥗 🥘 🫕 🥫 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍵 🧃 🥤 🧋 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧉 🍾 🧊 🥄 🍴 🍽️ 🥢 🥡",
+"⚽ Activities":"⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🥍 🏏 🪃 🥅 ⛳ 🪁 🏹 🎣 🤿 🥊 🥋 🎽 🛹 🛷 ⛸️ 🥌 🎿 ⛷️ 🏂 🪂 🏋️‍♀️ 🏋️‍♂️ 🤼‍♀️ 🤼‍♂️ 🤸‍♀️ 🤸‍♂️ ⛹️‍♀️ ⛹️‍♂️ 🤺 🤾‍♀️ 🤾‍♂️ 🏌️‍♀️ 🏌️‍♂️ 🏇 🧘‍♀️ 🧘‍♂️ 🏄‍♀️ 🏄‍♂️ 🏊‍♀️ 🏊‍♂️ 🤽‍♀️ 🤽‍♂️ 🚣‍♀️ 🚣‍♂️ 🚵‍♀️ 🚵‍♂️ 🤹‍♀️ 🤹‍♂️ 🎪 🎭 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🎷 🎺 🎸 🪕 🎻 🎲 ♟️ 🎯 🎳 🎮 🎰 🧩",
+"🚗 Travel":"🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🦯 🦼 🦽 🛵 🏍️ 🛺 🚲 🛴 🛹 🛼 🚁 🛸 ✈️ 🛩️ 🛫 🛬 🪂 💺 🛰️ 🚀 🛸 🛶 ⛵ 🚤 🛳️ ⛴️ 🚢 ⚓ 🪝 ⛽ 🚨 🚥 🚦 🛑 🚧 ⚠️ 🚸 ⛔ 🚫 🚳 🚭 🚯 🚱 🚷 📵 🔞 ☢️ ☣️ ⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ ↩️ ↪️ ⤴️ ⤵️ 🔃 🔄 🔙 🔚 🔛 🔜 🔝 🛐 ⚛️ 🕉️ ✡️ ☸️ ☯️ ✝️ ☦️ ☪️ ☮️ 🕎 🔯 ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ ⛎ 🔀 🔁 🔂 ▶️ ⏩ ⏭️ ⏯️ ◀️ ⏪ ⏮️ 🔼 ⏫ 🔽 ⏬ ⏸️ ⏹️ ⏺️ ⏏️ 🎦 🔅 🔆 📶 📳 📴 ♿ 🛗 🛎️ 🧳",
+"💡 Objects":"⌚ 📱 📲 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🖲️ 🕹️ 🗜️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 🎞️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🎚️ 🎛️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🪫 🔌 💡 🔦 🕯️ 🪔 🧯 🛢️ 💸 💵 💴 💶 💷 🪙 💰 💳 💎 ⚖️ 🪜 🧰 🪛 🔧 🔨 ⚒️ 🛠️ ⛏️ 🪚 🔩 ⚙️ 🪤 🧲 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🪦 ⚱️ 🏺 🔮 📿 🧿 🪬 💈 ⚗️ 🔭 🔬 🕳️ 🩹 🩺 💊 💉 🩸 🧬 🦠 🧫 🧪 🌡️ 🧹 🪠 🧺 🧻 🚽 🚿 🛁 🪥 🪒 🧴 🛀 🧷 🧹 🪣 🧽 🪥 🧼 🪑 🛋️ 🛏️ 🪞 🪟 🛌 🧸 🪆 🪡 🧵 🪢",
+"❤️ Symbols":"❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ 🉑 ☢️ ☣️ 📴 📳 🈶 🈚 🈸 🈺 🈷️ ✴️ 🆚 💮 🉐 ㊙️ ㊗️ 🈴 🈵 🈹 🈲 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ⛔ 📛 🚫 ❌ ⭕ 💢 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆 🔱 ⚜️ 🔰 ♻️ ✅ 🈯 💹 ❇️ ✳️ ❎ 🌐 💠 Ⓜ️ 🌀 💤 🏧 🚾 ♿ 🅿️ 🈳 🈂️ 🛂 🛃 🛄 🛅 🚹 🚺 🚼 🚻 🚮 🎦 📶 🈁 🔣 ℹ️ 🔤 🔡 🔠 🆖 🆗 🆙 🆒 🆕 🆓 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🔢 #️⃣ *️⃣ ⏏️ ▶️ ⏸️ ⏯️ ⏹️ ⏺️ ⏭️ ⏮️ ⏩ ⏪ 🔼 🔽 ⏫ ⏬ ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↙️ ↖️ ↕️ ↔️ ↩️ ↪️ ⤴️ ⤵️ 🔀 🔁 🔂 🔄 🔙 🔚 🔛 🔜 🔝",
+"🚩 Flags":"🏳️ 🏴 🏴‍☠️ 🏁 🚩 🎌 🏳️‍🌈 🏳️‍⚧️ 🇦🇫 🇦🇱 🇩🇿 🇦🇩 🇦🇴 🇦🇮 🇦🇶 🇦🇬 🇦🇷 🇦🇲 🇦🇼 🇦🇺 🇦🇹 🇦🇿 🇧🇸 🇧🇭 🇧🇩 🇧🇧 🇧🇾 🇧🇪 🇧🇿 🇧🇯 🇧🇲 🇧🇹 🇧🇴 🇧🇦 🇧🇼 🇧🇷 🇧🇳 🇧🇬 🇧🇫 🇧🇮 🇰🇭 🇨🇲 🇨🇦 🇨🇻 🇰🇾 🇨🇫 🇹🇩 🇨🇱 🇨🇳 🇨🇴 🇰🇲 🇨🇬 🇨🇩 🇨🇷 🇨🇮 🇭🇷 🇨🇺 🇨🇾 🇨🇿 🇩🇰 🇩🇯 🇩🇲 🇩🇴 🇪🇨 🇪🇬 🇸🇻 🇬🇶 🇪🇷 🇪🇪 🇸🇿 🇪🇹 🇫🇯 🇫🇮 🇫🇷 🇬🇦 🇬🇲 🇬🇪 🇩🇪 🇬🇭 🇬🇮 🇬🇷 🇬🇱 🇬🇩 🇬🇵 🇬🇺 🇬🇹 🇬🇬 🇬🇳 🇬🇼 🇬🇾 🇭🇹 🇭🇳 🇭🇰 🇭🇺 🇮🇸 🇮🇳 🇮🇩 🇮🇷 🇮🇶 🇮🇪 🇮🇲 🇮🇱 🇮🇹 🇯🇲 🇯🇵 🇯🇪 🇯🇴 🇰🇿 🇰🇪 🇰🇮 🇰🇵 🇰🇷 🇰🇼 🇰🇬 🇱🇦 🇱🇻 🇱🇧 🇱🇸 🇱🇷 🇱🇾 🇱🇮 🇱🇹 🇱🇺 🇲🇴 🇲🇬 🇲🇼 🇲🇾 🇲🇻 🇲🇱 🇲🇹 🇲🇭 🇲🇷 🇲🇺 🇲🇽 🇲🇩 🇲🇨 🇲🇳 🇲🇪 🇲🇦 🇲🇿 🇲🇲 🇳🇦 🇳🇷 🇳🇵 🇳🇱 🇳🇨 🇳🇿 🇳🇮 🇳🇪 🇳🇬 🇳🇺 🇰🇵 🇲🇰 🇳🇴 🇴🇲 🇵🇰 🇵🇼 🇵🇸 🇵🇦 🇵🇬 🇵🇾 🇵🇪 🇵🇭 🇵🇱 🇵🇹 🇵🇷 🇶🇦 🇷🇴 🇷🇺 🇷🇼 🇼🇸 🇸🇲 🇸🇹 🇸🇦 🇸🇳 🇷🇸 🇸🇨 🇸🇱 🇸🇬 🇸🇽 🇸🇰 🇸🇮 🇸🇧 🇸🇴 🇿🇦 🇸🇸 🇪🇸 🇱🇰 🇸🇩 🇸🇷 🇸🇿 🇸🇪 🇨🇭 🇸🇾 🇹🇼 🇹🇯 🇹🇿 🇹🇭 🇹🇱 🇹🇬 🇹🇴 🇹🇹 🇹🇳 🇹🇷 🇹🇲 🇹🇨 🇹🇻 🇺🇬 🇺🇦 🇦🇪 🇬🇧 🇺🇸 🇺🇾 🇺🇿 🇻🇺 🇻🇦 🇻🇪 🇻🇳 🇾🇪 🇿🇲 🇿🇼"
+};
+var catNames=Object.keys(EMOJI_CATS);
+function renderCat(name){emojiGrid.innerHTML="";EMOJI_CATS[name].split(" ").forEach(function(e){if(!e)return;var s=document.createElement("span");s.textContent=e;s.onclick=function(){input.value+=e;input.focus();toggleSend();};emojiGrid.appendChild(s);});emojiTabs.querySelectorAll("button").forEach(function(b){b.classList.toggle("active",b.dataset.cat===name);});}
+catNames.forEach(function(name){var b=document.createElement("button");b.textContent=name.split(" ")[0];b.dataset.cat=name;b.onclick=function(){renderCat(name);};emojiTabs.appendChild(b);});
+renderCat(catNames[0]);
+document.getElementById("emojiBtn").onclick=function(){attachPanel.style.display="none";var show=emojiPanel.style.display!=="block";emojiPanel.style.display=show?"block":"none";if(show)renderCat(catNames[0]);};
+document.getElementById("attachBtn").onclick=function(){emojiPanel.style.display="none";attachPanel.style.display=attachPanel.style.display==="flex"?"none":"flex";};
+document.getElementById("btnPhoto").onclick=function(){fileInput.click();attachPanel.style.display="none";};
+document.getElementById("btnDoc").onclick=function(){fileInput.click();attachPanel.style.display="none";};
+document.getElementById("btnCamera2").onclick=function(){cameraInput.click();attachPanel.style.display="none";};
+document.getElementById("cameraBtn").onclick=function(){cameraInput.click();};
+function handleFile(file){if(!file)return;var url=URL.createObjectURL(file);if(file.type.startsWith("image/"))addBubble('<img src="'+url+'">');else if(file.type.startsWith("video/"))addBubble('<video src="'+url+'" controls></video>');else addBubble("📄 "+file.name);}
+fileInput.onchange=function(){handleFile(fileInput.files[0]);fileInput.value="";};
+cameraInput.onchange=function(){handleFile(cameraInput.files[0]);cameraInput.value="";};
+var recorder=null,chunks=[];
+mic.onclick=async function(){if(recorder){recorder.stop();return;}try{var stream=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(stream);chunks=[];mic.textContent="⏹️";mic.classList.add("rec");recorder.ondataavailable=function(e){chunks.push(e.data);};recorder.onstop=function(){var blob=new Blob(chunks,{type:"audio/webm"});var url=URL.createObjectURL(blob);addBubble('<audio controls src="'+url+'" style="width:200px"></audio>');mic.textContent="🎤";mic.classList.remove("rec");stream.getTracks().forEach(t=>t.stop());recorder=null;};recorder.start();}catch(e){alert("Allow microphone, Sir.");}};
 document.querySelector(".back").onclick=function(){history.back();};
 </script>
 </body></html>
