@@ -3,15 +3,8 @@
   "version": "54.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
   "scripts": { "start": "node server.js" },
   "dependencies": {
-    "bcryptjs": "^3.0.2",
-    "dotenv": "^16.4.7",
-    "【entity-express¦canonical_name=Express】": "^4.21.2",
-    "【entity-express¦canonical_name=Express】-rate-limit": "^7.4.0",
-    "【entity-express¦canonical_name=Express】-session": "^1.18.1",
-    "helmet": "^7.1.0",
-    "openai": "^6.15.0"
+    "express": "4.21.2"
   }
 }
