@@ -1,138 +1,42 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tommy Shelby</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#090909">
-<meta name="mobile-web-app-capable" content="yes">
 <style>
-*{box-sizing:border-box}
 body{margin:0;background:#0b0b0d;color:#fff;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
-header{background:#17181a;padding:10px 12px;display:flex;align-items:center;gap:10px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#d9b64f;color:#17130a;display:flex;align-items:center;justify-content:center;font:700 20px Georgia,serif}
-.hname{flex:1}.hname b{display:block;font:700 16px Georgia,serif}.hname span{font-size:12px;color:#4ade80}.hname small{font-size:11px;color:#a7a18f}
-.hbtn{background:#26262a;border:1px solid #3a3a3f;color:#e4cb83;border-radius:20px;padding:7px 10px;font-size:12px}
-.features{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#121214}
-.features button,.features select{flex-shrink:0;background:#1c1a15;color:#e4cb83;border:1px solid #5b4926;border-radius:20px;padding:8px 11px;font-size:12px}
-#chat{flex:1;overflow-y:auto;padding:12px 10px}
-.msg{max-width:82%;padding:10px 13px;margin:7px 0;border-radius:16px;white-space:pre-wrap;line-height:1.45;font-size:15px}
-.bot{background:#242118;border:1px solid #403823;border-top-left-radius:4px}
-.you{background:#1e3a5f;margin-left:auto;border-top-right-radius:4px}
-.name{display:block;color:#d9b64f;font-size:11px;margin-bottom:4px;font-weight:bold}
-.you .name{color:#7fb3ff}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
-.gallery img{width:100%;height:150px;object-fit:cover;border-radius:10px}
-.time{font-size:10px;color:#8a8a8a;margin-top:4px;text-align:right}
-.typing{font-size:12px;color:#a7a18f;padding:4px 10px}
-.composer{display:flex;gap:8px;align-items:flex-end;padding:10px;background:#17181a}
-.composer textarea{flex:1;min-height:44px;background:#26262a;color:#fff;border:1px solid #3a3a3f;border-radius:22px;padding:12px 14px;font-size:16px;resize:none;outline:none}
-.send{width:46px;height:46px;border-radius:50%;background:#d9b64f;color:#17130a;border:0;font-size:20px}
-.plus{width:44px;height:44px;border-radius:50%;background:#26262a;color:#fff;border:1px solid #3a3a3f;font-size:22px}
-.doc{font-size:11px;color:#a7a18f;padding:0 10px 6px;background:#17181a}
+header{background:#17181a;padding:12px;display:flex;gap:10px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;background:#d9b64f;color:#000;display:flex;align-items:center;justify-content:center;font:700 20px Georgia,serif}
+.hname{flex:1}.hname b{font:700 16px Georgia,serif}.hname span{font-size:12px;color:#4ade80}
+#chat{flex:1;overflow:auto;padding:12px}
+.msg{max-width:82%;padding:10px 13px;margin:7px 0;border-radius:16px;font-size:15px;white-space:pre-wrap}
+.you{background:#1e3a5f;margin-left:auto}
+.empty{color:#a7a18f;text-align:center;margin-top:80px;font-size:14px}
+.composer{display:flex;gap:8px;padding:10px;background:#17181a}
+.composer input{flex:1;padding:13px;border-radius:22px;border:1px solid #3a3a3f;background:#26262a;color:#fff;font-size:16px;outline:none}
+.send{width:48px;height:48px;border-radius:50%;background:#d9b64f;border:0;font-size:20px}
 </style></head>
 <body>
-<header><div class="avatar">T</div><div class="hname"><b>TOMMY SHELBY</b><span>● Online</span> <small>• AI Inside App</small></div><button class="hbtn" id="clearTop">Clear</button></header>
-<nav class="features">
-<select id="reasoning"><option value="balanced">Balanced</option><option value="advanced" selected>Advanced</option><option value="deep">Deep</option></select>
-<button type="button" id="memoryBtn">🧠 Memory</button>
-<button type="button" id="imagesBtn">🖼️ Images</button>
-<button type="button" id="videosBtn">🎬 Videos</button>
-<button type="button" id="researchBtn">🔍 Research</button>
-<button type="button" id="docBtn">📄 Doc</button>
-<button type="button" id="exportBtn">⬇️ Export</button>
-</nav>
-<div id="chat"><div class="msg bot"><span class="name">TOMMY SHELBY</span><div>I'm Tommy Shelby — as an App. Calm. Sharp. Strategic. I'm inside this App, Boss. What do you need?</div><div class="time">Now</div></div></div>
-<div class="typing" id="status">App ready • Tap a feature or type below</div>
-<div class="composer"><button type="button" class="plus" id="plusBtn">+</button><textarea id="input" placeholder="Message Tommy..." rows="1"></textarea><button type="button" class="send" id="sendBtn">➤</button></div>
-<div class="doc" id="docStatus">No document loaded. Tap 📄 Doc for .txt / .md</div>
-<input type="file" id="fileInput" accept=".txt,.md" hidden>
+<header><div class="avatar">T</div><div class="hname"><b>TOMMY SHELBY</b><br><span>● Online</span></div></header>
+<div id="chat"><div class="empty">Tommy Shelby App<br><br>App created.<br>AI not installed yet.<br><br>Features will be installed later.</div></div>
+<div class="composer"><input id="input" placeholder="Type here..."><button class="send" id="sendBtn">➤</button></div>
 <script>
-(function(){
-var chat=document.getElementById("chat"), input=document.getElementById("input"), statusEl=document.getElementById("status");
-function timeNow(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
-function bubble(role,text,html){
-var el=document.createElement("div");el.className="msg "+(role==="user"?"you":"bot");
-var who=document.createElement("span");who.className="name";who.textContent=role==="user"?"YOU":"TOMMY SHELBY";
-var body=document.createElement("div");body.textContent=text;el.appendChild(who);el.appendChild(body);
-if(html){var ex=document.createElement("div");ex.innerHTML=html;el.appendChild(ex);}
-var tm=document.createElement("div");tm.className="time";tm.textContent=timeNow();el.appendChild(tm);
-chat.appendChild(el);chat.scrollTop=chat.scrollHeight;
-}
-var memories=[];try{memories=JSON.parse(localStorage.getItem("tommy_memory")||"[]");}catch(e){memories=[];}
-var cache={};try{cache=JSON.parse(localStorage.getItem("tommy_cache")||"{}");}catch(e){cache={};}
-var docText="", lastTopic="", lastAnswer="";
-function save(){try{localStorage.setItem("tommy_memory",JSON.stringify(memories.slice(-50)));localStorage.setItem("tommy_cache",JSON.stringify(cache));}catch(e){}}
-function searchWiki(q, cb){
-q=q.replace(/[?!.]+$/,"").trim();
-if(cache[q] && Date.now()-cache[q].t<86400000){cb(cache[q].a);return;}
-fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch="+encodeURIComponent(q)+"&gsrlimit=1&prop=extracts&exintro&explaintext").then(function(r){return r.json();}).then(function(w){
-var out="";
-if(w && w.query){var p=w.query.pages;var k=Object.keys(p)[0];if(p[k] && p[k].extract) out=p[k].extract;}
-out=(out||"").replace(/\s+/g," ").trim();
-if(out.length>650){out=out.substring(0,650);var dot=out.lastIndexOf(". ");if(dot>150) out=out.substring(0,dot+1);}
-if(out){cache[q]={a:out,t:Date.now()};save();}
-cb(out);
-}).catch(function(){cb("");});
-}
-function cleanPic(m){
-var s=m.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-s=s.replace(/\b(send|to|me|a|an|the|picture|pictures|pic|pics|photo|photos|image|images|find|show|give|please|pls|plz|i|need|you|want|can|cant|cannot|could|would|should|for|of|another|one|get|got|bring|fetch|look|search)\b/g," ").replace(/\s+/g," ").trim();
-if(s.indexOf("tomm")>=0||s.indexOf("tommy")>=0) return "Tommy Shelby";
-if(s.indexOf("ronaldo")>=0) return "【entity-Cristiano Ronaldo¦canonical_name=Cristiano Ronaldo】";
-if(s.indexOf("messi")>=0) return "【entity-Lionel Messi¦canonical_name=Lionel Messi】";
-if(s.indexOf("cillian")>=0) return "Cillian Murphy";
-return s||"lion";
-}
-function searchImages(q){
-fetch("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+q)+"&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=600&format=json&origin=*").then(function(r){return r.json();}).then(function(data){
-var pages=Object.values(data.query?data.query.pages:{});
-var html='<div class="gallery">'+pages.map(function(p){var info=p.imageinfo?p.imageinfo[0]:null;return info?'<a target="_blank" href="'+info.descriptionurl+'"><img loading="lazy" src="'+info.thumburl+'"></a>':'';}).join("")+'</div>';
-if(pages.length) bubble("assistant","I found these for "+q+", Boss. Tap one to open.",html);
-else bubble("assistant","No image for "+q+", Boss. Try exact name.");
-}).catch(function(){bubble("assistant","Image search needs internet, Boss.");});
-}
-function reply(text){ bubble("assistant", text); statusEl.textContent="App ready • AI inside"; }
-function handle(){
-var m=input.value.trim(); if(!m) return;
+var chat=document.getElementById("chat");
+var input=document.getElementById("input");
+function send(){
+var m=input.value.trim();
+if(!m) return;
 input.value="";
-bubble("user", m);
-statusEl.textContent="Tommy is typing...";
-var l=m.toLowerCase().trim(); var L=" "+l+" ";
-setTimeout(function(){
-if(l.indexOf("/remember")===0){var note=m.slice(10).trim(); if(note){memories.push(note);save(); reply("Saved, Boss. I remember it.");} else reply("Give me detail after /remember."); return;}
-if(l==="/memory"){ reply(memories.length?"Your memories:\n"+memories.map(function(x,i){return (i+1)+". "+x;}).join("\n"):"No memories yet."); return;}
-if(l==="hi"||l==="hello"||l==="hey"||l.indexOf("hi ")===0){reply("Hello, Boss. Sit down. Whiskey? What do you need?"); return;}
-if(l==="sasa"||l==="niaje"||l==="mambo"||l==="poa"){reply("Poa sana, Boss. Niko hapa. Niambie — Swahili ama English?"); return;}
-if(l==="how are you"){reply("I'm steady, Boss. Always steady. How are you?"); return;}
-if(l==="who are you"){reply("I'm Tommy Shelby — as an App. Fictional character inspired. Calm, intelligent, strategic, direct."); return;}
-if(L.indexOf(" joke")>=0){reply("A man walks into a pub in Small Heath... orders whiskey. Bartender says, 'Tommy Shelby sent you?' Man says, 'No. I sent myself.' That's confidence, Boss."); return;}
-if(/^[0-9\s()+\-*/%.]+$/.test(m)){try{var r=Function('"use strict";return ('+m+')')(); if(isFinite(r)){reply("The answer is "+r+", Boss."); return;}}catch(e){}}
-if(l.indexOf("picture")>=0||l.indexOf(" pic")>=0||l.indexOf("photo")>=0||l.indexOf("image")>=0){var q=cleanPic(m); lastTopic=q; searchImages(q); statusEl.textContent="App ready • AI inside"; return;}
-if(l.indexOf("video")>=0){var q2=m.toLowerCase().replace(/video|find|show|send|give|me|please|pls|plz/gi," ").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()||"football"; bubble("assistant","Videos for "+q2+", Boss.",'<p><a target="_blank" style="color:#e6cb7a" href="https://www.youtube.com/results?search_query='+encodeURIComponent(q2)+'">Open video results</a></p>'); statusEl.textContent="App ready • AI inside"; return;}
-if(l.indexOf("who is ")===0||l.indexOf("what is ")===0||l.indexOf("where is ")===0||l.indexOf("when is ")===0||l.indexOf("tell me about ")===0||l.indexOf("explain ")===0){
-var t=m.replace(/^(who is|what is|where is|when is|tell me about|explain)\s+/i,"").replace(/[?!.]+$/,"").trim()||m;
-lastTopic=t; bubble("assistant","Searching for "+t+"...");
-searchWiki(t,function(a){ if(a){lastAnswer=a; reply("Listen carefully, Boss: "+a+" Want deeper? Say 'tell me more'.");} else reply("Nothing clear on "+t+", Boss. Give me exact name."); });
-return;
+var e=chat.querySelector(".empty");
+if(e) e.remove();
+var d=document.createElement("div");
+d.className="msg you";
+d.textContent=m;
+chat.appendChild(d);
+chat.scrollTop=chat.scrollHeight;
 }
-if(l==="tell me more"||l==="more"){ if(lastTopic&&lastAnswer) reply("About "+lastTopic+", listen: "+lastAnswer); else reply("More about what, Boss?"); return;}
-if(docText && (L.indexOf(" document")>=0||L.indexOf(" summarize")>=0)){ reply("About your document, Boss: "+docText.slice(0,800)+"..."); return;}
-if(memories.length){var memText=memories.join(" ").toLowerCase(); if(l.split(" ").some(function(w){return w.length>3 && memText.indexOf(w)>=0;})){reply("I remember, Boss: "+memories[memories.length-1]+". Tell me more."); return;}}
-reply("I hear you, Boss. I understand Swahili, English, Sheng, typos. Give me more detail. I can calculate, save with /remember, find images, videos, research.");
-}, 300);
-}
-document.getElementById("sendBtn").addEventListener("click", handle);
-input.addEventListener("keydown", function(e){ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); handle(); }});
-document.getElementById("clearTop").addEventListener("click", function(){ if(confirm("Clear chat?")){chat.innerHTML=""; bubble("assistant","Cleared, Boss. What do you need?");}});
-document.getElementById("memoryBtn").addEventListener("click", function(){var mm=prompt("What should I remember, Boss?"); if(!mm) return; memories.push(mm); save(); bubble("assistant","Saved, Boss: "+mm);});
-document.getElementById("imagesBtn").addEventListener("click", function(){var q=prompt("What images, Boss?"); if(q) searchImages(cleanPic(q));});
-document.getElementById("videosBtn").addEventListener("click", function(){var q=prompt("What videos, Boss?"); if(q) bubble("assistant","Videos for "+q,'<p><a target="_blank" style="color:#e6cb7a" href="https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'">Open videos</a></p>');});
-document.getElementById("researchBtn").addEventListener("click", function(){var q=prompt("What to research, Boss?"); if(!q) return; searchWiki(q,function(a){bubble("assistant", a?"Research: "+a:"Nothing found for "+q);});});
-document.getElementById("docBtn").addEventListener("click", function(){document.getElementById("fileInput").click();});
-document.getElementById("fileInput").addEventListener("change", function(){var f=this.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){docText=rd.result.slice(0,30000); document.getElementById("docStatus").textContent="Loaded: "+f.name; bubble("assistant","Document loaded, Boss: "+f.name);}; rd.readAsText(f);});
-document.getElementById("exportBtn").addEventListener("click", function(){var blob=new Blob([JSON.stringify({name:"Tommy Shelby",memories:memories},null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tommy-shelby-backup.json";a.click();});
-document.getElementById("plusBtn").addEventListener("click", function(){var a=prompt("Type MEMORY, IMAGES, VIDEOS, RESEARCH, DOC"); if(!a) return; a=a.toLowerCase(); if(a.indexOf("memory")>=0) document.getElementById("memoryBtn").click(); if(a.indexOf("image")>=0) document.getElementById("imagesBtn").click(); if(a.indexOf("video")>=0) document.getElementById("videosBtn").click(); if(a.indexOf("research")>=0) document.getElementById("researchBtn").click(); if(a.indexOf("doc")>=0) document.getElementById("docBtn").click();});
-})();
+document.getElementById("sendBtn").onclick=send;
+input.onkeydown=function(e){if(e.key==="Enter"){send();}};
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>
 </body></html>
