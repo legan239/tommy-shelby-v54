@@ -1,2 +1,2 @@
-# tommy-shelby-v42
-Tommy Shelby V42 AI - By Order of the P.B.
+# tommy-shelby-v54
+Tommy Shelby V54 AI - By Order of the P.B.
