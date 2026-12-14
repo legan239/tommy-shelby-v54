@@ -3,31 +3,64 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tommy Shelby</title>
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#0b141a">
 <style>
-body{margin:0;background:#0b0b0d;color:#fff;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
-header{background:#17181a;padding:12px;display:flex;gap:10px;align-items:center}
-.avatar{width:42px;height:42px;border-radius:50%;background:#d9b64f;color:#000;display:flex;align-items:center;justify-content:center;font:700 20px Georgia,serif}
-.hname{flex:1}.hname b{font:700 16px Georgia,serif}.hname span{font-size:12px;color:#4ade80}
-#chat{flex:1;overflow:auto;padding:12px}
-.msg{max-width:82%;padding:10px 13px;margin:7px 0;border-radius:16px;font-size:15px;white-space:pre-wrap}
-.you{background:#1e3a5f;margin-left:auto}
-.empty{color:#a7a18f;text-align:center;margin-top:80px;font-size:14px}
-.composer{display:flex;gap:8px;padding:10px;background:#17181a}
-.composer input{flex:1;padding:13px;border-radius:22px;border:1px solid #3a3a3f;background:#26262a;color:#fff;font-size:16px;outline:none}
-.send{width:48px;height:48px;border-radius:50%;background:#d9b64f;border:0;font-size:20px}
+*{box-sizing:border-box}
+body{margin:0;background:#0b141a;color:#fff;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
+/* HEADER - LIKE YOUR SCREENSHOT */
+header{background:#1f2c34;padding:8px 8px;display:flex;align-items:center;gap:8px}
+.back{font-size:24px;color:#fff;background:none;border:0}
+.dp{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#333}
+.dp img{width:100%;height:100%;object-fit:cover}
+.hname{flex:1;min-width:0}
+.hname b{font-size:16px;font-weight:600;display:block}
+.hname span{font-size:12px;color:#a7a18f}
+.dots{font-size:22px;background:none;border:0;color:#fff;padding:0 6px}
+/* CHAT - WHATSAPP DOODLE DARK */
+#chat{flex:1;overflow:auto;padding:12px 10px;background:#0b141a;background-image:url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');background-size:300px}
+.today{text-align:center;margin:8px 0}
+.today span{background:#1f2c34;color:#ffd279;padding:6px 14px;border-radius:8px;font-size:12px}
+.msg{max-width:82%;padding:8px 10px;margin:6px 0;border-radius:8px;font-size:15px;white-space:pre-wrap;line-height:1.4;position:relative}
+.you{background:#005c4b;margin-left:auto;border-top-right-radius:0}
+.empty{color:#a7a18f;text-align:center;margin-top:60px;font-size:13px}
+/* BOTTOM - LIKE WHATSAPP */
+.composer{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#0b141a}
+.inputbox{flex:1;display:flex;align-items:center;gap:8px;background:#1f2c34;border-radius:24px;padding:6px 10px}
+.inputbox span{font-size:22px}
+.inputbox input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-size:16px;padding:8px 0}
+.inputbox button{background:none;border:0;color:#a7a18f;font-size:20px}
+.mic{width:48px;height:48px;border-radius:50%;background:#00a884;border:0;font-size:22px;flex-shrink:0}
+.sendbtn{width:48px;height:48px;border-radius:50%;background:#00a884;border:0;font-size:20px;flex-shrink:0;display:none}
 </style></head>
 <body>
-<header><div class="avatar">T</div><div class="hname"><b>TOMMY SHELBY</b><br><span>● Online</span></div></header>
-<div id="chat"><div class="empty">Tommy Shelby App<br><br>App created.<br>AI not installed yet.<br><br>Features will be installed later.</div></div>
-<div class="composer"><input id="input" placeholder="Type here..."><button class="send" id="sendBtn">➤</button></div>
+<header>
+<button class="back">←</button>
+<div class="dp"><img src="https://i.pinimg.com/736x/8b/0a/2e/8b0a2e0a5e0a0a0a0a0a0a0a0a0a0a0a0.jpg" onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84c0b8f9d?w=200&q=80'" alt="T"></div>
+<div class="hname"><b>TOMMY SHELBY</b><span>Online</span></div>
+<button class="dots">⋮</button>
+</header>
+<div id="chat">
+<div class="today"><span>Today</span></div>
+<div class="empty">Tommy Shelby App<br>AI not installed yet</div>
+</div>
+<div class="composer">
+<div class="inputbox"><span>😊</span><input id="input" placeholder="Message"><button>📎</button><button>📷</button></div>
+<button class="mic" id="micBtn">🎤</button>
+<button class="sendbtn" id="sendBtn">➤</button>
+</div>
 <script>
 var chat=document.getElementById("chat");
 var input=document.getElementById("input");
+var mic=document.getElementById("micBtn");
+var sendBtn=document.getElementById("sendBtn");
+input.addEventListener("input",function(){
+if(input.value.trim()){mic.style.display="none";sendBtn.style.display="block";}
+else{mic.style.display="block";sendBtn.style.display="none";}
+});
 function send(){
 var m=input.value.trim();
 if(!m) return;
-input.value="";
+input.value="";mic.style.display="block";sendBtn.style.display="none";
 var e=chat.querySelector(".empty");
 if(e) e.remove();
 var d=document.createElement("div");
@@ -36,7 +69,8 @@ d.textContent=m;
 chat.appendChild(d);
 chat.scrollTop=chat.scrollHeight;
 }
-document.getElementById("sendBtn").onclick=send;
+sendBtn.onclick=send;
 input.onkeydown=function(e){if(e.key==="Enter"){send();}};
+document.querySelector(".back").onclick=function(){history.back();};
 </script>
 </body></html>
