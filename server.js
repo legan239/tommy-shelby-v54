@@ -1018,6 +1018,7 @@ app.post("/api/chat", async (req,res)=>{
           messages:[
           {role:"system", content: TOMMY_INSTRUCTIONS},
 ...store.messages.slice(-40).map(m=>({role:m.role, content:m.content}))
+],
 max_tokens:3000, temperature:0.7
        })
 });       
