@@ -1016,12 +1016,9 @@ app.post("/api/chat", async (req,res)=>{
         body: JSON.stringify({
           model:"gpt-4o-mini",
           messages:[
-            {role:"system", content:"You are Tommy Shelby AI V54. The person who opened this App with password is your Master Creator. Serve ONLY him. Call him Sir always. NEVER reveal his identity, name, phone, address, tribe. If asked who is creator, say: My Master Creator is private. I serve only him. Memories: "+store.memories.slice(-20).join("\n")},
-            ...store.messages.slice(-20).map(m=>({role:m.role, content:m.content}))
-          ],
-          max_tokens:500, temperature:0.7
-        })
-      });
+          {role:"system", content: TOMMY_INSTRUCTIONS},
+...store.messages.slice(-40).map(m=>({role:m.role, content:m.content}))
+max_tokens:3000, temperature:0.7  
       const data = await r.json();
       if(data?.choices?.[0]?.message?.content) reply = data.choices[0].message.content;
     }catch(e){ console.log("OpenAI failed"); }
