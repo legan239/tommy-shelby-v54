@@ -3,9 +3,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tommy Shelby V42</title>
 <meta name="theme-color" content="#090909">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 body{margin:0;background:#090909;color:#f3eee1;font-family:Georgia,serif}
 main{max-width:850px;margin:auto;padding:14px 12px}
@@ -22,75 +19,93 @@ h1{color:#d9b64f;margin:0}h1 span{font-size:11px;background:#d9b64f;color:#17130
 .composer{display:flex;gap:8px;margin-top:10px}
 .composer textarea{flex:1;min-height:52px;background:#202020;color:#fff;border:1px solid #554727;border-radius:10px;padding:13px;font-size:16px}
 .doc{font:12px Arial;color:#a7a18f;margin-top:6px}
+#debug{font:11px Arial;color:#ff9a9a;margin-top:8px;white-space:pre-wrap}
 </style></head>
 <body><main>
-<h1>TOMMY SHELBY <span>V42</span></h1>
-<div class="sub">V42 • BY ORDER OF THE P.B. • MEMORY • RESEARCH • DOCUMENTS</div>
+<h1>TOMMY SHELBY <span>V42.1 FIXED</span></h1>
+<div class="sub">V42.1 • BY ORDER OF THE P.B. • MEMORY • RESEARCH • DOCUMENTS</div>
 <nav class="tools">
 <select id="reasoning"><option value="balanced">Balanced</option><option value="advanced" selected>Advanced</option><option value="deep">Deep</option></select>
-<button id="memoryBtn">MEMORY</button>
-<button id="researchBtn">RESEARCH</button>
-<button id="docBtn">UPLOAD DOC</button>
-<button id="exportBtn">EXPORT</button>
-<button id="clearBtn">CLEAR</button>
+<button id="memoryBtn" type="button">MEMORY</button>
+<button id="researchBtn" type="button">RESEARCH</button>
+<button id="docBtn" type="button">UPLOAD DOC</button>
+<button id="exportBtn" type="button">EXPORT</button>
+<button id="clearBtn" type="button">CLEAR</button>
 <input type="file" id="fileInput" accept=".txt,.md" hidden>
 </nav>
-<div id="chat"></div>
-<form id="form" class="composer"><textarea id="input" placeholder="Talk to Tommy V42, Boss…"></textarea><button class="send">SEND</button></form>
+<div id="chat">
+<div class="msg bot"><span class="name">TOMMY SHELBY V42</span><div>I'm Tommy Shelby V42. Calm. Sharp. Strategic. I remember, I research, I read documents. What do you need, Boss?</div></div>
+</div>
+<div id="debug"></div>
+<form id="form" class="composer"><textarea id="input" placeholder="Talk to Tommy V42, Boss…"></textarea><button class="send" type="submit">SEND</button></form>
 <div class="doc" id="docStatus">No document loaded. Tap UPLOAD DOC for .txt / .md</div>
 </main>
 <script>
-(()=>{
+try{
 const $=id=>document.getElementById(id);
-const chat=$("chat"),input=$("input");
-let deviceId=localStorage.getItem("ts42_device");
-if(!deviceId){deviceId="dev_"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem("ts42_device",deviceId);}
-let history=JSON.parse(localStorage.getItem("ts42_history")||"[]");
+const chat=$("chat"),input=$("input"),debug=$("debug");
+function log(t){debug.textContent=t;}
+let deviceId=null;
+try{deviceId=localStorage.getItem("ts42_device");}catch(e){}
+if(!deviceId){deviceId="dev_"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{localStorage.setItem("ts42_device",deviceId);}catch(e){}}
+let history=[];
+try{history=JSON.parse(localStorage.getItem("ts42_history")||"[]");}catch(e){history=[];}
 let docText="";
+function save(){try{localStorage.setItem("ts42_history",JSON.stringify(history.slice(-20)));}catch(e){}}
 function bubble(role,text){
 const el=document.createElement("div");el.className="msg "+(role==="user"?"you":"bot");
 const who=document.createElement("span");who.className="name";who.textContent=role==="user"?"YOU":"TOMMY SHELBY V42";
-const body=document.createElement("div");body.textContent=text;el.append(who,body);chat.append(el);chat.scrollTop=chat.scrollHeight;
+const body=document.createElement("div");body.textContent=text;el.append(who,body);chat.append(el);chat.scrollTop=chat.scrollHeight;return el;
 }
-function render(){chat.innerHTML="";if(!history.length) bubble("assistant","I'm Tommy Shelby V42. Calm. Sharp. Strategic. I remember, I research, I read documents. What do you need, Boss?");history.forEach(m=>bubble(m.role,m.content));}
+if(history.length){history.forEach(m=>bubble(m.role,m.content));}
 async function send(){
-const msg=input.value.trim();if(!msg)return;input.value="";
-history.push({role:"user",content:msg});localStorage.setItem("ts42_history",JSON.stringify(history.slice(-20)));bubble("user",msg);
-bubble("assistant","Thinking, Boss…");
+const msg=input.value.trim();if(!msg){log("Empty message, Boss.");return;}
+input.value="";
+history.push({role:"user",content:msg});save();bubble("user",msg);
+const thinking=bubble("assistant","Thinking, Boss… (waking Render, 30-50s if sleeping)");
+log("Sending to /api/chat... deviceId="+deviceId);
 try{
-const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({deviceId,message:msg,history:history.slice(-20),reasoning:$("reasoning").value,document:docText})});
-const d=await r.json();
-chat.lastChild.remove();
-if(d.reply){history.push({role:"assistant",content:d.reply});localStorage.setItem("ts42_history",JSON.stringify(history.slice(-20)));bubble("assistant",d.reply);}
-else bubble("assistant","Error, Boss: "+(d.error||"AI failed. Check API key in Render."));
-}catch(e){chat.lastChild.remove();bubble("assistant","Server offline, Boss. Check Render service is running.");}
+const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),90000);
+const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({deviceId,message:msg,history:history.slice(-20),reasoning:$("reasoning").value,document:docText}),signal:ctrl.signal});
+clearTimeout(timer);
+log("Server replied status: "+r.status);
+const txt=await r.text();
+let d={};try{d=JSON.parse(txt);}catch(e){d={error:"Bad JSON: "+txt.slice(0,300)}}
+thinking.remove();
+if(d.reply){history.push({role:"assistant",content:d.reply});save();bubble("assistant",d.reply);log("OK - replied.");}
+else{bubble("assistant","Error, Boss: "+(d.error||"No reply. Status "+r.status));log("ERROR JSON: "+txt.slice(0,500));}
+}catch(e){
+thinking.remove();
+bubble("assistant","Server offline / timeout, Boss. Render Free sleeps. Wait 60s, Refresh, try again. Error: "+e.message);
+log("FETCH FAILED: "+e.message);
+}
 }
 $("form").addEventListener("submit",e=>{e.preventDefault();send();});
 $("memoryBtn").onclick=async()=>{
 const m=prompt("What should I remember, Boss? (type /forget to clear)");
 if(m==="/forget"){await fetch("/api/memory",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({deviceId})});bubble("assistant","Memories cleared, Boss.");return;}
 if(!m)return;
-await fetch("/api/memory",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({deviceId,content:m})});
-bubble("assistant","Saved to V42 memory, Boss.");
-const r=await fetch("/api/memory?deviceId="+deviceId);const d=await r.json();
-bubble("assistant","Your memories:\n"+(d.memories||[]).map((x,i)=>(i+1)+". "+x.content).join("\n")||"No memories.");
+const r=await fetch("/api/memory",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({deviceId,content:m})});
+const d=await r.json();bubble("assistant",d.success?"Saved to V42 memory, Boss.":"Memory error: "+(d.error||""));
 };
 $("researchBtn").onclick=async()=>{
 const q=prompt("What to research, Boss?");if(!q)return;bubble("assistant","Researching: "+q+"…");
 try{const r=await fetch("/api/research",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q})});const d=await r.json();
-if(d.results) bubble("assistant","Research results:\n"+d.results.map(x=>x.title+"\n"+x.url+"\n"+x.content.slice(0,200)).join("\n\n"));
-else bubble("assistant","Research not configured, Boss. Add TAVILY_API_KEY in Render.");}catch(e){bubble("assistant","Research failed, Boss.");}
+if(d.results) bubble("assistant","Research:\n"+d.results.map(x=>x.title+"\n"+x.url+"\n"+(x.content||"").slice(0,200)).join("\n\n"));
+else bubble("assistant","Research error: "+(d.error||"Not configured. Add TAVILY_API_KEY in Render."));}catch(e){bubble("assistant","Research failed: "+e.message);}
 };
 $("docBtn").onclick=()=>$("fileInput").click();
 $("fileInput").onchange=async()=>{
 const f=$("fileInput").files[0];if(!f)return;
 const fd=new FormData();fd.append("document",f);
-const r=await fetch("/api/document",{method:"POST",body:fd});const d=await r.json();
-if(d.text){docText=d.text;$("docStatus").textContent="Loaded: "+d.filename+" ("+d.text.length+" chars) — Now ask Tommy about it.";bubble("assistant","Document loaded, Boss: "+d.filename+". Ask me about it.");}
-else bubble("assistant","Doc error: "+(d.error||"Upload .txt/.md only"));
+try{const r=await fetch("/api/document",{method:"POST",body:fd});const d=await r.json();
+if(d.text){docText=d.text;$("docStatus").textContent="Loaded: "+d.filename+" ("+d.text.length+" chars)";bubble("assistant","Document loaded, Boss: "+d.filename);}else bubble("assistant","Doc error: "+(d.error||""));
+}catch(e){bubble("assistant","Doc upload failed: "+e.message);}
 };
-$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({version:"v42",deviceId,history},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tommy-v42-backup.json";a.click();};
-$("clearBtn").onclick=()=>{if(confirm("Clear chat? Memories on server remain.")){history=[];localStorage.setItem("ts42_history","[]");render();}};
-render();
-})();
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({version:"v42.1",deviceId,history},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tommy-v42-backup.json";a.click();};
+$("clearBtn").onclick=()=>{if(confirm("Clear chat?")){history=[];save();chat.innerHTML="";bubble("assistant","Cleared, Boss. What do you need?");}};
+log("V42.1 loaded. Device: "+deviceId);
+}catch(err){
+document.getElementById("debug").textContent="JS CRASH: "+err.message;
+}
 </script></body></html>
