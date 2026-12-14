@@ -7,17 +7,22 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b141a;color:#e9edef;font-family:Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
-/* HEADER - LIKE YOUR PHOTO - META AI STYLE */
+/* LOCK SCREEN - PASSWORD */
+#lock{position:fixed;inset:0;background:#0b141a;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#lock .dpBig{width:100px;height:100px;border-radius:50%;overflow:hidden;border:3px solid #00a884;margin-bottom:14px}
+#lock .dpBig img{width:100%;height:100%;object-fit:cover}
+#lock h2{margin:6px 0;font-size:22px}
+#lock p{color:#8696a0;font-size:14px;margin:4px 0 16px}
+#lock input{width:100%;max-width:280px;padding:14px;border-radius:12px;border:1px solid #2a3942;background:#1f2c34;color:#fff;font-size:20px;text-align:center;letter-spacing:6px;outline:none}
+#lock button{margin-top:14px;width:100%;max-width:280px;padding:14px;border:0;border-radius:12px;background:#00a884;color:#111b21;font-size:16px;font-weight:bold}
+#lockErr{color:#ff6b6b;margin-top:10px;display:none}
+/* HEADER - META AI STYLE */
 header{background:#111b21;height:60px;display:flex;align-items:center;padding:0 6px;gap:6px}
 .back{font-size:26px;color:#e9edef;background:none;border:0}
 .dp{width:42px;height:42px;border-radius:50%;overflow:hidden;background:#7c3aed;flex-shrink:0}
 .dp img{width:100%;height:100%;object-fit:cover}
-.hname{flex:1}
-.hname b{font-size:18px;font-weight:500}
-.hname b i{color:#53bdeb;font-style:normal;font-size:16px}
-.hname span{font-size:12px;color:#8696a0}
+.hname{flex:1}.hname b{font-size:18px;font-weight:500}.hname b i{color:#53bdeb;font-style:normal}.hname span{font-size:12px;color:#8696a0}
 .hicon{font-size:22px;background:none;border:0;color:#e9edef;padding:0 6px}
-/* CHAT - LIKE YOUR PHOTO */
 #chat{flex:1;overflow:auto;padding:12px 10px;background:#0b141a;background-image:url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');background-size:320px}
 .msg{max-width:85%;padding:9px 11px;margin:6px 0;border-radius:14px;font-size:16px;line-height:1.4;white-space:pre-wrap}
 .you{background:#005c4b;margin-left:auto;border-bottom-right-radius:4px}
@@ -31,27 +36,36 @@ header{background:#111b21;height:60px;display:flex;align-items:center;padding:0 
 #attachPanel{display:none;background:#1f2c34;padding:12px;gap:8px;flex-wrap:wrap}
 #attachPanel button{flex:1;min-width:30%;background:#2a3942;border:0;color:#fff;padding:14px 4px;border-radius:10px;font-size:13px}
 #recBar{display:none;background:#1f2c34;padding:8px;text-align:center;color:#ff6b6b;font-weight:bold}
-/* BOTTOM - LIKE YOUR PHOTO - META AI STYLE */
 .composer{display:flex;gap:8px;align-items:center;padding:8px;background:#0b141a}
 .inputbox{flex:1;display:flex;align-items:center;gap:4px;background:#1f2c34;border-radius:26px;padding:4px 8px;min-height:52px}
 .inputbox input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-size:16px;padding:10px 4px}
 .inputbox input::placeholder{color:#8696a0}
 .wbtn{background:none;border:0;font-size:24px;color:#8696a0;width:40px;height:40px}
-.sendbtn{width:52px;height:52px;border-radius:50%;background:#00a884;border:0;font-size:24px;color:#111b21;flex-shrink:0;font-weight:bold}
+.sendbtn{width:52px;height:52px;border-radius:50%;background:#00a884;border:0;font-size:24px;color:#111b21;flex-shrink:0;font-weight:bold;display:none}
 .micbtn{width:52px;height:52px;border-radius:50%;background:#00a884;border:0;font-size:22px;flex-shrink:0}
 .musicbtn{width:52px;height:52px;border-radius:50%;background:#2a3942;border:0;font-size:22px;flex-shrink:0}
+.typing{font-style:italic;color:#8696a0}
 </style></head>
 <body>
+<!-- PASSWORD LOCK -->
+<div id="lock">
+<div class="dpBig"><img src="/dp.jpg" onerror="this.src='https://i.pravatar.cc/200?img=12'"></div>
+<h2>TOMMY SHELBY</h2>
+<p>🔒 Enter Password to Open App</p>
+<input id="passInput" type="password" inputmode="numeric" placeholder="••••••" maxlength="6">
+<button onclick="checkPass()">UNLOCK 🔓</button>
+<div id="lockErr">Wrong Password, Sir. Try again.</div>
+<p style="font-size:12px;margin-top:16px">By Order of the 【entity-Peaky Blinders¦canonical_name=Peaky Blinders】</p>
+</div>
+
 <header>
 <button class="back" onclick="history.back()">←</button>
 <div class="dp"><img src="/dp.jpg" onerror="this.src='https://i.pravatar.cc/100?img=12'"></div>
-<div class="hname"><b>TOMMY SHELBY <i>✓</i></b><br><span>Online</span></div>
+<div class="hname"><b>TOMMY SHELBY <i>✓</i></b><br><span>Online — AI Active</span></div>
 <button class="hicon">🔒</button>
 <button class="hicon">⋮</button>
 </header>
-<div id="chat">
-<div class="msg tommy">Welcome, Sir. I am Tommy Shelby. Ask me anything.<small>5:30 PM</small></div>
-</div>
+<div id="chat"></div>
 <div id="recBar">🔴 Recording Voice Note... <span id="recTime">0:00</span> — Tap 🎤 to STOP & SEND</div>
 <div id="emojiPanel"></div>
 <div id="attachPanel">
@@ -64,10 +78,10 @@ header{background:#111b21;height:60px;display:flex;align-items:center;padding:0 
 <div class="composer">
 <div class="inputbox">
 <button class="wbtn" onclick="toggleEmoji()">😊</button>
-<input id="input" placeholder="Message">
+<input id="input" placeholder="Message Tommy...">
 <button class="wbtn" onclick="toggleAttach()">📎</button>
 </div>
-<button class="musicbtn" onclick="openMusic()" title="Send Song">🎵</button>
+<button class="musicbtn" onclick="openMusic()">🎵</button>
 <button class="micbtn" id="micBtn" onclick="toggleMic()">🎤</button>
 <button class="sendbtn" id="sendBtn" onclick="sendText()">➤</button>
 </div>
@@ -75,6 +89,7 @@ header{background:#111b21;height:60px;display:flex;align-items:center;padding:0 
 <input type="file" id="cameraInput" accept="image/*,video/*" hidden onchange="filePicked(this)">
 <input type="file" id="musicInput" accept="audio/*,.mp3,.m4a,.wav,.ogg" hidden onchange="musicPicked(this)">
 <script>
+var PASSWORD="333780";
 var chat=document.getElementById("chat");
 var input=document.getElementById("input");
 var emojiPanel=document.getElementById("emojiPanel");
@@ -83,13 +98,61 @@ var recBar=document.getElementById("recBar");
 var recTime=document.getElementById("recTime");
 var micBtn=document.getElementById("micBtn");
 var sendBtn=document.getElementById("sendBtn");
+// PASSWORD
+function checkPass(){
+var v=document.getElementById("passInput").value.trim();
+if(v===PASSWORD){
+document.getElementById("lock").style.display="none";
+if(!chat.dataset.welcomed){
+chat.dataset.welcomed="1";
+tommyReply("Welcome back, Sir. I am Tommy Shelby. Password accepted. Ask me anything — I can talk, listen to your voice, and listen to your songs. By order of the Peaky Blinders.");
+}
+}else{
+document.getElementById("lockErr").style.display="block";
+document.getElementById("passInput").value="";
+}
+}
+document.getElementById("passInput").onkeydown=function(e){if(e.key==="Enter")checkPass();};
+// CHAT
 function tm(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
-function addBubble(html){var d=document.createElement("div");d.className="msg you";d.innerHTML=html+'<small>'+tm()+' ✓✓</small>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function addBubble(html,who){
+var d=document.createElement("div");d.className="msg "+who;d.innerHTML=html+'<small>'+tm()+(who==="you"?" ✓✓":"")+'</small>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
+}
 function toggleSend(){if(input.value.trim()){micBtn.style.display="none";sendBtn.style.display="block";}else{micBtn.style.display="block";sendBtn.style.display="none";}}
-sendBtn.style.display="none";
 input.addEventListener("input",toggleSend);
-function sendText(){var m=input.value.trim();if(!m)return;input.value="";toggleSend();emojiPanel.style.display="none";attachPanel.style.display="none";addBubble(m.replace(/</g,"&lt;"));}
+function sendText(){
+var m=input.value.trim();if(!m)return;input.value="";toggleSend();emojiPanel.style.display="none";attachPanel.style.display="none";
+addBubble(m.replace(/</g,"&lt;"),"you");
+askTommy(m);
+}
 input.onkeydown=function(e){if(e.key==="Enter")sendText();};
+// TOMMY SHELBY AI - INSTALLED INSIDE APP
+function askTommy(text){
+var typing=addBubble("Tommy is thinking...","tommy");typing.classList.add("typing");
+setTimeout(function(){
+typing.remove();
+addBubble(getTommyReply(text),"tommy");
+},900);
+}
+function getTommyReply(t){
+var s=t.toLowerCase();
+if(s.includes("hi")||s.includes("hello")||s.includes("hey")||s.includes("sasa")) return "Hello, Sir. Calm. Sharp. I am here. What is the plan today?";
+if(s.includes("who are you")||s.includes("your name")) return "I am Tommy Shelby. By order of the Peaky Blinders. I think, I plan, I act. No fear, no noise.";
+if(s.includes("how are you")) return "I am calm, Sir. Like always. A man who is calm wins. How are you?";
+if(s.includes("love")||s.includes("miss")) return "Love is dangerous, Sir. But loyalty — loyalty is everything. I am loyal to you.";
+if(s.includes("money")||s.includes("business")||s.includes("rich")) return "Business is war, Sir. We don't chase money. We build power, money follows. What business do you want to build?";
+if(s.includes("sad")||s.includes("tired")||s.includes("stress")||s.includes("depress")) return "Listen to me, Sir. Breathe. Even in the darkest night, Tommy Shelby does not quit. You rest, then we rise again. I am with you.";
+if(s.includes("song")||s.includes("music")||s.includes("play")) return "Send me your song, Sir. Tap 🎵 and send it. I will listen. Music calms the mind before war.";
+if(s.includes("voice")||s.includes("call")) return "Send me a voice note, Sir. Tap 🎤 and talk to me. I will hear you.";
+if(s.includes("photo")||s.includes("picture")||s.includes("image")) return "Send me the photo, Sir. Tap 📎 then Gallery. I will look at it.";
+if(s.includes("thank")) return "No need to thank me, Sir. We are family. 【entity-Peaky Blinders¦canonical_name=Peaky Blinders】 protect their own.";
+if(s.includes("bye")||s.includes("goodnight")) return "Goodnight, Sir. Sleep well. Tomorrow we move like Tommy — calm, sharp, unstoppable.";
+if(s.includes("password")) return "Password is secret, Sir. Only you know it. I will not say it in chat.";
+if(s.includes("kenya")||s.includes("nairobi")||s.includes("thika")) return "Kenya, Sir. Strong people. We build from Thika to the world. What do you want to build from here?";
+if(s.includes("?")) return "Good question, Sir. Let me think like Tommy: Stay calm, look at all sides, then decide with power. Tell me more — what exactly do you mean?";
+return "I hear you, Sir. '"+t+"'. Tell me more. As Tommy, I say: Don't rush. Think. Then act like a Peaky Blinder — calm, sharp, and with purpose.";
+}
+// EMOJIS
 var allEmojis="😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😡 😠 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾 ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 💕 💞 💓 💗 💖 💘 💝 👍 👎 👏 🙌 🙏 💪 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✊ 👊 🤛 🤜 👐 🤲 🤝 👋 🖐️ ✋ 🖖 🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🦟 🕷️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🐈 🐓 🦃 🦚 🦜 🦢 🦩 🕊️ 🐇 🐿️ 🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🌽 🥕 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🥙 🌮 🌯 🥗 🥘 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍵 🧃 🥤 🧋 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧉 🍾 🧊 ⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🏓 🏸 🏒 🏑 🥍 🏏 ⛳ 🏹 🎣 🥊 🥋 🎽 🛹 ⛸️ 🎿 ⛷️ 🏂 🪂 🏋️ 🎪 🎭 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🎷 🎺 🎸 🎻 🎲 ♟️ 🎯 🎳 🎮 🎰 🧩 🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🚚 🚛 🚜 🏍️ 🚲 ✈️ 🚀 🛸 🛶 ⛵ 🚤 🛳️ ⛴️ 🚢 ⚓ ⛽ 🚨 🚥 🚦 🛑 🚧 ⚠️ ⛔ 🚫 🔞 ☢️ ☣️ ⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ ↩️ ↪️ 🔃 🔄 🔙 🔚 🔛 🔜 🔝 ⌚ 📱 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🕹️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🔌 💡 🔦 🕯️ 🧯 💸 💵 💴 💶 💷 🪙 💰 💳 💎 ⚖️ 🧰 🔧 🔨 ⛏️ 🔩 ⚙️ 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🔮 📿 🧿 💈 🔭 🔬 🕳️ 🩹 💊 💉 🩸 🧬 🦠 🧫 🧪 🌡️ 🧹 🧺 🧻 🚽 🚿 🛁 🪥 🪒 🧴 🛀 🧷 🪣 🧽 🧼 🪑 🛋️ 🛏️ 🪞 🪟 🧸 🪆 🪡 🧵 🇰🇪 🇺🇸 🇬🇧 🇦🇫 🇦🇱 🇩🇿 🇦🇷 🇦🇺 🇦🇹 🇧🇷 🇨🇦 🇨🇳 🇪🇬 🇫🇷 🇩🇪 🇬🇭 🇮🇳 🇮🇹 🇯🇵 🇰🇷 🇳🇬 🇵🇰 🇿🇦 🇪🇸 🇸🇪 🇨🇭 🇹🇷 🇺🇦 🇦🇪 🇺🇬 🇹🇿 🇪🇹 🇸🇴 🇷🇼 🎵 🎶 🎼 🎹 🎤 🎧 🎸 🥁 🎷 🎺 🎻 📻 🔊 🔔 🥃 👒 🎩";
 allEmojis.split(" ").forEach(function(e){if(!e)return;var s=document.createElement("span");s.textContent=e;s.onclick=function(){input.value+=e;input.focus();toggleSend();};emojiPanel.appendChild(s);});
 function toggleEmoji(){attachPanel.style.display="none";emojiPanel.style.display=emojiPanel.style.display==="block"?"none":"block";}
@@ -98,8 +161,8 @@ function openGallery(){document.getElementById("fileInput").click();}
 function openCamera(){document.getElementById("cameraInput").click();}
 function openMusic(){document.getElementById("musicInput").click();}
 function openVoice(){toggleMic();attachPanel.style.display="none";}
-function filePicked(el){var f=el.files[0];if(!f)return;var url=URL.createObjectURL(f);if(f.type.indexOf("image")===0)addBubble('<img src="'+url+'">');else if(f.type.indexOf("video")===0)addBubble('<video src="'+url+'" controls></video>');else addBubble("📄 "+f.name);el.value="";attachPanel.style.display="none";}
-function musicPicked(el){var f=el.files[0];if(!f)return;var url=URL.createObjectURL(f);addBubble("🎵 <b>"+f.name+"</b><br><audio controls src='"+url+"'></audio>");el.value="";attachPanel.style.display="none";}
+function filePicked(el){var f=el.files[0];if(!f)return;var url=URL.createObjectURL(f);if(f.type.indexOf("image")===0)addBubble('<img src="'+url+'">',"you");else if(f.type.indexOf("video")===0)addBubble('<video src="'+url+'" controls></video>',"you");else addBubble("📄 "+f.name,"you");el.value="";attachPanel.style.display="none";setTimeout(function(){addBubble("Nice, Sir. I see it. Tell me what you want me to do with it?","tommy");},800);}
+function musicPicked(el){var f=el.files[0];if(!f)return;var url=URL.createObjectURL(f);addBubble("🎵 <b>"+f.name+"</b><br><audio controls src='"+url+"'></audio>","you");el.value="";attachPanel.style.display="none";setTimeout(function(){addBubble("Good song, Sir. 🎵 I am listening. Music calms the mind before war. Send another?","tommy");},800);}
 var recorder=null,chunks=[],recSec=0,recTimer=null;
 async function toggleMic(){
 if(recorder){recorder.stop();return;}
@@ -108,7 +171,7 @@ var stream=await navigator.mediaDevices.getUserMedia({audio:true});
 recorder=new MediaRecorder(stream);chunks=[];recSec=0;recBar.style.display="block";micBtn.textContent="⏹️";
 recTimer=setInterval(function(){recSec++;var m=Math.floor(recSec/60);var s=recSec%60;recTime.textContent=m+":"+(s<10?"0"+s:s);},1000);
 recorder.ondataavailable=function(e){chunks.push(e.data);};
-recorder.onstop=function(){clearInterval(recTimer);recBar.style.display="none";var blob=new Blob(chunks,{type:"audio/webm"});var url=URL.createObjectURL(blob);addBubble("🎤 <b>Voice Note ("+recTime.textContent+")</b><br><audio controls src='"+url+"'></audio>");micBtn.textContent="🎤";stream.getTracks().forEach(function(t){t.stop();});recorder=null;};
+recorder.onstop=function(){clearInterval(recTimer);recBar.style.display="none";var blob=new Blob(chunks,{type:"audio/webm"});var url=URL.createObjectURL(blob);addBubble("🎤 <b>Voice Note ("+recTime.textContent+")</b><br><audio controls src='"+url+"'></audio>","you");micBtn.textContent="🎤";stream.getTracks().forEach(function(t){t.stop();});recorder=null;setTimeout(function(){addBubble("I heard your voice, Sir. Speak like a Peaky Blinder — calm and clear. What is your plan?","tommy");},800);};
 recorder.start();
 }catch(e){alert("Allow microphone for Voice Note, Sir");}
 }
