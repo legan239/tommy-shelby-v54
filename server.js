@@ -1018,8 +1018,10 @@ app.post("/api/chat", async (req,res)=>{
           messages:[
           {role:"system", content: TOMMY_INSTRUCTIONS},
 ...store.messages.slice(-40).map(m=>({role:m.role, content:m.content}))
-max_tokens:3000, temperature:0.7  
-      const data = await r.json();
+max_tokens:3000, temperature:0.7
+       })
+});       
+      const data await r.json();
       if(data?.choices?.[0]?.message?.content) reply = data.choices[0].message.content;
     }catch(e){ console.log("OpenAI failed"); }
   }
