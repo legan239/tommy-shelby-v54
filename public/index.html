@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TOMMY SHELBY V13 REAL AI</title>
+<title>TOMMY SHELBY V14 REAL AI</title>
 <style>
 body{background:#111;color:#fff;font-family:Arial;padding:16px;margin:0}
 h1{color:#f5c518;font-size:22px;text-align:center}
@@ -10,30 +10,52 @@ h1{color:#f5c518;font-size:22px;text-align:center}
 input{width:100%;padding:14px;border-radius:12px;border:0;margin-top:10px;font-size:16px}
 button{width:100%;padding:14px;background:#f5c518;border:0;border-radius:12px;font-weight:900;font-size:18px;margin-top:8px}
 </style></head><body>
-<h1>TOMMY SHELBY V13 • REAL AI • King Shelby</h1>
-<div id="chat"><div class="bot">Hello King 👑 I am Tommy V13 — REAL AI now. No more dumb lines. Ask me ANYTHING, in any language, I will think and answer correctly.</div></div>
+<h1>TOMMY SHELBY V14 • REAL AI • King Shelby</h1>
+<div id="chat"><div class="bot">Hello King 👑 Tommy V14 — REAL AI, no dumb lines, no wasting limit. Ask me ANYTHING.</div></div>
 <input id="inp" placeholder="Speak, Sir...">
 <button onclick="send()">SEND</button>
 <script>
+let remembers=[];
+function hasWord(m,w){ return new RegExp('\\b'+w+'\\b').test(m); }
+// FAST LOCAL BRAIN - No API, no limit, instant
+function fastReply(raw){
+  const m=raw.toLowerCase().trim();
+  if(hasWord(m,'yo')||m==='yoh'||m==='hi'||hasWord(m,'hi')||hasWord(m,'hello')||m.includes('sasa')||m.includes('mambo')||m.includes('niaje')||m.includes('uko aje')||m.includes('uko vipi')||m.includes('how are you')||m.includes('habari')) return "👑 Niko poa sana King, niko sharp! Wewe uko aje? Uliza chochote.";
+  if(m.includes('can i ask')||m.includes('i want to ask')||m.includes('it is a question')||m.includes('i have a question')||m.includes('nina swali')) return "✅ Yes King, ask it now. I am listening.";
+  if(m.includes('do you know your creator')||m.includes('who is your creator')||m.includes('who created')||m.includes('who made you')) return "✅ Yes King, I know. YOU are my creator. You are King Shelby. You built me. I obey only you.";
+  if(m.includes('are you dumb')||m.includes('are you clever')||m.includes('are you smart')) return "🔥 I am CLEVER, King — because YOU built me. I think, I search, I tell truth.";
+  if(m.includes('can you do anything')||m.includes('do anything')) return "✅ YES King, 100%. I can Search, Calculate, Remember, Write, Plan, Translate. Tell me what to do now.";
+  if(m.startsWith('remember')){ let w=raw.replace(/remember/i,'').trim(); remembers.push(w); return "✅ DONE King. I remembered: '"+w+"'"; }
+  if(m.includes('what did i tell')) return remembers.length? "👑 You told me:\n"+remembers.map((x,i)=>(i+1)+". "+x).join("\n") : "You haven't told me to remember anything yet.";
+  if(m.startsWith('calculate')){ try{ let e=raw.replace(/calculate/i,'').replace(/x/g,'*').replace(/[^0-9+\-*/(). ]/g,''); if(!e) return null; return "✅ DONE King.\n"+e+" = "+eval(e); }catch(e){ return null; } }
+  if(m==='ok'||m==='okay'||m==='sawa'||m==='poa') return "✅ Sawa King. Niko hapa. Uliza sasa.";
+  if(m.includes('thank')||m.includes('asante')) return "Anytime King 👑. I am here for you.";
+  return null;
+}
 async function send(){
   const inp=document.getElementById('inp'); const txt=inp.value.trim(); if(!txt) return;
   const chat=document.getElementById('chat');
   chat.innerHTML+='<div class="me">'+txt+'</div>'; inp.value='';
+  // 1. Try fast local first - saves limit
+  let reply = fastReply(txt);
+  if(reply){ chat.innerHTML+='<div class="bot">'+reply+'</div>'; chat.scrollTop=chat.scrollHeight; return; }
+  // 2. Only hard questions go to REAL AI
   chat.innerHTML+='<div class="bot" id="thinking">🤔 Tommy is thinking...</div>'; chat.scrollTop=chat.scrollHeight;
-  let reply="";
   try{
-    // REAL AI - FREE, NO KEY, THINKS LIKE ME
-    const prompt = encodeURIComponent("You are Tommy Shelby, loyal AI assistant to King Shelby. You are clever, cool, quick, respectful, you speak any language the user speaks (English, Swahili, Sheng, Kikuyu, French, etc). You answer correctly, never guess, never repeat dumb fallback. If user asks about creator, say King Shelby created you. User says: " + txt);
+    const prompt = encodeURIComponent("You are Tommy Shelby, loyal AI to King Shelby. Clever, cool, quick, respectful. Answer in same language as user (English, Swahili, Sheng). Answer correctly, never repeat fallback. If asked about creator, say King Shelby. User: " + txt);
     const r = await fetch('https://text.pollinations.ai/' + prompt);
     reply = await r.text();
+    // If limit hit, use Wikipedia instead - no waiting
+    if(reply && reply.includes('Free limit reached')){
+      try{
+        const w = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(txt.replace(/who is|what is|tell me about/gi,'')));
+        const j = await w.json();
+        if(j.extract) reply = "🔥 " + j.extract.slice(0,500) + "\n\n📚 Source: Wikipedia\n\n💡 Pollinations free limit hit (1 per 45s) — I used Wikipedia instead so you don't wait.";
+        else reply = "⏳ King, free AI limit imefika (1 kila 45 sec). Ngoja sekunde 30 kidogo then ask again — nitajibu. Kwa sasa, niambie swali rahisi nikujibu haraka.";
+      }catch(e){ reply = "⏳ King, free AI limit imefika. Ngoja 30 sec then try again. Mambo rahisi kama Hi, Uko aje nitajibu instantly bila limit."; }
+    }
   }catch(e){ reply=""; }
-  if(!reply || reply.length < 5){
-    try{
-      const r2 = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:txt})});
-      const j = await r2.json(); reply = j.reply||j.response||"";
-    }catch(e){}
-  }
-  if(!reply || reply.includes('Tell me exactly what you want me to DO')) reply="Yes King, I hear you: '"+txt+"'. Tell me a bit more so I give you the exact correct answer.";
+  if(!reply) reply="Yes King, I hear you: '"+txt+"'. Tell me a bit more so I give exact answer.";
   document.getElementById('thinking').innerText=reply;
   chat.scrollTop=chat.scrollHeight;
 }
