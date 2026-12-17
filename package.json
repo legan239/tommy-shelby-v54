@@ -1,4 +1,18 @@
 
-Flask>=3.0,<4.0
-openai>=1.68.0
-gunicorn>=23.0.0
+{
+  "name": "tommy-shelby-ai-v54",
+  "version": "54.0.0",
+  "description": "Tommy Shelby AI V54 intelligent assistant",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "openai": "^4.85.4"
+  }
+}
