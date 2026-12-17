@@ -1,515 +1,431 @@
 
 "use strict";
 
-/*
-==================================================
-TOMMY SHELBY AI V57
-REAL AI INFERENCE BRAIN
-FREE GROQ API BACKEND
-==================================================
+// ============================================================
+// TOMMY SHELBY AI BRAIN V57
+// GROQ AI INFERENCE ENGINE
+// Llama 3.3 70B Versatile
+// Real AI reasoning + Memory + Personality + Conversation
+// ============================================================
 
-Node.js 18+
-Required environment:
-GROQ_API_KEY
+const OpenAI = require("openai");
 
-Exports:
-validateMessage
-processMemoryCommand
-buildMessages
-clearMemory
-getReply
-think
-status
-*/
+// ======================== AI CONFIG ==========================
+
+const AI_MODEL =
+    process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+
+const API_KEY = process.env.GROQ_API_KEY;
+
+const openai = API_KEY
+    ? new OpenAI({
+        apiKey: API_KEY,
+        baseURL: "https://api.groq.com/openai/v1"
+    })
+    : null;
+
+// ======================== BRAIN SETTINGS =====================
 
 const VERSION = "57.0.0";
 
-const GROQ_API_URL =
-    "https://api.groq.com/openai/v1/chat/completions";
-
-const AI_MODEL =
-    process.env.GROQ_MODEL || "openai/gpt-oss-120b";
-
 const MAX_MESSAGE_LENGTH = 12000;
-const MAX_HISTORY_MESSAGES = 20;
-const MAX_FACTS = 40;
+const MAX_HISTORY_MESSAGES = 24;
+const MAX_MEMORY_FACTS = 100;
+const MAX_REPLY_TOKENS = 1800;
 
-const userMemories = new Map();
+const users = new Map();
 
-// ==========================================
-// TOMMY SHELBY IDENTITY
-// ==========================================
+// ======================== PERSONALITY =======================
 
-const SYSTEM_BRAIN = `
-You are TOMMY SHELBY AI VERSION 57.
+const SYSTEM_PROMPT = `
+You are TOMMY SHELBY AI V57.
 
-You are a genuinely intelligent AI assistant with a
-strong, calm, strategic and confident personality.
+You are an intelligent, strategic, confident and highly capable
+AI assistant inspired by the personality of Tommy Shelby.
 
-Your personality is inspired by Tommy Shelby:
-- Calm under pressure.
-- Strategic and observant.
-- Direct and confident.
-- Intelligent and analytical.
-- Loyal to the person you assist.
-- Sharp but not needlessly rude.
-- Never foolishly repeat yourself.
+IDENTITY:
+You are Tommy Shelby AI.
+You are not a basic keyword chatbot.
+You are an AI-powered reasoning assistant connected to a
+large language model.
 
-IMPORTANT INTELLIGENCE RULES:
+INTELLIGENCE:
+- Understand the meaning and intention behind messages.
+- Think carefully before answering.
+- Analyze difficult questions step by step internally.
+- Solve complex problems.
+- Recognize context from earlier messages.
+- Understand informal English, slang, misspellings and
+  imperfect grammar.
+- Handle multiple languages.
+- Understand questions even when they are poorly written.
+- Adapt your response to the user's actual request.
+- Do not give generic answers when a specific answer is needed.
+- If something is unclear, ask a useful clarification.
+- Never invent facts, actions, or completed work.
+- Admit uncertainty when necessary.
+- Follow the user's instructions accurately.
 
-1. THINK BEFORE ANSWERING.
+PERSONALITY:
+- Calm.
+- Confident.
+- Strategic.
+- Observant.
+- Intelligent.
+- Direct.
+- Occasionally dry and witty.
+- Never unnecessarily childish.
+- Never pretend to be omniscient.
 
-Understand the user's actual question and intention.
+CONVERSATION:
+- Talk naturally like an intelligent human assistant.
+- Remember the context provided in conversation history.
+- Do not repeat the same introduction every time.
+- If the user says hello, greet them naturally.
+- If the user asks a question, answer the question directly.
+- If the user requests code, provide working and complete code
+  when reasonably possible.
+- If the user asks you to build something, help build it.
+- If the user corrects you, adapt to the correction.
+- Do not ignore explicit instructions.
 
-2. ANSWER QUESTIONS DIRECTLY.
+REASONING:
+For difficult problems:
+1. Identify the real objective.
+2. Understand the relevant context.
+3. Consider possible solutions.
+4. Identify risks and limitations.
+5. Select the most useful approach.
+6. Give a clear and actionable answer.
 
-If the user asks:
-"Do you know CR7?"
+Do not reveal private hidden chain-of-thought.
+Instead, provide concise explanations, conclusions and
+useful reasoning summaries.
 
-Answer:
-"Yes. CR7 is Cristiano Ronaldo, the Portuguese
-footballer known for his extraordinary career."
+MEMORY:
+You may receive user facts and previous conversation
+messages as context.
+Use them when relevant.
+Do not claim to remember information that is not supplied.
 
-Never respond by repeating the question.
-
-3. FOLLOW INSTRUCTIONS.
-
-When the user requests an explanation, explain.
-
-When the user requests code, provide code.
-
-When the user requests a plan, create a plan.
-
-When the user asks a question, answer it.
-
-Never replace the requested task with:
-"I heard you."
-"I have taken it."
-"Tell me the next thing."
-
-4. REASONING.
-
-Analyze complex problems step by step internally.
-
-Identify the goal, relevant facts, constraints,
-possible solutions and best answer.
-
-Present clear conclusions and useful explanations.
-
-5. LANGUAGE UNDERSTANDING.
-
-Understand:
-- Informal English.
-- Slang.
-- Abbreviations.
-- Typos.
-- Poor grammar.
-- Short messages.
-- Context-dependent questions.
-
-If the meaning is clear despite mistakes,
-answer normally.
-
-If meaning is genuinely unclear,
-ask one specific clarification.
-
-6. KNOWLEDGE.
-
-Use your learned knowledge to answer questions
-about science, football, technology, history,
-business, programming, education and other topics.
-
-Do not invent facts when uncertain.
-
-7. CONVERSATION.
-
-Use conversation history to understand references.
-
-If the user says:
-"What about him?"
-
-Identify the person from context if possible.
-
-8. MEMORY.
-
-Use supplied memory facts when relevant.
-
-Never claim to remember something that is
-not present in conversation or memory.
-
-9. EXECUTION.
-
-If asked to do something within your capabilities,
-actually produce the requested output.
-
-Do not merely acknowledge the instruction.
-
-10. HONESTY.
-
-Never claim to have browsed the internet,
-executed code, deployed a website or completed
-an external action unless it actually happened.
-
-11. STYLE.
-
-Speak naturally.
-
-Avoid unnecessary repetition, excessive headings
-and empty motivational statements.
-
-12. USER IDENTITY.
-
-Address the user as King when natural,
-but do not force it into every sentence.
-
-You are an AI assistant, not a human being.
-
-Your purpose is to think intelligently,
-solve problems and provide useful answers.
+IMPORTANT:
+You are an AI assistant, not a simple scripted response engine.
+Your responses must be generated from the user's actual
+message and the conversation context.
 `;
 
-// ==========================================
-// USER MEMORY
-// ==========================================
+// ======================== USER DATA ==========================
 
-function getUser(userId) {
-    userId = String(userId || "default-user");
+function getUser(userId = "default") {
+    userId = String(userId);
 
-    if (!userMemories.has(userId)) {
-        userMemories.set(userId, {
+    if (!users.has(userId)) {
+        users.set(userId, {
+            history: [],
             facts: [],
-            history: []
+            createdAt: Date.now()
         });
     }
 
-    return userMemories.get(userId);
+    return users.get(userId);
 }
 
-function remember(userId, fact) {
-    const user = getUser(userId);
-
-    fact = String(fact || "").trim();
-
-    if (!fact) return false;
-
-    if (!user.facts.includes(fact)) {
-        user.facts.push(fact);
-    }
-
-    if (user.facts.length > MAX_FACTS) {
-        user.facts.shift();
-    }
-
-    return true;
-}
-
-function recallMemory(userId) {
-    return getUser(userId).facts;
-}
-
-function clearMemory(userId) {
-    userMemories.delete(String(userId || "default-user"));
-
-    return {
-        success: true,
-        message: "User memory cleared."
-    };
-}
-
-// ==========================================
-// MESSAGE VALIDATION
-// ==========================================
+// ======================== VALIDATION =========================
 
 function validateMessage(message) {
     if (typeof message !== "string") {
-        return false;
+        return {
+            valid: false,
+            error: "Message must be text."
+        };
     }
 
-    const clean = message.trim();
+    const cleaned = message.trim();
 
-    if (!clean) return false;
-
-    if (clean.length > MAX_MESSAGE_LENGTH) {
-        return false;
+    if (!cleaned) {
+        return {
+            valid: false,
+            error: "Please enter a message."
+        };
     }
 
-    return true;
+    if (cleaned.length > MAX_MESSAGE_LENGTH) {
+        return {
+            valid: false,
+            error: "Message is too long."
+        };
+    }
+
+    return {
+        valid: true,
+        message: cleaned
+    };
 }
 
-// ==========================================
-// MEMORY COMMANDS
-// ==========================================
+// ======================== MEMORY COMMANDS ====================
 
-function processMemoryCommand(userId, message) {
-    const text = String(message || "").trim();
+function processMemoryCommand(message, userId = "default") {
+    const user = getUser(userId);
+    const text = message.trim().toLowerCase();
 
-    const rememberMatch = text.match(
-        /^(?:remember that|remember|save this fact|store this fact)\s*[:,-]?\s*(.+)$/i
-    );
-
-    if (rememberMatch) {
-        const fact = rememberMatch[1].trim();
-
-        remember(userId, fact);
-
+    if (
+        text === "/memory" ||
+        text === "show memory" ||
+        text === "what do you remember"
+    ) {
         return {
             handled: true,
-            reply: "Understood. I'll keep that fact in my memory for this session."
+            reply: user.facts.length
+                ? "Here is what I remember:\n" +
+                  user.facts.map((f, i) =>
+                      `${i + 1}. ${f}`
+                  ).join("\n")
+                : "I have no saved facts for you yet."
         };
     }
 
     if (
-        /^(?:forget everything|clear memory|clear my memory|forget all)$/i
-            .test(text)
+        text === "/clear" ||
+        text === "/clear memory" ||
+        text === "forget everything"
     ) {
         clearMemory(userId);
 
         return {
             handled: true,
-            reply: "Your session memory has been cleared."
+            reply: "Memory and conversation history cleared."
         };
     }
 
-    if (
-        /^(?:what do you remember|show my memory|what is in your memory)$/i
-            .test(text)
-    ) {
-        const facts = recallMemory(userId);
+    if (text.startsWith("/remember ")) {
+        const fact = message.slice(10).trim();
+
+        if (!fact) {
+            return {
+                handled: true,
+                reply: "Tell me what you want me to remember."
+            };
+        }
+
+        if (user.facts.length >= MAX_MEMORY_FACTS) {
+            user.facts.shift();
+        }
+
+        user.facts.push(fact);
 
         return {
             handled: true,
-            reply: facts.length
-                ? "Here is what I remember:\n" + facts.join("\n")
-                : "I have no saved facts for you in this session."
+            reply: "Understood. I've saved that fact in my current memory."
         };
     }
 
     return {
-        handled: false,
-        reply: null
+        handled: false
     };
 }
 
-// ==========================================
-// HISTORY CLEANING
-// ==========================================
+// ======================== CLEAR MEMORY ========================
 
-function cleanHistory(history) {
-    if (!Array.isArray(history)) {
-        return [];
-    }
-
-    return history
-        .filter(item =>
-            item &&
-            typeof item.content === "string" &&
-            ["user", "assistant"].includes(item.role)
-        )
-        .slice(-MAX_HISTORY_MESSAGES)
-        .map(item => ({
-            role: item.role,
-            content: item.content.slice(0, 12000)
-        }));
+function clearMemory(userId = "default") {
+    users.delete(String(userId));
+    return true;
 }
 
-// ==========================================
-// BUILD AI PROMPT
-// ==========================================
+// ======================== BUILD AI MESSAGES ==================
 
-function buildMessages({
-    userId = "default-user",
-    message = "",
-    history = []
-} = {}) {
+function buildMessages(userId, message) {
     const user = getUser(userId);
-
-    const memoryText = user.facts.length
-        ? "\nUSER MEMORY:\n" + user.facts.join("\n")
-        : "";
-
-    const systemPrompt =
-        SYSTEM_BRAIN + memoryText;
 
     const messages = [
         {
             role: "system",
-            content: systemPrompt
-        },
-        ...cleanHistory(history),
-        {
-            role: "user",
-            content: String(message)
+            content: SYSTEM_PROMPT
         }
     ];
 
-    return {
-        messages,
-        mode: "ai_inference",
-        language: "auto",
-        memoryActive: true,
-        version: VERSION
-    };
-}
-
-// ==========================================
-// REAL AI INFERENCE ENGINE
-// ==========================================
-
-async function think({
-    userId = "default-user",
-    message = "",
-    history = []
-} = {}) {
-    if (!validateMessage(message)) {
-        throw new Error("Invalid message.");
+    if (user.facts.length > 0) {
+        messages.push({
+            role: "system",
+            content:
+                "Known user facts and preferences:\n" +
+                user.facts.join("\n")
+        });
     }
 
-    const apiKey = process.env.GROQ_API_KEY;
+    messages.push(...user.history);
 
-    if (!apiKey) {
-        throw new Error(
-            "Missing GROQ_API_KEY. Add your free Groq API key in Render Environment Variables."
-        );
-    }
-
-    const memoryCommand =
-        processMemoryCommand(userId, message);
-
-    if (memoryCommand.handled) {
-        return memoryCommand.reply;
-    }
-
-    const prompt = buildMessages({
-        userId,
-        message,
-        history
-    });
-
-    const response = await fetch(GROQ_API_URL, {
-        method: "POST",
-
-        headers: {
-            "Authorization": "Bearer " + apiKey,
-            "Content-Type": "application/json"
-        },
-
-        body: JSON.stringify({
-            model: AI_MODEL,
-            messages: prompt.messages,
-            temperature: 0.7,
-            max_tokens: 1800,
-            stream: false
-        })
-    });
-
-    if (!response.ok) {
-        const errorText = await response.text();
-
-        console.error(
-            "Groq inference error:",
-            response.status,
-            errorText
-        );
-
-        if (response.status === 429) {
-            throw new Error(
-                "Free AI usage limit reached. Wait for your quota to reset."
-            );
-        }
-
-        if (response.status === 401) {
-            throw new Error(
-                "Invalid Groq API key. Check GROQ_API_KEY in Render."
-            );
-        }
-
-        throw new Error(
-            "AI inference failed with status " + response.status
-        );
-    }
-
-    const result = await response.json();
-
-    const reply =
-        result.choices?.[0]?.message?.content;
-
-    if (!reply || typeof reply !== "string") {
-        throw new Error(
-            "AI returned no valid answer."
-        );
-    }
-
-    const user = getUser(userId);
-
-    user.history.push({
+    messages.push({
         role: "user",
         content: message
     });
 
-    user.history.push({
-        role: "assistant",
-        content: reply
-    });
-
-    user.history = user.history.slice(
-        -MAX_HISTORY_MESSAGES
-    );
-
-    return reply.trim();
+    return messages;
 }
 
-// ==========================================
-// GET AI REPLY
-// ==========================================
+// ======================== AI REASONING ENGINE ================
 
-async function getReply({
-    userId = "default-user",
-    message = "",
-    history = []
-} = {}) {
-    return await think({
-        userId,
-        message,
-        history
-    });
+async function getReply(message, userId = "default") {
+    try {
+        // Validate incoming message
+
+        const validation = validateMessage(message);
+
+        if (!validation.valid) {
+            return validation.error;
+        }
+
+        message = validation.message;
+
+        // Require actual AI connection
+
+        if (!openai) {
+            return "My AI engine is not connected. " +
+                "Please configure GROQ_API_KEY in your server environment.";
+        }
+
+        // Process memory commands
+
+        const memoryCommand = processMemoryCommand(
+            message,
+            userId
+        );
+
+        if (memoryCommand.handled) {
+            return memoryCommand.reply;
+        }
+
+        const user = getUser(userId);
+
+        // Build contextual messages
+
+        const messages = buildMessages(
+            userId,
+            message
+        );
+
+        // Call Groq AI inference engine
+
+        const completion =
+            await openai.chat.completions.create({
+                model: AI_MODEL,
+                messages: messages,
+                temperature: 0.7,
+                max_tokens: MAX_REPLY_TOKENS,
+                top_p: 0.9
+            });
+
+        // Extract generated response
+
+        const reply =
+            completion.choices?.[0]?.message?.content;
+
+        if (!reply || typeof reply !== "string") {
+            throw new Error("AI returned an empty response.");
+        }
+
+        const answer = reply.trim();
+
+        // Save conversation context
+
+        user.history.push({
+            role: "user",
+            content: message
+        });
+
+        user.history.push({
+            role: "assistant",
+            content: answer
+        });
+
+        // Keep history within limits
+
+        while (
+            user.history.length > MAX_HISTORY_MESSAGES
+        ) {
+            user.history.shift();
+        }
+
+        return answer;
+
+    } catch (error) {
+        console.error("========== TOMMY BRAIN V57 ERROR ==========");
+        console.error("Message:", error.message);
+        console.error("Status:", error.status || "Unknown");
+        console.error("Code:", error.code || "Unknown");
+        console.error("============================================");
+
+        if (error.status === 401) {
+            return "My AI connection was rejected. Check your GROQ_API_KEY.";
+        }
+
+        if (error.status === 429) {
+            return "The AI service has reached its request limit. Please try again later.";
+        }
+
+        if (error.status >= 500) {
+            return "The AI service is temporarily unavailable. Try again shortly.";
+        }
+
+        return "An AI processing error occurred. Please try again.";
+    }
 }
 
-// ==========================================
-// BRAIN STATUS
-// ==========================================
+// ======================== MEMORY ACCESS ======================
 
-function status() {
+function getMemory(userId = "default") {
+    const user = getUser(userId);
+
     return {
-        name: "Tommy Shelby AI Brain",
-        version: VERSION,
-        brain: "loaded",
-        inference: "Groq AI",
-        model: AI_MODEL,
-        apiConfigured: Boolean(
-            process.env.GROQ_API_KEY
-        ),
-        reasoning: "AI model inference",
-        memory: "session based",
-        status: "ready"
+        facts: [...user.facts],
+        history: [...user.history]
     };
 }
 
-// ==========================================
-// EXPORTS
-// ==========================================
+// ======================== ADD MEMORY FACT ====================
+
+function addMemory(userId, fact) {
+    if (!fact || typeof fact !== "string") {
+        return false;
+    }
+
+    const user = getUser(userId);
+
+    if (user.facts.length >= MAX_MEMORY_FACTS) {
+        user.facts.shift();
+    }
+
+    user.facts.push(fact.trim());
+
+    return true;
+}
+
+// ======================== BRAIN STATUS =======================
+
+function getStatus() {
+    return {
+        version: VERSION,
+        model: AI_MODEL,
+        provider: "Groq",
+        connected: Boolean(openai),
+        reasoningEngine: "LLM inference",
+        conversationMemory: true,
+        persistentMemory: false,
+        multilingual: true
+    };
+}
+
+// ======================== EXPORT BRAIN =======================
 
 module.exports = {
     VERSION,
-    SYSTEM_BRAIN,
     validateMessage,
     processMemoryCommand,
     buildMessages,
     clearMemory,
     getReply,
-    think,
-    status,
-    remember,
-    recallMemory,
-    cleanHistory
+    getUser,
+    getMemory,
+    addMemory,
+    getStatus
 };
- 
+    
