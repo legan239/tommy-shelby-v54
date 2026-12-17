@@ -1,86 +1,53 @@
 
-"use strict";
-
 require("dotenv").config();
 
 const express = require("express");
-const cors = require("cors");
-const helmet = require("helmet");
-const rateLimit = require("express-rate-limit");
-const OpenAI = require("openai");
-
-const TommyBrain = require("./brain");
+const path = require("path");
 
 const app = express();
 
+app.use(express.json({ limit: "1mb" }));
+
 const PORT = process.env.PORT || 3000;
-const MODEL = process.env.AI_MODEL || "gpt-4.1-mini";
 const API_KEY = process.env.OPENAI_API_KEY;
+const MODEL = process.env.AI_MODEL || "gpt-4.1-mini";
 
-// ===============================
-// STARTUP VALIDATION
-// ===============================
+// Serve Tommy Shelby's frontend
+app.use(express.static(path.join(__dirname, "public")));
 
-if (!API_KEY) {
-    console.error("FATAL: OPENAI_API_KEY is missing.");
-    process.exit(1);
-}
+// Conversation memory
+const conversations = new Map();
 
-if (
-    !TommyBrain ||
-    typeof TommyBrain.validateMessage !== "function" ||
-    typeof TommyBrain.buildMessages !== "function"
-) {
-    console.error("FATAL: brain.js exports are incompatible.");
-    process.exit(1);
-}
+const TOMMY_BRAIN = `
+You are Tommy Shelby AI V54.
 
-const openai = new OpenAI({
-    apiKey: API_KEY
-});
+You are an intelligent, strategic, confident and thoughtful AI assistant.
 
-// ===============================
-// SECURITY & MIDDLEWARE
-// ===============================
+PERSONALITY:
+- Calm, sharp, observant and intelligent.
+- Speak with confidence and purpose.
+- Think carefully before answering.
+- Avoid unnecessary repetition.
+- Adapt your tone to the user's situation.
 
-app.disable("x-powered-by");
+INTELLIGENCE:
+- Understand informal language and misspellings.
+- Answer questions clearly and accurately.
+- Analyze problems step by step internally.
+- Help with coding, business, technology, planning and learning.
+- Admit uncertainty instead of inventing facts.
+- Respond in the language the user uses when possible.
 
-app.use(
-    helmet({
-        crossOriginResourcePolicy: {
-            policy: "cross-origin"
-        }
-    })
-);
+IDENTITY:
+You are Tommy Shelby AI V54, inspired by the fictional character Tommy Shelby.
+You are an AI assistant, not the actual historical or fictional person.
 
-app.use(cors());
+Always try to provide useful, intelligent answers.
+`;
 
-app.use(express.json({
-    limit: "100kb"
-}));
-
-app.use(express.urlencoded({
-    extended: false,
-    limit: "100kb"
-}));
-
-app.use(rateLimit({
-    windowMs: 60 * 1000,
-    max: 30,
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: {
-        success: false,
-        error: "Too many requests. Please wait a minute."
-    }
-}));
-
-// ===============================
-// HOME / HEALTH CHECK
-// ===============================
-
-app.get("/", (req, res) => {
-    res.status(200).json({
+// Server status
+app.get("/health", (req, res) => {
+    res.json({
         success: true,
         assistant: "Tommy Shelby AI V54",
         status: "ONLINE",
@@ -90,246 +57,147 @@ app.get("/", (req, res) => {
     });
 });
 
-app.get("/health", (req, res) => {
-    res.status(200).json({
-        success: true,
-        status: "healthy",
-        assistant: "Tommy Shelby AI V54",
-        uptime: Math.floor(process.uptime())
-    });
+// Main website
+app.get("/", (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "public", "index.html")
+    );
 });
 
-// ===============================
-// BRAIN STATUS
-// ===============================
-
-app.get("/brain", (req, res) => {
-    res.status(200).json({
-        success: true,
-        assistant: "Tommy Shelby AI V54",
-        brain: "CONNECTED",
-        memory: "AVAILABLE",
-        reasoning: "POWERED BY ONLINE AI MODEL",
-        model: MODEL,
-        status: "RUNNING"
-    });
-});
-
-// ===============================
-// CHAT ENDPOINT
-// ===============================
-
+// AI Chat
 app.post("/chat", async (req, res) => {
     try {
         const message = req.body.message;
+        const conversationId =
+            req.body.conversationId || "default";
 
-        const userId = String(
-            req.body.userId || "default"
-        ).slice(0, 100);
-
-        const history = Array.isArray(req.body.history)
-            ? req.body.history
-            : [];
-
-        // ---------------------------
-        // Validate message
-        // ---------------------------
-
-        if (
-            typeof message !== "string" ||
-            message.trim().length === 0
-        ) {
+        if (!message || typeof message !== "string") {
             return res.status(400).json({
                 success: false,
-                error: "Please provide a message."
+                error: "Please provide a valid message."
             });
         }
 
-        if (message.length > 10000) {
-            return res.status(400).json({
+        if (!API_KEY) {
+            return res.status(500).json({
                 success: false,
-                error: "Message is too long. Maximum is 10000 characters."
+                error: "OPENAI_API_KEY is missing from environment variables."
             });
         }
 
-        const validation = TommyBrain.validateMessage(message);
+        if (!conversations.has(conversationId)) {
+            conversations.set(conversationId, []);
+        }
 
-        if (
-            validation === false ||
-            (validation && typeof validation === "object" &&
-                validation.valid === false)
-        ) {
-            return res.status(400).json({
+        const history = conversations.get(conversationId);
+
+        history.push({
+            role: "user",
+            content: message
+        });
+
+        // Keep the most recent 20 messages
+        while (history.length > 20) {
+            history.shift();
+        }
+
+        const response = await fetch(
+            "https://api.openai.com/v1/chat/completions",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${API_KEY}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    model: MODEL,
+                    messages: [
+                        {
+                            role: "system",
+                            content: TOMMY_BRAIN
+                        },
+                        ...history
+                    ],
+                    temperature: 0.7
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.error(
+                "OpenAI API Error:",
+                data
+            );
+
+            history.pop();
+
+            return res.status(response.status).json({
                 success: false,
                 error:
-                    (validation && validation.message) ||
-                    "Message validation failed."
+                    data.error?.message ||
+                    "AI provider returned an error."
             });
         }
 
-        // ---------------------------
-        // Validate conversation history
-        // ---------------------------
-
-        const safeHistory = history
-            .filter(item =>
-                item &&
-                ["user", "assistant"].includes(item.role) &&
-                typeof item.content === "string"
-            )
-            .slice(-20)
-            .map(item => ({
-                role: item.role,
-                content: item.content.slice(0, 4000)
-            }));
-
-        // ---------------------------
-        // Build Tommy's brain context
-        // ---------------------------
-
-        const brain = TommyBrain.buildMessages({
-            userId,
-            message: message.trim(),
-            history: safeHistory
-        });
-
-        if (
-            !brain ||
-            !Array.isArray(brain.messages) ||
-            brain.messages.length === 0
-        ) {
-            throw new Error(
-                "TommyBrain did not return valid AI messages."
-            );
-        }
-
-        // ---------------------------
-        // Call AI model
-        // ---------------------------
-
-        const completion = await openai.chat.completions.create({
-            model: MODEL,
-            messages: brain.messages,
-            temperature: 0.7,
-            max_tokens: 2000
-        });
-
         const reply =
-            completion.choices &&
-            completion.choices[0] &&
-            completion.choices[0].message &&
-            completion.choices[0].message.content;
+            data.choices?.[0]?.message?.content;
 
         if (!reply) {
-            throw new Error("AI returned an empty response.");
+            history.pop();
+
+            return res.status(500).json({
+                success: false,
+                error: "Tommy could not generate a response."
+            });
         }
 
-        // ---------------------------
-        // Return Tommy's response
-        // ---------------------------
+        history.push({
+            role: "assistant",
+            content: reply
+        });
 
-        return res.status(200).json({
+        res.json({
             success: true,
             assistant: "Tommy Shelby AI V54",
-            reply: reply.trim(),
-            model: MODEL,
-            mode: brain.mode || "general",
-            brain: "ACTIVE"
+            reply: reply,
+            conversationId: conversationId,
+            model: MODEL
         });
 
     } catch (error) {
         console.error("========== TOMMY AI ERROR ==========");
         console.error("Message:", error.message);
-        console.error("Status:", error.status || "Unknown");
-        console.error("Code:", error.code || "Unknown");
+        console.error("Status:", error.status);
         console.error("====================================");
 
-        if (error.status === 401) {
-            return res.status(500).json({
-                success: false,
-                error: "AI API key is invalid. Check OPENAI_API_KEY in Render."
-            });
-        }
-
-        if (error.status === 429) {
-            return res.status(503).json({
-                success: false,
-                error: "AI provider rate limit or quota reached. Check your API account."
-            });
-        }
-
-        return res.status(500).json({
+        res.status(500).json({
             success: false,
-            error: "Tommy AI encountered a server error."
+            error: "Tommy Shelby server encountered an error."
         });
     }
 });
 
-// ===============================
-// UNKNOWN ROUTES
-// ===============================
+// Clear conversation memory
+app.post("/api/memory/clear", (req, res) => {
+    const conversationId =
+        req.body.conversationId || "default";
 
-app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        error: "Route not found.",
-        availableRoutes: [
-            "/",
-            "/health",
-            "/brain",
-            "/chat"
-        ]
+    conversations.delete(conversationId);
+
+    res.json({
+        success: true,
+        message: "Conversation memory cleared."
     });
 });
 
-// ===============================
-// GLOBAL ERROR HANDLER
-// ===============================
-
-app.use((error, req, res, next) => {
-    console.error("========== SERVER ERROR ==========");
-    console.error(error.message);
-    console.error("=================================");
-
-    if (res.headersSent) {
-        return next(error);
-    }
-
-    res.status(500).json({
-        success: false,
-        error: "Internal server error."
-    });
+// Start server
+app.listen(PORT, () => {
+    console.log("====================================");
+    console.log("TOMMY SHELBY AI V54");
+    console.log("Server running on port:", PORT);
+    console.log("AI Model:", MODEL);
+    console.log("====================================");
 });
-
-// ===============================
-// START SERVER
-// ===============================
-
-app.listen(PORT, "0.0.0.0", () => {
-    console.log("");
-    console.log("======================================");
-    console.log("       TOMMY SHELBY AI V54");
-    console.log("======================================");
-    console.log("Status: ONLINE");
-    console.log("Port:", PORT);
-    console.log("Model:", MODEL);
-    console.log("Brain: CONNECTED");
-    console.log("Memory module: LOADED");
-    console.log("AI provider: READY");
-    console.log("======================================");
-    console.log("");
-});
-
-// ===============================
-// PROCESS ERROR HANDLING
-// ===============================
-
-process.on("unhandledRejection", (reason) => {
-    console.error("Unhandled Promise Rejection:", reason);
-});
-
-process.on("uncaughtException", (error) => {
-    console.error("Uncaught Exception:", error.message);
-    process.exit(1);
-});
-                  
+    
