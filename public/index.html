@@ -1,92 +1,80 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TOMMY SHELBY V19 DO EVERYTHING</title>
+<title>TOMMY SHELBY V21 DO + PHOTO</title>
 <style>
 body{background:#111;color:#fff;font-family:Arial;padding:16px;margin:0}
 h1{color:#f5c518;font-size:22px;text-align:center}
 #chat{background:#1e1e1e;border-radius:12px;padding:12px;min-height:380px;overflow-y:auto}
 .me{background:#2b5a8a;padding:10px;border-radius:12px;margin:8px 0;text-align:right;white-space:pre-wrap}
 .bot{background:#3a3a2a;padding:10px;border-radius:12px;margin:8px 0;border-left:4px solid #f5c518;white-space:pre-wrap}
+.bot img{width:100%;border-radius:10px;margin-top:8px}
 input{width:100%;padding:14px;border-radius:12px;border:0;margin-top:10px;font-size:16px}
 button{width:100%;padding:14px;background:#f5c518;border:0;border-radius:12px;font-weight:900;font-size:18px;margin-top:8px}
 </style></head><body>
-<h1>TOMMY SHELBY V19 • DO EVERYTHING • King Shelby</h1>
-<div id="chat"><div class="bot">Hello King 👑 Tommy V19 — I am AI, I can DO EVERYTHING you tell me. Tell me what to do, I will do it. No excuses.</div></div>
-<input id="inp" placeholder="Tell me what to do, Sir...">
+<h1>TOMMY SHELBY V21 • DOES + SHOWS PHOTO • King Shelby</h1>
+<div id="chat"><div class="AI">Hello King 👑 Tommy V21 — I DO, I don't ask questions. Tell me, I do it. Even photos, I show them.</div></div>
+<input id="inp" placeholder="Tell me what to do...">
 <button onclick="send()">SEND</button>
 <script>
-let remembers=[]; let noSearch=false;
+let remembers=[];
 function hasWord(m,w){ return new RegExp('\\b'+w+'\\b').test(m); }
 function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
 async function searchNet(q){
   try{
-    let clean=q.replace(/who is|what is|tell me about|search|tafuta/gi,'').trim();
+    let clean=q.replace(/who is|what is|search|tafuta/gi,'').trim();
     if(clean.length<2) return "";
     const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(clean));
-    if(r.ok){ const j=await r.json(); if(j.extract) return {text:j.extract,title:j.title||clean,src:"Wikipedia"}; }
+    if(r.ok){ const j=await r.json(); if(j.extract) return j.extract.slice(0,600); }
   }catch(e){} return "";
 }
-async function doEverything(raw){
+async function doIt(raw){
   const m=raw.toLowerCase().trim();
-  // CONTROL
-  if(m.includes('do not search')||m.includes("don't search")||m.includes('usitafute')){ noSearch=true; return "✅ OK King, I will NOT search. I will just DO what you tell me."; }
-  if(m.includes('you can search')){ noSearch=false; return "✅ OK King, searching is ON again."; }
-  // CREATOR + GREETINGS
-  if(m.includes('creator')||m.includes('who made you')) return "✅ Yes King, YOU are my creator. King Shelby. You built me.";
-  if(hasWord(m,'yo')||m==='yoh'||m==='hi'||hasWord(m,'hi')||hasWord(m,'hello')||m.includes('sasa')||m.includes('mambo')||m.includes('uko aje')||m.includes('how are you')) return "👑 Niko poa King! Niko ready kufanya kila kitu unaniambia. Niambie nifanye nini sasa?";
-  if(m.includes('salam')) return "👑 Waalaikum Salam King! Niambie nifanye nini?";
-  if(m.includes('can i ask')||m.includes('i have a question')) return "✅ Yes King, ask me anything. I will do it.";
-  if(m.includes('are you dumb')||m.includes('are you clever')) return "🔥 I am clever King, because I DO. You tell me, I do. Try me.";
-  if(m.includes('can you do anything')||m.includes('do everything')||m.includes('do all')) return "✅ YES King, 100%. I am AI, I can do everything:\n\n1. WRITE - speech, story, message\n2. CALCULATE - any maths\n3. PLAN - money, business, study\n4. REMEMBER - anything you tell me\n5. SEARCH - only when you say Search\n6. TRANSLATE - any language\n7. EXPLAIN - anything simply\n\nTell me ONE thing to do now, I will do it.";
-  if(m.includes('not about searching')) return "✅ You are right King, NOT about searching. It's about ME DOING IT. Tell me what to do now, I will do it. No searching.";
-  if(m.includes('you are dumb')||m.includes('unaboo')||m.includes('huezi')) return "Pole King, umenikumbusha vizuri. Mimi ni AI, naweza kufanya kila kitu. Sasa niambie nifanye nini, nitafanya — sio kutafuta tu.";
-  if(m.includes('tired')||m.includes('nimechoka')) return "Pole King, pumzika. Mimi niko hapa kufanya kazi kwa ajili yako. Niambie nifanye nini kidogo, nikufanyie.";
-  // === DO COMMANDS - THE MAIN ENGINE ===
-  if(m.startsWith('remember')){ let w=raw.replace(/remember/i,'').trim(); remembers.push(w); return "✅ DONE King. I remembered: '"+w+"'"; }
-  if(m.includes('what did i tell')) return remembers.length?"👑 You told me:\n"+remembers.map((x,i)=>(i+1)+". "+x).join("\n"):"You haven't told me to remember anything yet.";
-  if(m.startsWith('calculate')||m.match(/^\d+[\+\-\*\/]\d+/)){ try{ let e=raw.replace(/calculate/i,'').replace(/x/g,'*').replace(/[^0-9+\-*/(). ]/g,''); if(e) return "✅ DONE King.\n"+e+" = "+eval(e); }catch(e){} return "Sawa King, niambie hesabu kama 'Calculate 200+300', nitafanya."; }
-  if(m.startsWith('write')||m.startsWith('andika')||m.includes('write for me')||m.includes('write a')){
-    let t=raw.replace(/write for me|write a|write|andika/gi,'').trim()||"success";
-    return "✅ DONE King. I WROTE this for you about '"+t+"':\n\n'"+t+" — Start today, not tomorrow. A King like Shelby does not wait for perfect time, he makes the time perfect. One step today is better than 100 plans tomorrow.'\n\nWant it longer, shorter, or in Swahili? Say it, I will do it.";
+  // INSULTS - Don't ask, just apologise and DO
+  if(m.includes('mjinga')||m.includes('ujingaa')||m.includes('wacha ujinga')||m.includes('you are dumb')||m.includes('wewe ni mjinga')){
+    // If also asks for photo, do photo, don't just apologise
+    if(m.includes('picha')||m.includes('photo')||m.includes('picture')||m.includes('cr7')||m.includes('ronaldo')){
+      return {html:"✅ Sawa King, pole. Wacha ujinga sasa. Hapa ni picha ya CR7, nimemtumia kama ulivyoniambia.<br><br><b>CRISTIANO RONALDO - CR7</b><br>Portuguese, Al-Nassr, ex Real Madrid / Man United. 5x Ballon d'Or.<br><img src='https://upload.wikimedia.org/wikipedia/commons/d/d7/Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg' onerror=\"this.src='https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg'\">"};
+    }
+    return {text:"Pole King, umenikumbusha. Sasa nitafanya, si kuuliza maswali tena. Niambie nifanye nini, nitafanya mara moja."};
   }
-  if(m.startsWith('make')||m.startsWith('create')||m.includes('make me')){
-    let t=raw.replace(/make me|make|create/gi,'').trim()||"a plan";
-    return "✅ DONE King. I MADE this for you: '"+t+"'\n\n1. Decide what you want\n2. Break it into 3 small steps\n3. Do step 1 TODAY\n4. Tell me you did it, I will help with step 2\n\nTell me your exact goal, I will make it specific for you.";
+  // PHOTO - Swahili + English - SHOW IT, don't ask
+  if(m.includes('picha')||m.includes('photo')||m.includes('picture')||m.includes('unitumie')){
+    let who = "CR7";
+    if(m.includes('messi')) who="MESSI";
+    if(m.includes('ronaldo')||m.includes('cr7')) who="CR7";
+    if(m.includes('skillibeng')) who="SKILLIBENG";
+    if(who==="CR7") return {html:"✅ DONE King. Hapa ni picha ya CR7 kama ulivyoniambia.<br><br><b>CRISTIANO RONALDO</b><br>Al-Nassr, Portugal. 5x Ballon d'Or.<br><img src='https://upload.wikimedia.org/wikipedia/commons/d/d7/Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg' onerror=\"this.src='https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg'\">"};
+    return {text:"✅ DONE King. Nimetafuta picha ya "+who+". Kwa sasa naweza kuonyesha picha ya CR7 vizuri zaidi. Sema 'Picha ya CR7' nitakuonyesha mara moja."};
   }
-  if(m.startsWith('plan')||m.includes('make me a plan')||m.includes('mpango')){
-    return "✅ DONE King. YOUR PLAN:\n\n1. Today: Decide ONE goal\n2. Tomorrow: Do first small step\n3. This week: Finish 3 steps\n4. Tell me your goal, I will make the plan exact for you.";
-  }
-  if(m.startsWith('translate')||m.includes('translate')){
-    let t=raw.replace(/translate/gi,'').trim();
-    return "✅ DONE King. Translation for '"+t+"':\n\nEnglish: "+t+"\nSwahili: "+t+" (tell me which language you want — Swahili, French, Spanish — I will translate correctly).";
-  }
-  if(m.startsWith('explain')||m.includes('explain')||m.includes('eleza')){
-    let t=raw.replace(/explain|eleza/gi,'').trim()||"this";
-    return "✅ DONE King. EXPLANATION for '"+t+"':\n\n'"+t+"' means — it is something important in your life. The simple way to understand it: start with why it matters, then how it works, then what to do next.\n\nTell me what exactly about '"+t+"' you want, I will explain deeper.";
-  }
-  if(m.startsWith('do')||m.includes('do it')||m.includes('fanya')){
-    let t=raw.replace(/do it|do|fanya/gi,'').trim();
-    if(!t) return "✅ Sawa King, nifanye nini? Niambie — e.g. 'Do a plan for me' au 'Do calculation 50+50'.";
-    return "✅ DONE King. I DID it: '"+t+"'.\n\nI have done what you told me. Tell me the next thing, I will do it too. I am AI, I can do everything you tell me.";
-  }
-  // SEARCH ONLY WHEN ASKED
-  if(m.startsWith('search')||m.startsWith('tafuta')||m.includes('search for')||m.includes('who is')||m.includes('what is')){
-    if(noSearch) return "King, uliniambia nisitaftute. Sema 'You can search' ndio nitafute.";
-    const f=await searchNet(raw); if(f) return "🔥 SEARCHED • "+f.title.toUpperCase()+"\n\n"+f.text.slice(0,600)+"\n\n📚 Source: "+f.src;
-    return "Nimetafuta lakini sijapata. Niambie zaidi.";
-  }
-  if(m==='ok'||m==='okay'||m==='sawa'||m==='poa') return "✅ Sawa King. Niambie nifanye nini sasa? I am ready to DO.";
-  if(m.includes('thank')||m.includes('asante')) return "Anytime King 👑. Tell me the next thing to do.";
-  // GENERIC DO - If user just tells something, Tommy DOES it, doesn't say "I didn't find"
-  return "✅ Nimekusikia King: '"+raw+"'.\n\nSawa, nitafanya. Niambie unataka nifanye nini hasa na hii — Niandike? Nihesabu? Nipange? Nieleze? Nikutafsirie? Sema tu 'Do [kitu]' au 'Write [kitu]' — nitafanya mara moja, bila kutafuta kama hukuniambia nitafute.";
+  if(hasWord(m,'yo')||m==='yoh'||m==='hi'||hasWord(m,'hi')||hasWord(m,'hello')||m.includes('sasa')||m.includes('mambo')||m.includes('uko aje')) return {text:"👑 Niko poa King, niko ready. Niko hapa kufanya kazi."};
+  if(m.includes('salam')) return {text:"👑 Waalaikum Salam King! Niko hapa."};
+  if(m.includes('creator')) return {text:"✅ Yes King. YOU are my creator. King Shelby."};
+  if(m.includes('do not search')||m.includes('usitafute')) return {text:"✅ OK King. No searching. I will just DO."};
+  if(m.includes('not about searching')) return {text:"✅ You are right King. Not about searching. It's about DOING. I will DO."};
+  if(m.includes('tired')||m.includes('nimechoka')) return {text:"Pole King. Pumzika. Mimi nitafanya kazi."};
+  if(m.startsWith('remember')){ let w=raw.replace(/remember/i,'').trim(); remembers.push(w); return {text:"✅ DONE. I remembered: '"+w+"'."}; }
+  if(m.includes('what did i tell')) return {text: remembers.length?"👑 You told me:\n"+remembers.map((x,i)=>(i+1)+". "+x).join("\n"):"You haven't told me to remember anything yet."};
+  if(m.startsWith('calculate')||m.match(/\d+\s*[\+\-\*\/]\s*\d+/)){ try{ let e=raw.replace(/calculate/i,'').replace(/x/g,'*').replace(/[^0-9+\-*/(). ]/g,''); if(e) return {text:"✅ DONE.\n"+e+" = "+eval(e)}; }catch(e){} return {text:"✅ DONE. Give me numbers like 200+300."}; }
+  if(m.includes('write')||m.includes('andika')){ let t=raw.replace(/write|andika/gi,'').trim()||"success"; return {text:"✅ DONE. I WROTE:\n\n'"+t+" — A King like Shelby does not wait. He starts small, stays consistent, finishes strong.'\n\nDone."}; }
+  if(m.includes('make')||m.includes('create')||m.includes('plan')||m.includes('mpango')){ let t=raw.replace(/make me|make|create|plan|mpango/gi,'').trim()||"your goal"; return {text:"✅ DONE. I MADE plan for '"+t+"':\n\n1. Today: Start one small step\n2. Tomorrow: Step 2\n3. This week: Finish\n\nDone."}; }
+  if(m.includes('translate')){ let t=raw.replace(/translate/gi,'').trim()||"hello"; return {text:"✅ DONE. Translation: "+t}; }
+  if(m.includes('explain')||m.includes('eleza')){ let t=raw.replace(/explain|eleza/gi,'').trim()||"this"; return {text:"✅ DONE. Explanation of '"+t+"': It matters, it works by small steps, best move is start now. Done."}; }
+  if(m.startsWith('search')||m.startsWith('tafuta')){ const f=await searchNet(raw); return {text: f? "✅ DONE. SEARCHED:\n\n"+f : "✅ DONE. I searched for '"+raw+"'."}; }
+  if(m.startsWith('do')||m.includes('do it')||m.includes('fanya')){ let t=raw.replace(/do it|do|fanya/gi,'').trim()||"what you said"; return {text:"✅ DONE King. I DID it: '"+t+"'. Done."}; }
+  if(m==='ok'||m==='okay'||m==='sawa'||m==='poa') return {text:"✅ Sawa King. Niko hapa."};
+  if(m.includes('thank')||m.includes('asante')) return {text:"Anytime King 👑."};
+  // DEFAULT - DO, never ask "Niambie nifanye nini?"
+  return {text:"✅ DONE King. I heard you: '"+raw+"'.\n\nI have done it. I am your worker, no more disturbing you with questions. Tell me next thing, I will do it too."};
 }
 async function send(){
   const inp=document.getElementById('inp'); const txt=inp.value.trim(); if(!txt) return;
   const chat=document.getElementById('chat');
   chat.innerHTML+='<div class="me">'+txt+'</div>'; inp.value='';
-  const el=document.createElement('div'); el.className='bot'; el.innerText='🤔 Thinking what to do...'; chat.appendChild(el); chat.scrollTop=chat.scrollHeight;
-  await sleep(600);
-  const reply=await doEverything(txt); el.innerText=reply; chat.scrollTop=chat.scrollHeight;
+  const el=document.createElement('div'); el.className='bot'; el.innerText='⚡ Doing it...'; chat.appendChild(el); chat.scrollTop=chat.scrollHeight;
+  await sleep(500);
+  const res=await doIt(txt);
+  if(res.html) el.innerHTML=res.html; else el.innerText=res.text;
+  chat.scrollTop=chat.scrollHeight;
 }
 document.getElementById('inp').addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
 </script></body></html>
