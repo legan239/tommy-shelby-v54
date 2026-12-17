@@ -27,6 +27,29 @@ function smartReply(raw){
     let w=raw.replace(/tell me the meaning of|tell me the meaning|meaning of|maana ya/gi,'').trim();
     if(!w||w.length<2) return "✅ Sawa King, meaning ya nini? Say e.g. 'Tell me the meaning of love' and I will give you the correct meaning.";
     return "🔥 MEANING • "+w.toUpperCase()+"\n\nI will search the exact meaning for '"+w+"' for you, King. Tell me if you want it in English or Swahili.";
+  }function smartReply(raw){
+  const m=raw.toLowerCase().trim();
+  // GREETINGS - ALL LANGUAGES
+  if(m.includes('yo')||m==='hi'||m==='hello'||m.includes('sasa')||m.includes('mambo')||m.includes('niaje')||m.includes('uko aje')||m.includes('uko vipi')||m.includes('how are you')||m.includes('how are u')||m.includes('habari')||m.includes('wimbi')||m.includes('uri mwega')||m.includes('ko aje')) return "👑 Niko poa sana King, niko sharp! Wewe uko aje? Tell me what you want today — search, plan, calculate, story?";
+  if(m.includes('can i ask')||m.includes('i want to ask')||m.includes('naweza kuuliza')||m.includes('it is a question')||m.includes('i have a question')||m.includes('nina swali')) return "✅ Yes King, ask it now. I am listening. What is your question?";
+  if(m.includes('are you dumb')||m.includes('are you clever')||m.includes('are you smart')||m.includes('you dumb')) return "🔥 I am CLEVER, King — because YOU built me. A dumb AI guesses. I search, I check, I tell truth. Test me: 'Search Nairobi' or 'Calculate 50+50'.";
+  if(m.includes('greeting')) return "👋 My greeting is simple, King: Hello, my boss. I respect you. What do you want me to do?";
+  if(m.includes('meaning')){
+    let w=raw.replace(/tell me the meaning of|tell me the meaning|meaning of|maana ya/gi,'').trim();
+    if(!w||w.length<2) return "✅ Sawa King, meaning ya nini? Say e.g. 'Tell me the meaning of love'.";
+    return "🔥 MEANING • "+w.toUpperCase()+"\n\nI will search exact meaning for '"+w+"' for you, King. Want it in English or Swahili?";
+  }
+  if(m.includes('who created')||m.includes('who made you')) return "🔥 YOU, KING. You created me. You are King Shelby, my creator. I obey only you.";
+  if(m.startsWith('remember')){ let w=raw.replace(/remember/i,'').trim(); remembers.push(w); return "✅ DONE King. I remembered: '"+w+"'"; }
+  if(m.includes('what did i tell')) return remembers.length? "👑 You told me:\n"+remembers.map((x,i)=>(i+1)+". "+x).join("\n") : "You haven't told me to remember anything yet.";
+  if(m.startsWith('calculate')){ try{ let e=raw.replace(/calculate/i,'').replace(/x/g,'*').replace(/[^0-9+\-*/(). ]/g,''); return "✅ DONE King.\n"+e+" = "+eval(e); }catch(e){ return "Give me like 'Calculate 50+50', King."; } }
+  if(m.includes('thank')||m.includes('asante')) return "Anytime King 👑. I am here for you.";
+  if(m.includes('love')||m.includes('mapenzi')) return "🔥 LOVE: Never rush, never beg. Watch actions, not words. Tell me what she did, I will tell you if she is real.";
+  if(m.includes('money')||m.includes('pesa')) return "🔥 MONEY: Save first, invest second, show off never. Tell me idea + how much, I will make plan.";
+  if(m.includes('asha')) return "🔥 ASHA • AYANA: Main, played by Brenda Wairimu. Smart, family-first, exposed Kyla.";
+  if(m.includes('bobo')) return "🔥 BOBO • AYANA: Juma Shibe from Mombasa, real one.";
+  if(m.includes('ok')||m==='sawa'||m==='poa'||m==='fine') return "✅ Sawa King. Niko hapa. Uliza sasa, niko ready.";
+  return null;
   }
   if(m.includes('who created')||m.includes('who made you')) return "🔥 YOU, KING. You created me. You are King Shelby, my creator. I obey only you.";
   if(m.startsWith('remember')){ let w=raw.replace(/remember/i,'').trim(); remembers.push(w); return "✅ DONE King. I remembered: '"+w+"'"; }
