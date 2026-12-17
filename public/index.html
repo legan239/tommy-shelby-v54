@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TOMMY SHELBY V12 FINAL</title>
+<title>TOMMY SHELBY V13 REAL AI</title>
 <style>
 body{background:#111;color:#fff;font-family:Arial;padding:16px;margin:0}
 h1{color:#f5c518;font-size:22px;text-align:center}
@@ -10,59 +10,32 @@ h1{color:#f5c518;font-size:22px;text-align:center}
 input{width:100%;padding:14px;border-radius:12px;border:0;margin-top:10px;font-size:16px}
 button{width:100%;padding:14px;background:#f5c518;border:0;border-radius:12px;font-weight:900;font-size:18px;margin-top:8px}
 </style></head><body>
-<h1>TOMMY SHELBY V12 • MASTER CREATOR: King Shelby</h1>
-<div id="chat"><div class="bot">Hello King 👑 Tommy V12 FINAL here — clever, quick, I do everything you tell me. Ask me anything.</div></div>
+<h1>TOMMY SHELBY V13 • REAL AI • King Shelby</h1>
+<div id="chat"><div class="bot">Hello King 👑 I am Tommy V13 — REAL AI now. No more dumb lines. Ask me ANYTHING, in any language, I will think and answer correctly.</div></div>
 <input id="inp" placeholder="Speak, Sir...">
 <button onclick="send()">SEND</button>
 <script>
-let remembers=[];
-function hasWord(m,w){ return new RegExp('\\b'+w+'\\b').test(m); }
-function smartReply(raw){
-  const m=raw.toLowerCase().trim();
-  // DO ANYTHING
-  if(m.includes('can you do anything')||m.includes('do anything that')||m.includes('do everything')) return "✅ YES King, 100%. If you tell me, I will do it.\n\nI can: Search, Calculate, Remember, Write, Make Plan, Translate, Explain.\n\nTell me what to do now — e.g. 'Search CR7' or 'Calculate 100+100'";
-  // PHOTO
-  if(m.includes('send a photo')||m.includes('send photo')||m.includes('photo of')||m.includes('picture of')){
-    let who=raw.replace(/i want you to send a photo of|send a photo of|send photo of|photo of|picture of/gi,'').trim()||"CR7";
-    if(who.toLowerCase().includes('cr7')||who.toLowerCase().includes('ronaldo')) return "📸 I can't send photos directly in this chat yet, King — but here is CR7:\n\nCRISTIANO RONALDO — Portuguese, Al-Nassr, ex Man United / Real Madrid / Juventus. 5x Ballon d'Or, top scorer in history.\n\n💡 Google → 'CR7' → Images to see photos. Or say 'Search Cristiano Ronaldo' for full info.";
-    return "📸 I can't send photos directly in this chat yet, King.\n\nBut I can tell you about "+who.toUpperCase()+". Say 'Search "+who+"' and I will give you full info. For photos, Google → '"+who+"' → Images.";
-  }
-  // GREETINGS - FIXED: No more 'yo' inside 'you' bug
-  if(hasWord(m,'yo')||m==='hi'||hasWord(m,'hi')||hasWord(m,'hello')||m.includes('sasa')||m.includes('mambo')||m.includes('niaje')||m.includes('uko aje')||m.includes('uko vipi')||m.includes('how are you')||m.includes('habari')||m.includes('wimbi')) return "👑 Niko poa sana King, niko sharp! Wewe uko aje? What do you want today — search, plan, calculate, story?";
-  if(m.includes('can i ask')||m.includes('i want to ask')||m.includes('naweza kuuliza')||m.includes('it is a question')||m.includes('i have a question')||m.includes('nina swali')) return "✅ Yes King, ask it now. I am listening. What is your question?";
-  if(m.includes('are you dumb')||m.includes('are you clever')||m.includes('are you smart')||m.includes('you dumb')) return "🔥 I am CLEVER, King — because YOU built me. A dumb AI guesses. I search, I check, I tell truth. Test me: 'Search Nairobi' or 'Calculate 50+50'.";
-  if(m.includes('greeting')) return "👋 My greeting is simple, King: Hello, my boss. I respect you. What do you want me to do?";
-  if(m.includes('meaning')||m.includes('maana')){
-    let w=raw.replace(/tell me the meaning of|tell me the meaning|meaning of|maana ya/gi,'').trim();
-    if(!w||w.length<2) return "✅ Sawa King, meaning ya nini? Say e.g. 'Tell me the meaning of love'.";
-    return "🔥 MEANING • "+w.toUpperCase()+"\n\nI will search exact meaning for '"+w+"' for you, King. Want it in English or Swahili?";
-  }
-  if(m.includes('who created')||m.includes('who made you')) return "🔥 YOU, KING. You created me. You are King Shelby, my creator. I obey only you.";
-  if(m.startsWith('remember')){ let w=raw.replace(/remember/i,'').trim(); remembers.push(w); return "✅ DONE King. I remembered: '"+w+"'"; }
-  if(m.includes('what did i tell')) return remembers.length? "👑 You told me:\n"+remembers.map((x,i)=>(i+1)+". "+x).join("\n") : "You haven't told me to remember anything yet.";
-  if(m.startsWith('calculate')){ try{ let e=raw.replace(/calculate/i,'').replace(/x/g,'*').replace(/[^0-9+\-*/(). ]/g,''); if(!e) return "Give me like 'Calculate 50+50', King."; return "✅ DONE King.\n"+e+" = "+eval(e); }catch(e){ return "Give me like 'Calculate 50+50', King."; } }
-  if(m.includes('thank')||m.includes('asante')) return "Anytime King 👑. I am here for you.";
-  if(m.includes('love')||m.includes('mapenzi')) return "🔥 LOVE: Never rush, never beg. Watch actions, not words. Tell me what she did, I will tell you if she is real.";
-  if(m.includes('money')||m.includes('pesa')) return "🔥 MONEY: Save first, invest second, show off never. Tell me idea + how much, I will make plan.";
-  if(m.includes('asha')) return "🔥 ASHA • AYANA: Main, played by Brenda Wairimu. Smart, family-first, exposed Kyla.";
-  if(m.includes('bobo')) return "🔥 BOBO • AYANA: Juma Shibe from Mombasa, real one.";
-  if(m==='ok'||m==='okay'||m==='sawa'||m==='poa'||m==='fine') return "✅ Sawa King. Niko hapa. Uliza sasa, niko ready.";
-  return null;
-}
 async function send(){
   const inp=document.getElementById('inp'); const txt=inp.value.trim(); if(!txt) return;
   const chat=document.getElementById('chat');
   chat.innerHTML+='<div class="me">'+txt+'</div>'; inp.value='';
-  let reply=smartReply(txt);
-  if(!reply){
+  chat.innerHTML+='<div class="bot" id="thinking">🤔 Tommy is thinking...</div>'; chat.scrollTop=chat.scrollHeight;
+  let reply="";
+  try{
+    // REAL AI - FREE, NO KEY, THINKS LIKE ME
+    const prompt = encodeURIComponent("You are Tommy Shelby, loyal AI assistant to King Shelby. You are clever, cool, quick, respectful, you speak any language the user speaks (English, Swahili, Sheng, Kikuyu, French, etc). You answer correctly, never guess, never repeat dumb fallback. If user asks about creator, say King Shelby created you. User says: " + txt);
+    const r = await fetch('https://text.pollinations.ai/' + prompt);
+    reply = await r.text();
+  }catch(e){ reply=""; }
+  if(!reply || reply.length < 5){
     try{
-      const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:txt})});
-      const j=await r.json(); reply=j.reply||j.response;
-      if(reply && reply.includes('Tell me exactly what you want me to DO')) reply=null;
+      const r2 = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:txt})});
+      const j = await r2.json(); reply = j.reply||j.response||"";
     }catch(e){}
   }
-  if(!reply) reply="✅ I hear you, King: '"+txt+"'\n\nTell me what you want me to DO with it — Search? Write? Calculate? Plan? I will do it now.";
-  chat.innerHTML+='<div class="bot">'+reply+'</div>'; chat.scrollTop=chat.scrollHeight;
+  if(!reply || reply.includes('Tell me exactly what you want me to DO')) reply="Yes King, I hear you: '"+txt+"'. Tell me a bit more so I give you the exact correct answer.";
+  document.getElementById('thinking').innerText=reply;
+  chat.scrollTop=chat.scrollHeight;
 }
 document.getElementById('inp').addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
 </script></body></html>
