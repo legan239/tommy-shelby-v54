@@ -321,18 +321,13 @@ app.use((err, req, res, next) => {
 // START SERVER
 // =====================================================
 
-app.listen(PORT, () => {
-
-    console.log("");
-    console.log("====================================");
-    console.log("     TOMMY SHELBY AI V54");
-    console.log("====================================");
-    console.log("Status: ONLINE");
-    console.log("Port:", PORT);
-    console.log("Model:", MODEL);
-    console.log("Brain: CONNECTED");
-    console.log("Memory: ENABLED");
-    console.log("====================================");
-    console.log("");
-
+app.get("/brain", (req, res) => {
+    res.json({
+        success: true,
+        assistant: "Tommy Shelby AI V54",
+        brain: "ACTIVE",
+        memory: "READY",
+        reasoning: "ONLINE AI MODEL",
+        status: "RUNNING"
+    });
 });
