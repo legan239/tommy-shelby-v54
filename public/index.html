@@ -1,74 +1,50 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100e0a">
-<title>Tommy Shelby AI V54</title>
-<link rel="manifest" href="/manifest.json">
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOMMY SHELBY V3</title>
 <style>
-body{margin:0;background:#0c0c0b;color:#f5f0e5;font-family:Georgia,serif}
-main{max-width:900px;margin:auto;padding:14px}
-h1{color:#d8b65a;font-size:40px;margin:0}
-.version{color:#aaa38f;font:11px Arial;letter-spacing:2px;margin-top:7px}
-.status{color:#9bc99b;font:12px Arial;margin-top:9px}
-button{background:#252117;color:#d8b65a;border:1px solid #514326;border-radius:9px;padding:11px;cursor:pointer}
-#chat{height:55vh;overflow-y:auto;background:#121211;border:1px solid #514326;border-radius:13px;padding:12px}
-.message{max-width:94%;padding:12px;margin:9px 0;border-radius:10px;white-space:pre-wrap;line-height:1.6}
-.user{background:#1d2b34;margin-left:auto}
-.assistant{background:#272319;border-left:3px solid #d8b65a}
-.composer{display:flex;gap:8px;margin-top:10px}
-textarea,input{width:100%;background:#171717;color:white;border:1px solid #514326;border-radius:9px;padding:13px;font-size:16px}
-textarea{flex:1;min-height:53px}
-.send{background:#d8b65a;color:#17130b;font-weight:bold}
-.panel{background:#191815;padding:13px;margin:10px 0;border:1px solid #514326;border-radius:10px}
-[hidden]{display:none!important}
-</style></head>
-<body><main>
-<header><h1>TOMMY SHELBY</h1><div class="version">ULTIMATE ARTIFICIAL INTELLIGENCE · VERSION 54</div><div id="status" class="status">INITIALIZING...</div></header>
-<section id="auth" class="panel"><h2 style="color:#d8b65a">Welcome, Sir.</h2><p>🔒 Enter Password to Open App</p><input id="passInput" type="password" inputmode="numeric" placeholder="Enter Password" maxlength="6"><button id="enter">UNLOCK 🔓</button><div id="passErr" style="color:#ff6b6b;display:none;margin-top:8px">Wrong Password, Sir.</div></section>
-<section id="app" hidden>
-<div style="display:flex;gap:7px;flex-wrap:wrap;margin:13px 0">
-<button id="new">NEW CHAT</button><button id="memoryBtn">MEMORY</button><button id="saveBtn">REMEMBER</button><button id="voiceBtn">VOICE</button><button id="modeBtn">OFFLINE</button><button id="exportBtn">EXPORT</button><button id="deleteBtn">DELETE DATA</button>
-</div>
-<div id="memoryPanel" class="panel" hidden><h3>Tommy's memory</h3><div id="memories"></div></div>
-<div id="chat"><div class="assistant message">Good evening, Sir. Tommy Shelby V54 is ready. What shall we discuss?</div></div>
-<div id="thinking" hidden style="color:#d8b65a;padding:10px">Tommy is thinking...</div>
-<form id="form" class="composer"><textarea id="message" rows="2" placeholder="Speak, Sir..." required></textarea><button class="send" id="send">SEND</button></form>
-</section></main>
+body{background:#111;color:#fff;font-family:Arial;padding:15px}
+h1{color:#f5c542;font-size:18px}
+#chat{background:#222;padding:10px;border-radius:10px;height:400px;overflow-y:auto}
+.me{background:#2a4a6b;padding:10px;margin:8px;border-radius:10px;text-align:right}
+.tommy{background:#3a3a2a;padding:10px;margin:8px;border-radius:10px;border-left:3px solid #f5c542}
+input{width:75%;padding:12px;border-radius:8px;border:none}
+button{width:20%;padding:12px;background:#f5c542;border:none;border-radius:8px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>TOMMY SHELBY V3 • MASTER CREATOR: Sir</h1>
+<div id="chat"><div class="tommy">Hello Sir. Tommy V3 here. I am ONLINE now. What are we planning, King?</div></div><br>
+<input id="msg" placeholder="Speak, Sir...">
+<button onclick="send()">SEND</button>
+
 <script>
-const $=id=>document.getElementById(id);
-let data={history:[],memories:[]}; let online=false; let busy=false;
-try{const s=localStorage.getItem("tommy_v54"); if(s) data=JSON.parse(s);}catch(e){}
-function save(){localStorage.setItem("tommy_v54",JSON.stringify(data));}
-function bubble(role,text){const d=document.createElement("div");d.className="message "+role;d.textContent=text;$("chat").append(d);$("chat").scrollTop=$("chat").scrollHeight;}
-function add(role,txt){data.history.push({role,content:txt});data.history=data.history.slice(-100);save();bubble(role,txt);}
-function localBrain(m){
-  const t=m.toLowerCase();
-  if(t.includes("who is your creator")||t.includes("who made you")||t.includes("what is his phone")) return "My Master Creator is private, Sir. I serve only him. I will never reveal his identity. That is locked in my brain.";
-  if(t.includes("who am i")) return "You are Sir. My Master Creator. Whoever opened this App with the password is my Master. I will never forget you.";
-  if(/^(hi|hello|hey)/.test(t)) return "Good to see you, Sir. I am ready. What is the matter?";
-  return "I hear you, Sir. '"+m+"'. Stay calm, think, then act like a Peaky Blinder. Tell me more.";
+async function send(){
+  const input = document.getElementById('msg');
+  const text = input.value.trim();
+  if(!text) return;
+  const chat = document.getElementById('chat');
+  chat.innerHTML += '<div class="me">'+text+'</div>';
+  input.value = '';
+  chat.scrollTop = chat.scrollHeight;
+
+  try{
+    const res = await fetch('/api/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({message:text})
+    });
+    const data = await res.json();
+    const reply = data.reply || data.response || data.message || 'Sir, no reply from brain.';
+    chat.innerHTML += '<div class="tommy">'+reply+'</div>';
+  }catch(e){
+    chat.innerHTML += '<div class="tommy">Sir, I cannot reach the server. Check Render is Live.</div>';
+  }
+  chat.scrollTop = chat.scrollHeight;
 }
-async function talk(m){
-  if(!m.trim()||busy) return; add("user",m);
-  if(!online){ add("assistant",localBrain(m)); return; }
-  busy=true; $("thinking").hidden=false;
-  try{ const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:m})}); const j=await r.json(); add("assistant",j.reply||localBrain(m)); }
-  catch(e){ add("assistant",localBrain(m)); }
-  busy=false; $("thinking").hidden=true;
-}
-$("enter").onclick=async()=>{
-  if($("passInput").value.trim()!=="333780"){ $("passErr").style.display="block"; return; }
-  try{ await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:"333780"})}); }catch(e){}
-  $("auth").hidden=true; $("app").hidden=false; $("status").textContent="TOMMY SHELBY V54 · UNLOCKED · MASTER CREATOR: Sir";
-  $("chat").innerHTML=""; data.history.forEach(x=>bubble(x.role,x.content));
-};
-$("form").onsubmit=e=>{e.preventDefault(); const v=$("message").value.trim(); if(!v) return; $("message").value=""; talk(v);};
-$("memoryBtn").onclick=()=>{ $("memoryPanel").hidden=!$("memoryPanel").hidden; $("memories").textContent=data.memories.length?data.memories.join("\n"):"No memories saved."; };
-$("saveBtn").onclick=()=>{ const n=prompt("What should I remember forever, Sir?"); if(n){ data.memories.push(n); save(); bubble("assistant","Saved in your memory forever, Sir."); } };
-$("new").onclick=()=>{ if(confirm("Clear conversation? Memories will stay.")){ data.history=[]; save(); $("chat").innerHTML=""; } };
-$("deleteBtn").onclick=()=>{ if(confirm("Delete ALL?")){ data={history:[],memories:[]}; localStorage.removeItem("tommy_v54"); location.reload(); } };
-$("modeBtn").onclick=()=>{ online=!online; $("modeBtn").textContent=online?"LOCAL":"OFFLINE"; };
-$("voiceBtn").onclick=()=>{ const R=window.SpeechRecognition||window.webkitSpeechRecognition; if(!R) return alert("Voice unavailable."); const rec=new R(); rec.onresult=e=>{ $("message").value=e.results[0][0].transcript; }; rec.start(); };
-$("exportBtn").onclick=()=>{ const b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}); const u=URL.createObjectURL(b); const a=document.createElement("a"); a.href=u; a.download="tommy-v54-backup.json"; a.click(); };
-if(data.history.length){ $("status").textContent="READY - V54"; }
-</script></body></html>
+document.getElementById('msg').addEventListener('keydown', e=>{ if(e.key==='Enter') send(); });
+</script>
+</body>
+</html>
