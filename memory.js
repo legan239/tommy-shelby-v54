@@ -1,55 +1,140 @@
-"use strict";
-// TOMMY SHELBY V42 - MEMORY
-const fs = require("fs");
-const path = require("path");
 
-const FILE = path.join(__dirname, "memories.json");
+/*
+=========================================================
+ TOMMY SHELBY AI V54
+ CONVERSATION MEMORY ENGINE
+=========================================================
+*/
 
-function loadAll() {
-  try {
-    if (!fs.existsSync(FILE)) return {};
-    return JSON.parse(fs.readFileSync(FILE, "utf8") || "{}");
-  } catch { return {}; }
+const MAX_MESSAGES = 40;
+const MAX_SESSIONS = 500;
+const SESSION_TTL = 24 * 60 * 60 * 1000;
+
+const sessions = new Map();
+
+// =========================================================
+// GET OR CREATE SESSION
+// =========================================================
+
+function getSession(sessionId) {
+    if (!sessionId) {
+        throw new Error("Session ID is required.");
+    }
+
+    let session = sessions.get(sessionId);
+
+    if (!session) {
+        session = {
+            history: [],
+            lastActive: Date.now()
+        };
+
+        sessions.set(sessionId, session);
+    }
+
+    session.lastActive = Date.now();
+
+    return session;
 }
 
-function saveAll(data) {
-  fs.writeFileSync(FILE, JSON.stringify(data, null, 2));
+// =========================================================
+// GET CONVERSATION HISTORY
+// =========================================================
+
+function getHistory(sessionId) {
+    const session = getSession(sessionId);
+
+    return session.history.map(message => ({
+        role: message.role,
+        content: message.content
+    }));
 }
 
-function validDevice(id) {
-  return typeof id === "string" && /^[A-Za-z0-9_-]{6,64}$/.test(id);
+// =========================================================
+// SAVE CONVERSATION
+// =========================================================
+
+function remember(sessionId, userMessage, assistantReply) {
+    const session = getSession(sessionId);
+
+    session.history.push({
+        role: "user",
+        content: String(userMessage)
+    });
+
+    session.history.push({
+        role: "assistant",
+        content: String(assistantReply)
+    });
+
+    // Keep the newest messages.
+    if (session.history.length > MAX_MESSAGES) {
+        session.history = session.history.slice(
+            -MAX_MESSAGES
+        );
+    }
+
+    session.lastActive = Date.now();
+
+    // Prevent unlimited session growth.
+    if (sessions.size > MAX_SESSIONS) {
+        cleanupExpiredSessions();
+
+        if (sessions.size > MAX_SESSIONS) {
+            const oldestSession = sessions.keys().next().value;
+
+            sessions.delete(oldestSession);
+        }
+    }
 }
 
-function saveMemory(deviceId, content) {
-  if (!validDevice(deviceId)) throw new Error("Invalid device ID");
-  if (typeof content !== "string" || !content.trim() || content.length > 2000) throw new Error("Invalid memory content");
-  const all = loadAll();
-  if (!all[deviceId]) all[deviceId] = [];
-  const mem = { id: Date.now(), content: content.trim(), createdAt: new Date().toISOString() };
-  all[deviceId].push(mem);
-  if (all[deviceId].length > 50) all[deviceId] = all[deviceId].slice(-50);
-  saveAll(all);
-  return mem;
+// =========================================================
+// CLEAR SESSION MEMORY
+// =========================================================
+
+function clearMemory(sessionId) {
+    sessions.delete(sessionId);
 }
 
-function getMemories(deviceId) {
-  const all = loadAll();
-  return all[deviceId] || [];
+// =========================================================
+// REMOVE EXPIRED SESSIONS
+// =========================================================
+
+function cleanupExpiredSessions() {
+    const now = Date.now();
+
+    for (const [sessionId, session] of sessions.entries()) {
+        if (
+            now - session.lastActive >
+            SESSION_TTL
+        ) {
+            sessions.delete(sessionId);
+        }
+    }
 }
 
-function deleteMemory(deviceId, memoryId) {
-  const all = loadAll();
-  if (!all[deviceId]) return false;
-  const before = all[deviceId].length;
-  all[deviceId] = all[deviceId].filter(m => m.id !== memoryId);
-  saveAll(all);
-  return all[deviceId].length !== before;
+// =========================================================
+// MEMORY STATISTICS
+// =========================================================
+
+function getMemoryStats() {
+    return {
+        activeSessions: sessions.size,
+        maxSessions: MAX_SESSIONS,
+        maxMessagesPerSession: MAX_MESSAGES,
+        sessionTTLHours: 24
+    };
 }
 
-function clearMemories(deviceId) {
-  const all = loadAll();
-  all[deviceId] = [];
-  saveAll(all);
-}
+// =========================================================
+// EXPORT MEMORY FUNCTIONS
+// =========================================================
 
-module.exports = { validDevice, saveMemory, getMemories, deleteMemory, clearMemories };
+module.exports = {
+    getHistory,
+    remember,
+    clearMemory,
+    cleanupExpiredSessions,
+    getMemoryStats
+};
+  
