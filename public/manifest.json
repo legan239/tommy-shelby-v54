@@ -1,9 +1,17 @@
+
 {
-  "name": "Tommy Shelby",
-  "short_name": "Tommy",
+  "name": "Tommy Shelby AI V54",
+  "short_name": "Tommy AI",
+  "description": "Tommy Shelby intelligent AI assistant",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0c0c0b",
-  "theme_color": "#100e0a",
-  "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }]
+  "orientation": "portrait",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": []
 }
