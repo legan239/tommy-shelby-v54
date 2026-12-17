@@ -19,7 +19,7 @@ let remembers=[];
 function smartReply(raw){
   const m=raw.toLowerCase().trim();
   // GREETINGS - NOT DUMB
-  if(m.includes('yo')||m==='hi'||m==='hello'||m.includes('sasa')||m.includes('mambo')) return "👑 Sasa King! I am here, sharp and ready. What do you want today — search, plan, calculate, or story?";
+  if(m==='yo'||m.startsWith('yo ')||m.includes(' yo ')||m==='hi'||m==='hello' return "👑 Sasa King! I am here, sharp and ready. What do you want today — search, plan, calculate, or story?";
   if(m.includes('can i ask')||m.includes('i want to ask')||m.includes('naweza kuuliza')) return "✅ Yes King, of course. Ask me anything, I'm ready. Go ahead now.";
   if(m.includes('are you dumb')||m.includes('are you clever')||m.includes('are you smart')||m.includes('you dumb')) return "🔥 I am CLEVER, King — because YOU built me. A dumb AI guesses. I search, I check, I tell truth. Test me: say 'Search Nairobi' or 'Calculate 50+50'.";
   if(m.includes('greeting')||m.includes('greetings')) return "👋 My greeting is simple, King: Hello, my boss. I respect you. What do you want me to do for you?";
