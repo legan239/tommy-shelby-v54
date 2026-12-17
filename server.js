@@ -1,11 +1,12 @@
 
 "use strict";
 
-// ============================================================
-// TOMMY SHELBY AI SERVER V57
-// CONNECTED TO BRAIN V57 + GROQ AI
-// Express API + Chat + Memory + Security + Error Handling
-// ============================================================
+// ======================================================
+// TOMMY SHELBY AI - SERVER V57
+// Express Server | Render | Groq AI | Brain Integration
+// ======================================================
+
+require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
@@ -15,95 +16,117 @@ const TommyBrain = require("./brain");
 
 const app = express();
 
-// ======================== SERVER SETTINGS ===================
-
+const PORT = process.env.PORT || 3000;
+const HOST = "0.0.0.0";
 const VERSION = "57.0.0";
 
-const PORT = Number(process.env.PORT) || 3000;
-
-const HOST = "0.0.0.0";
-
-const MAX_BODY_SIZE = "32kb";
-
-const MAX_REQUESTS = 60;
-
-const RATE_WINDOW = 60 * 1000;
-
-const PUBLIC_DIR = path.join(__dirname, "public");
-
-// ======================== MIDDLEWARE =========================
+// ======================================================
+// SECURITY SETTINGS
+// ======================================================
 
 app.disable("x-powered-by");
-
-app.use(express.json({
-    limit: MAX_BODY_SIZE
-}));
-
-app.use(express.urlencoded({
-    extended: false,
-    limit: MAX_BODY_SIZE
-}));
-
-// ======================== SECURITY HEADERS ==================
 
 app.use((req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "DENY");
     res.setHeader("Referrer-Policy", "no-referrer");
-    res.setHeader("Cache-Control", "no-store");
-
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     next();
 });
 
-// ======================== RATE LIMITING =====================
+// ======================================================
+// REQUEST PARSING
+// ======================================================
 
-const requestCounts = new Map();
+app.use(express.json({
+    limit: "32kb"
+}));
+
+app.use(express.urlencoded({
+    extended: false,
+    limit: "32kb"
+}));
+
+// ======================================================
+// BASIC RATE LIMITING
+// ======================================================
+
+const requestLimits = new Map();
+
+const RATE_LIMIT = 60;
+const RATE_WINDOW = 60 * 1000;
 
 app.use((req, res, next) => {
-    const ip =
-        req.ip ||
-        req.socket.remoteAddress ||
-        "unknown";
-
+    const ip = req.ip || req.socket.remoteAddress || "unknown";
     const now = Date.now();
 
-    let record = requestCounts.get(ip);
+    let entry = requestLimits.get(ip);
 
-    if (!record || now - record.start > RATE_WINDOW) {
-        record = {
+    if (!entry || now - entry.start > RATE_WINDOW) {
+        entry = {
             start: now,
             count: 0
         };
+
+        requestLimits.set(ip, entry);
     }
 
-    record.count++;
+    entry.count++;
 
-    requestCounts.set(ip, record);
-
-    if (record.count > MAX_REQUESTS) {
+    if (entry.count > RATE_LIMIT) {
         return res.status(429).json({
             success: false,
-            error: "Too many requests. Please wait."
+            error: "Too many requests. Please wait a moment."
         });
     }
 
     next();
 });
 
-// ======================== BRAIN STATUS ======================
+// ======================================================
+// STATIC WEBSITE
+// ======================================================
 
-function brainStatus() {
-    if (typeof TommyBrain.getStatus === "function") {
-        return TommyBrain.getStatus();
-    }
+const PUBLIC_DIR = path.join(__dirname, "public");
 
-    return {
-        version: "57.0.0",
-        connected: Boolean(process.env.GROQ_API_KEY)
-    };
-}
+app.use(express.static(PUBLIC_DIR));
 
-// ======================== USER ID ===========================
+app.get("/", (req, res) => {
+    res.sendFile(
+        path.join(PUBLIC_DIR, "index.html"),
+        (error) => {
+            if (error && !res.headersSent) {
+                res.status(200).send(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport"
+                              content="width=device-width, initial-scale=1">
+                        <title>Tommy Shelby AI</title>
+                    </head>
+                    <body style="
+                        background:#111;
+                        color:#c49a48;
+                        font-family:Arial;
+                        text-align:center;
+                        padding:50px;
+                    ">
+                        <h1>TOMMY SHELBY AI</h1>
+                        <p>Version ${VERSION}</p>
+                        <p>Server is running.</p>
+                        <p>Upload your public/index.html to enable chat.</p>
+                    </body>
+                    </html>
+                `);
+            }
+        }
+    );
+});
+
+// ======================================================
+// USER ID
+// ======================================================
 
 function getUserId(req) {
     let userId =
@@ -112,73 +135,96 @@ function getUserId(req) {
         req.headers["x-user-id"];
 
     if (typeof userId !== "string") {
-        userId = "default";
+        userId = "";
     }
 
     userId = userId.trim();
 
-    if (!userId) {
-        userId = "default";
-    }
-
-    // Prevent excessively long IDs
-
-    if (userId.length > 128) {
-        userId = userId.slice(0, 128);
+    if (!userId || userId.length > 100) {
+        userId = crypto.randomUUID();
     }
 
     return userId;
 }
 
-// ======================== HEALTH CHECK ======================
+// ======================================================
+// BRAIN STATUS
+// ======================================================
+
+function getBrainStatus() {
+    try {
+        if (typeof TommyBrain.getStatus === "function") {
+            return TommyBrain.getStatus();
+        }
+
+        if (typeof TommyBrain.status === "function") {
+            return TommyBrain.status();
+        }
+
+        return {
+            connected: Boolean(process.env.GROQ_API_KEY),
+            version: VERSION
+        };
+    } catch (error) {
+        return {
+            connected: false,
+            error: error.message
+        };
+    }
+}
+
+// ======================================================
+// HEALTH CHECK
+// ======================================================
 
 app.get("/health", (req, res) => {
     res.json({
         success: true,
-        server: "Tommy Shelby AI",
-        version: VERSION,
         status: "online",
-        brain: brainStatus(),
+        service: "Tommy Shelby AI",
+        version: VERSION,
+        brain: getBrainStatus(),
         timestamp: new Date().toISOString()
     });
 });
 
-// ======================== ROOT ==============================
-
-app.get("/", (req, res) => {
-    const indexFile = path.join(PUBLIC_DIR, "index.html");
-
-    res.sendFile(indexFile, (err) => {
-        if (err && !res.headersSent) {
-            res.status(200).send(`
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>Tommy Shelby AI V57</title>
-                    <meta name="viewport"
-                    content="width=device-width, initial-scale=1">
-                </head>
-                <body>
-                    <h1>Tommy Shelby AI V57</h1>
-                    <p>Server is online.</p>
-                    <p>AI Brain: ${brainStatus().connected
-                        ? "Configured"
-                        : "Missing API Key"}</p>
-                    <a href="/health">Check Server Health</a>
-                </body>
-                </html>
-            `);
-        }
+app.get("/api/health", (req, res) => {
+    res.json({
+        success: true,
+        status: "online",
+        version: VERSION,
+        brain: getBrainStatus()
     });
 });
 
-// ======================== PUBLIC FILES ======================
+// ======================================================
+// BRAIN INFORMATION
+// ======================================================
 
-app.use(express.static(PUBLIC_DIR));
+app.get("/brain", (req, res) => {
+    res.json({
+        success: true,
+        name: "Tommy Shelby AI",
+        version: VERSION,
+        engine: "Groq AI",
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+        brain: getBrainStatus()
+    });
+});
 
-// ======================== CHAT ENGINE =======================
+app.get("/api/brain", (req, res) => {
+    res.json({
+        success: true,
+        version: VERSION,
+        brain: getBrainStatus()
+    });
+});
 
-async function handleChat(req, res) {
+// ======================================================
+// CHAT HANDLER
+// ======================================================
+
+async function chatHandler(req, res) {
     try {
         const message =
             req.body?.message ||
@@ -187,98 +233,143 @@ async function handleChat(req, res) {
 
         const userId = getUserId(req);
 
-        // Validate message
+        // Validate input
 
         if (typeof message !== "string") {
             return res.status(400).json({
                 success: false,
-                error: "Message must be a string."
+                error: "Please send a text message."
             });
         }
 
-        const validation =
-            TommyBrain.validateMessage(message);
+        const cleanMessage = message.trim();
 
-        if (!validation.valid) {
+        if (!cleanMessage) {
             return res.status(400).json({
                 success: false,
-                error: validation.error
+                error: "Message cannot be empty."
             });
         }
 
-        // Check AI configuration
+        if (cleanMessage.length > 12000) {
+            return res.status(413).json({
+                success: false,
+                error: "Message is too long. Maximum 12000 characters."
+            });
+        }
 
-        const status = brainStatus();
+        // Validate using brain.js
 
-        if (status.connected === false) {
+        if (typeof TommyBrain.validateMessage === "function") {
+            const validation =
+                TommyBrain.validateMessage(cleanMessage);
+
+            if (validation === false) {
+                return res.status(400).json({
+                    success: false,
+                    error: "Message rejected by brain validation."
+                });
+            }
+
+            if (validation && validation.valid === false) {
+                return res.status(400).json({
+                    success: false,
+                    error: validation.error ||
+                        "Invalid message."
+                });
+            }
+        }
+
+        // AI brain must be available
+
+        const status = getBrainStatus();
+
+        if (status && status.connected === false) {
             return res.status(503).json({
                 success: false,
-                error: "AI engine is not configured.",
-                version: VERSION
+                error: "AI brain is not connected.",
+                brain: status
             });
         }
 
-        // Generate actual AI response
+        // Execute AI reasoning through brain.js
+
+        if (typeof TommyBrain.getReply !== "function") {
+            throw new Error(
+                "brain.js is missing the getReply() function."
+            );
+        }
 
         const reply = await TommyBrain.getReply(
-            validation.message,
+            cleanMessage,
             userId
         );
 
-        if (typeof reply !== "string" || !reply.trim()) {
-            throw new Error("Brain returned an empty response.");
+        if (!reply || typeof reply !== "string") {
+            throw new Error(
+                "AI brain returned an empty or invalid response."
+            );
         }
 
-        // Return response to application
+        // Return response to frontend
 
-        return res.status(200).json({
+        return res.json({
             success: true,
             reply: reply,
             response: reply,
+            message: reply,
             userId: userId,
             version: VERSION
         });
 
     } catch (error) {
-        console.error("========== TOMMY SERVER V57 ERROR ==========");
+        console.error("========== TOMMY BRAIN V57 ERROR ==========");
         console.error("Message:", error.message);
-        console.error("============================================");
+        console.error("Status:", error.status || "unknown");
+        console.error("Code:", error.code || "unknown");
+        console.error("==========================================");
 
-        if (!res.headersSent) {
-            return res.status(500).json({
-                success: false,
-                error: "Tommy encountered a server error.",
-                version: VERSION
-            });
-        }
+        return res.status(500).json({
+            success: false,
+            error: "AI processing error occurred. Please try again.",
+            version: VERSION
+        });
     }
 }
 
-// ======================== CHAT ROUTES =======================
+// ======================================================
+// CHAT ROUTES
+// ======================================================
 
-app.post("/chat", handleChat);
+app.post("/chat", chatHandler);
 
-app.post("/api/chat", handleChat);
+app.post("/api/chat", chatHandler);
 
-app.post("/message", handleChat);
+app.post("/message", chatHandler);
 
-// ======================== MEMORY ============================
+app.post("/api/message", chatHandler);
+
+// ======================================================
+// MEMORY ROUTES
+// ======================================================
 
 app.get("/memory", (req, res) => {
     try {
         const userId =
-            String(req.query.userId || "default");
+            req.query.userId ||
+            req.query.user_id ||
+            "default";
 
-        if (typeof TommyBrain.getMemory !== "function") {
-            return res.status(501).json({
-                success: false,
-                error: "Memory is unavailable."
-            });
+        let memory = null;
+
+        if (typeof TommyBrain.getMemory === "function") {
+            memory = TommyBrain.getMemory(userId);
         }
 
         return res.json({
             success: true,
-            memory: TommyBrain.getMemory(userId)
+            userId: userId,
+            memory: memory || {}
         });
 
     } catch (error) {
@@ -286,23 +377,30 @@ app.get("/memory", (req, res) => {
 
         return res.status(500).json({
             success: false,
-            error: "Unable to read memory."
+            error: "Unable to retrieve memory."
         });
     }
 });
 
-// ======================== CLEAR MEMORY =======================
+// Clear memory
 
 app.post("/clear-memory", (req, res) => {
     try {
         const userId = getUserId(req);
 
+        if (typeof TommyBrain.clearMemory !== "function") {
+            return res.status(501).json({
+                success: false,
+                error: "Memory clearing is not supported by brain.js."
+            });
+        }
+
         TommyBrain.clearMemory(userId);
 
         return res.json({
             success: true,
-            reply: "Memory cleared.",
-            version: VERSION
+            message: "Memory cleared.",
+            userId: userId
         });
 
     } catch (error) {
@@ -315,38 +413,53 @@ app.post("/clear-memory", (req, res) => {
     }
 });
 
-// ======================== SAVE MEMORY ========================
+app.post("/api/memory/clear", (req, res) => {
+    req.url = "/clear-memory";
+    return app.handle(req, res);
+});
+
+// Remember a fact
 
 app.post("/remember", (req, res) => {
     try {
         const userId = getUserId(req);
 
-        const fact = req.body?.fact;
+        const fact =
+            req.body?.fact ||
+            req.body?.memory ||
+            req.body?.text;
 
         if (typeof fact !== "string" || !fact.trim()) {
             return res.status(400).json({
                 success: false,
-                error: "Provide a memory fact."
+                error: "Please provide a memory."
+            });
+        }
+
+        if (fact.length > 2000) {
+            return res.status(413).json({
+                success: false,
+                error: "Memory is too long."
             });
         }
 
         if (typeof TommyBrain.addMemory !== "function") {
             return res.status(501).json({
                 success: false,
-                error: "Memory saving is unavailable."
+                error: "Memory storage is not supported by brain.js."
             });
         }
 
-        TommyBrain.addMemory(userId, fact);
+        TommyBrain.addMemory(userId, fact.trim());
 
         return res.json({
             success: true,
-            reply: "Memory saved.",
-            version: VERSION
+            message: "Memory saved.",
+            userId: userId
         });
 
     } catch (error) {
-        console.error("Save memory error:", error.message);
+        console.error("Remember error:", error.message);
 
         return res.status(500).json({
             success: false,
@@ -355,77 +468,60 @@ app.post("/remember", (req, res) => {
     }
 });
 
-// ======================== BRAIN INFO ========================
-
-app.get("/brain", (req, res) => {
-    res.json({
-        success: true,
-        brain: brainStatus(),
-        serverVersion: VERSION
-    });
-});
-
-// ======================== 404 ================================
+// ======================================================
+// 404 HANDLER
+// ======================================================
 
 app.use((req, res) => {
     res.status(404).json({
         success: false,
-        error: "Route not found.",
+        error: "Endpoint not found.",
         path: req.path
     });
 });
 
-// ======================== ERROR HANDLER =====================
+// ======================================================
+// GLOBAL ERROR HANDLER
+// ======================================================
 
 app.use((error, req, res, next) => {
-    console.error("SERVER ERROR:", error.message);
+    console.error("========== SERVER ERROR ==========");
+    console.error(error.message);
+    console.error("=================================");
 
     if (res.headersSent) {
         return next(error);
     }
 
-    if (error.type === "entity.parse.failed") {
-        return res.status(400).json({
-            success: false,
-            error: "Invalid JSON request."
-        });
-    }
-
-    if (error.type === "entity.too.large") {
-        return res.status(413).json({
-            success: false,
-            error: "Request body is too large."
-        });
-    }
-
-    return res.status(500).json({
+    res.status(error.status || 500).json({
         success: false,
         error: "Internal server error."
     });
 });
 
-// ======================== START SERVER =======================
+// ======================================================
+// START SERVER
+// ======================================================
 
 const server = app.listen(PORT, HOST, () => {
-    console.log("============================================");
-    console.log(" TOMMY SHELBY AI SERVER V57");
-    console.log("============================================");
-    console.log("Port:", PORT);
+    console.log("======================================");
+    console.log("      TOMMY SHELBY AI SERVER");
+    console.log("======================================");
+    console.log("Version:", VERSION);
+    console.log("Status: ONLINE");
     console.log("Host:", HOST);
-    console.log("Brain:", VERSION);
-    console.log("Model:", brainStatus().model || "Configured");
-    console.log("Groq:", brainStatus().connected
-        ? "CONNECTED"
-        : "MISSING API KEY");
-    console.log("Chat endpoint: /chat");
-    console.log("Health endpoint: /health");
-    console.log("============================================");
+    console.log("Port:", PORT);
+    console.log("Model:", process.env.GROQ_MODEL || "openai/gpt-oss-120b");
+    console.log("Groq API Key:", process.env.GROQ_API_KEY ? "SET" : "MISSING");
+    console.log("======================================");
 });
 
-// ======================== GRACEFUL SHUTDOWN =================
+// ======================================================
+// GRACEFUL SHUTDOWN
+// ======================================================
 
 function shutdown() {
-    console.log("Tommy AI server shutting down...");
+    console.log("Tommy Shelby AI shutting down...");
 
     server.close(() => {
         console.log("Server stopped.");
@@ -440,7 +536,9 @@ function shutdown() {
 process.on("SIGTERM", shutdown);
 process.on("SIGINT", shutdown);
 
-// ======================== EXPORT =============================
+// ======================================================
+// EXPORT
+// ======================================================
 
 module.exports = app;
-        
+            
