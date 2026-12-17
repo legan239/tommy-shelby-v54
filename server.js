@@ -119,7 +119,16 @@ async function brainV8(message){
       const short = found.text.length > 500 ? found.text.slice(0,500)+"..." : found.text;
       return `🔥 CORRECT ANSWER • ${safeText(found.title).toUpperCase()}\n\n${safeText(short)}\n\n📚 Source: ${found.source}\n💡 Want simpler or deeper, King?`;
     }
-
+    // === FIX V9 - ASK PERMISSION ===
+    if(m.includes('can i ask') || m.includes('can i ask you') || m.includes('i want to ask') || m.includes('may i ask') || m.includes('can i ask you a question') || m.includes('naweza kuuliza') || m.includes('nina swali')){
+      return lang==='sw' ? "✅ Ndiyo King, uliza chochote. Niko tayari. Uliza sasa — nitajibu sahihi." : "✅ Yes King, of course. Ask me anything, I'm ready. Go ahead — ask me now, I will answer you correctly.";
+    }
+    if(m.includes('are you there') || m.includes('uko hapo') || m.includes('are you ready')){
+      return "✅ I am here, King. 100% ready. Ask me anything.";
+    }
+    if(m.includes('ok') && m.length < 5 || m === 'okay' || m === 'sawa' || m === 'poa'){
+      return "✅ Sawa King. Niko hapa. Uliza sasa.";
+  }
     // === 4. HONEST + OBEY - Never says "I can't", always tries ===
     return lang==='sw'
       ? `✅ Nimekusikia, King.\n\nUmesema: "${safeText(raw)}"\n\nNiambie unataka nifanye nini hasa na hii — Nitafute? Niandike? Nihesabu? Nipange? Nitafanya.`
