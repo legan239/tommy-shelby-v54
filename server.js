@@ -128,7 +128,24 @@ async function brainV8(message){
     }
     if(m.includes('ok') && m.length < 5 || m === 'okay' || m === 'sawa' || m === 'poa'){
       return "✅ Sawa King. Niko hapa. Uliza sasa.";
-  }
+  }    // === FIX V9 - MEANING + CLEVER ===
+    if(m.includes('are you dumb') || m.includes('are you clever') || m.includes('are you smart') || m.includes('are you stupid')){
+      return "🔥 I am CLEVER, King — because YOU built me.\n\nA dumb AI guesses. A clever AI searches, checks, and tells you the truth. That is what I do.\n\nTest me: Say 'Search Nairobi' or 'Calculate 50+50' and watch.";
+    }
+    if(m.includes('meaning') || m.includes('maana')){
+      // "Tell me the meaning" without a word = ask which word
+      // "Tell me the meaning of love" = search meaning of love
+      let word = raw.replace(/tell me the meaning of|tell me the meaning|meaning of|maana ya|maana/i,'').trim();
+      if(!word || word.length < 2){
+        return "✅ Sawa King, meaning ya nini?\n\nNiambie neno — kama 'Tell me the meaning of Love' — nitakupa maana sahihi haraka.";
+      }
+      const found2 = await searchCorrect(word);
+      if(found2) return `🔥 MEANING • ${word.toUpperCase()}\n\n${safeText(found2.text.length > 400 ? found2.text.slice(0,400)+"..." : found2.text)}\n\n📚 Source: ${found2.source}`;
+      return `✅ Meaning ya "${safeText(word)}" — Niambie neno moja tu, nitakutafutia maana sahihi.`;
+    }
+    if(m.includes('can i ask') || m.includes('i want to ask') || m.includes('naweza kuuliza')){
+      return "✅ Yes King, of course. Ask me anything, I'm ready. Go ahead now.";
+    }
     // === 4. HONEST + OBEY - Never says "I can't", always tries ===
     return lang==='sw'
       ? `✅ Nimekusikia, King.\n\nUmesema: "${safeText(raw)}"\n\nNiambie unataka nifanye nini hasa na hii — Nitafute? Niandike? Nihesabu? Nipange? Nitafanya.`
