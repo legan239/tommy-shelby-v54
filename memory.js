@@ -305,4 +305,3 @@ module.exports = {
     clear,
     status
 };
-     
