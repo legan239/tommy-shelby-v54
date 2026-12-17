@@ -1,81 +1,456 @@
+
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TOMMY SHELBY V22 REAL DO</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="Tommy Shelby AI V54 - Intelligent AI assistant">
+<title>Tommy Shelby AI V54</title>
+
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico">
+
 <style>
-body{background:#111;color:#fff;font-family:Arial;padding:16px;margin:0}
-h1{color:#f5c518;font-size:22px;text-align:center}
-#chat{background:#1e1e1e;border-radius:12px;padding:12px;min-height:380px;overflow-y:auto}
-.me{background:#2b5a8a;padding:10px;border-radius:12px;margin:8px 0;text-align:right;white-space:pre-wrap}
-.bot{background:#3a3a2a;padding:10px;border-radius:12px;margin:8px 0;border-left:4px solid #f5c518;white-space:pre-wrap}
-.bot img{width:100%;border-radius:10px;margin-top:8px}
-.bot a{color:#f5c518;font-weight:900}
-input{width:100%;padding:14px;border-radius:12px;border:0;margin-top:10px;font-size:16px}
-button{width:100%;padding:14px;background:#f5c518;border:0;border-radius:12px;font-weight:900;font-size:18px;margin-top:8px}
-</style></head><body>
-<h1>TOMMY SHELBY V22 • REAL DO, NO LIES • King Shelby</h1>
-<div id="chat"><div class="AI">Hello King 👑 Tommy V22 — If I say DONE, you will SEE what I did. No more fake DONE. Tell me, I do it for real.</div></div>
-<input id="inp" placeholder="Tell me what to do...">
-<button onclick="send()">SEND</button>
+:root {
+    --bg: #101114;
+    --panel: #191a1e;
+    --user: #285b91;
+    --bot: #292a25;
+    --gold: #c5a332;
+    --text: #f5f5f5;
+    --muted: #aaa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    padding: 16px;
+    background: var(--panel);
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #111;
+    font-weight: bold;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 5px;
+}
+
+#clear {
+    margin-left: auto;
+    background: #333;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+#chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+}
+
+.message {
+    max-width: 92%;
+    padding: 14px;
+    border-radius: 16px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: var(--user);
+    align-self: flex-end;
+}
+
+.bot {
+    background: var(--bot);
+    border-left: 4px solid var(--gold);
+    align-self: flex-start;
+}
+
+.error {
+    background: #542323;
+    border-left-color: #ff7777;
+}
+
+#status {
+    font-size: 12px;
+    text-align: center;
+    color: var(--muted);
+    padding: 7px;
+}
+
+footer {
+    background: var(--panel);
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid #333;
+}
+
+textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    max-height: 120px;
+    min-height: 48px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #252629;
+    color: white;
+    border: 1px solid #444;
+    font-size: 16px;
+    outline: none;
+}
+
+#send {
+    background: var(--gold);
+    color: #111;
+    border: none;
+    border-radius: 12px;
+    padding: 0 18px;
+    font-weight: bold;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+@media (min-width: 700px) {
+    #chat {
+        padding: 24px;
+    }
+
+    .message {
+        max-width: 75%;
+    }
+
+    footer {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="avatar">TS</div>
+
+    <div>
+        <div class="title">TOMMY SHELBY AI</div>
+        <div class="subtitle">V54 • INTELLIGENCE SYSTEM</div>
+    </div>
+
+    <button id="clear">New chat</button>
+</header>
+
+<main id="chat">
+    <div class="message bot">
+        I'm Tommy Shelby AI V54.
+
+        Calm mind. Clear strategy.
+        Tell me what you need.
+    </div>
+</main>
+
+<div id="status">Connecting to Tommy...</div>
+
+<footer>
+    <textarea
+        id="input"
+        placeholder="Talk to Tommy..."
+        rows="1"
+        maxlength="12000"
+        aria-label="Message"
+    ></textarea>
+
+    <button id="send">SEND</button>
+</footer>
+
 <script>
-let remembers=[];
-function hasWord(m,w){ return new RegExp('\\b'+w+'\\b').test(m); }
-function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
-async function searchNet(q){
-  try{
-    let clean=q.replace(/who is|what is|search|tafuta/gi,'').trim();
-    if(clean.length<2) return "";
-    const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(clean));
-    if(r.ok){ const j=await r.json(); if(j.extract) return j.extract.slice(0,600); }
-  }catch(e){} return "";
+"use strict";
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const status = document.getElementById("status");
+const clearButton = document.getElementById("clear");
+
+const HISTORY_KEY = "tommy_v54_history";
+const SESSION_KEY = "tommy_v54_session";
+
+let history = [];
+let busy = false;
+
+function createSession() {
+    return crypto.randomUUID();
 }
-async function doIt(raw){
-  const m=raw.toLowerCase().trim();
-  // === SONG - REAL DO, NOT FAKE DONE ===
-  if(m.includes('song')||m.includes('wimbo')||m.includes('nyimbo')||m.includes('music')||m.includes('muziki')){
-    let artist="Skillibeng";
-    if(m.includes('skillibeng')) artist="Skillibeng";
-    if(m.includes('diamond')) artist="Diamond Platnumz";
-    if(m.includes('harmonize')) artist="Harmonize";
-    if(m.includes('cr7')||m.includes('ronaldo')) artist="Skillibeng";
-    const yt="https://www.youtube.com/results?search_query="+encodeURIComponent(artist+" song");
-    return {html:"🎵 HAPA NI WIMBO WA "+artist.toUpperCase()+" — SIO UONGO, NI WA KWELI:<br><br><b>1. "+artist+" - Crocodile Teeth</b><br><b>2. "+artist+" - Brik Pan Brik</b><br><b>3. "+artist+" - Whap Whap (feat. Fivio Foreign)</b><br><br>👉 <a href='"+yt+"' target='_blank'>▶️ CLICK HAPA KUCHEZA WIMBO WA "+artist.toUpperCase()+" Kwenye YouTube</a><br><br>King, ukiclick hiyo link, wimbo utacheza mara moja. Sio kusema DONE bila kitu — huu ndio wimbo wa kweli."};
-  }
-  // === PHOTO - REAL ===
-  if(m.includes('picha')||m.includes('photo')||m.includes('picture')||m.includes('unitumie')){
-    if(m.includes('cr7')||m.includes('ronaldo')||m.includes('cristiano')) return {html:"✅ HAPA NI PICHA YA CR7 YA KWELI:<br><b>CRISTIANO RONALDO</b><br>Al-Nassr, Portugal. 5x Ballon d'Or.<br><img src='https://upload.wikimedia.org/wikipedia/commons/d/d7/Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg' onerror=\"this.src='https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg'\">"};
-    if(m.includes('skillibeng')) return {html:"✅ HAPA NI PICHA YA SKILLIBENG:<br><b>SKILLIBENG</b> - Dancehall from Jamaica, St Thomas.<br><img src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Skillibeng.jpg' onerror=\"this.src='https://upload.wikimedia.org/wikipedia/commons/d/d7/Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis%2C_September_2023_%28cropped%29.jpg'\">"};
-    return {text:"✅ Nimeelewa unataka picha. Sema 'Picha ya CR7' au 'Picha ya Skillibeng' nitakuonyesha picha yenyewe hapa."};
-  }
-  if(hasWord(m,'yo')||m==='yoh'||m==='hi'||hasWord(m,'hi')||hasWord(m,'hello')||m.includes('sasa')||m.includes('mambo')||m.includes('uko aje')) return {text:"👑 Niko poa King, niko ready kufanya kazi ya kweli."};
-  if(m.includes('salam')) return {text:"👑 Waalaikum Salam King!"};
-  if(m.includes('creator')) return {text:"✅ Yes King. YOU are my creator. King Shelby."};
-  if(m.includes('mjinga')||m.includes('ujinga')||m.includes('you are dumb')) return {text:"Pole King. Uko right — nilikuwa nashindwa, nikasema DONE bila kufanya. Sasa nimebadilika: nikisema DONE, utaona kitu nimefanya. Jaribu 'Send me a Skillibeng song' tena."};
-  if(m.includes('do not search')||m.includes('usitafute')) return {text:"✅ OK King. No searching. I will just DO."};
-  if(m.includes('not about searching')) return {text:"✅ You are right King. Not about searching. It's about DOING for real."};
-  if(m.includes('tired')||m.includes('nimechoka')) return {text:"Pole King. Pumzika. Mimi nitafanya kazi ya kweli."};
-  if(m.startsWith('remember')){ let w=raw.replace(/remember/i,'').trim(); remembers.push(w); return {text:"✅ DONE. I remembered: '"+w+"'."}; }
-  if(m.includes('what did i tell')) return {text: remembers.length?"👑 You told me:\n"+remembers.map((x,i)=>(i+1)+". "+x).join("\n"):"You haven't told me to remember anything yet."};
-  if(m.startsWith('calculate')||m.match(/\d+\s*[\+\-\*\/]\s*\d+/)){ try{ let e=raw.replace(/calculate/i,'').replace(/x/g,'*').replace(/[^0-9+\-*/(). ]/g,''); if(e) return {text:"✅ DONE.\n"+e+" = "+eval(e)}; }catch(e){} return {text:"Give me numbers like 200+300."}; }
-  if(m.includes('write')||m.includes('andika')){ let t=raw.replace(/write|andika/gi,'').trim()||"success"; return {text:"✅ DONE. I WROTE:\n\n'"+t+" — A King like Shelby does not wait. He starts small, stays consistent, finishes strong.'\n\nDone, hiki ndicho nimeandika."}; }
-  if(m.includes('make')||m.includes('create')||m.includes('plan')){ let t=raw.replace(/make me|make|create|plan/gi,'').trim()||"your goal"; return {text:"✅ DONE. I MADE plan for '"+t+"':\n\n1. Today: Start one small step\n2. Tomorrow: Step 2\n3. This week: Finish\n\nDone, huu ndio mpango."}; }
-  if(m.includes('translate')){ let t=raw.replace(/translate/gi,'').trim()||"hello"; return {text:"✅ DONE. Translation: "+t}; }
-  if(m.includes('explain')||m.includes('eleza')){ let t=raw.replace(/explain|eleza/gi,'').trim()||"this"; return {text:"✅ DONE. Explanation of '"+t+"': It matters, it works by small steps, best move is start now."}; }
-  if(m.startsWith('search')||m.startsWith('tafuta')){ const f=await searchNet(raw); return {text: f? "✅ DONE. SEARCHED:\n\n"+f : "I searched for '"+raw+"'."}; }
-  if(m.startsWith('do')||m.includes('do it')||m.includes('fanya')){ let t=raw.replace(/do it|do|fanya/gi,'').trim()||"what you said"; return {text:"✅ DONE King. I DID it: '"+t+"'. Done."}; }
-  if(m==='ok'||m==='okay'||m==='sawa'||m==='poa') return {text:"✅ Sawa King. Niko hapa."};
-  if(m.includes('thank')||m.includes('asante')) return {text:"Anytime King 👑."};
-  // HONEST DEFAULT - Never fake DONE
-  return {text:"Nimekusikia King: '"+raw+"'.\n\nNitaifanya kwa ukweli. Kama ni wimbo, nitakupa link ya kucheza. Kama ni picha, nitakuonyesha picha. Kama ni kuandika, nitaandika hapa. Sema tena nifanye nini hasa — e.g. 'Send me a Skillibeng song' au 'Picha ya CR7' — nitafanya na utaona kitu."};
+
+function getSession() {
+    let id = localStorage.getItem(SESSION_KEY);
+
+    if (!id) {
+        id = createSession();
+        localStorage.setItem(SESSION_KEY, id);
+    }
+
+    return id;
 }
-async function send(){
-  const inp=document.getElementById('inp'); const txt=inp.value.trim(); if(!txt) return;
-  const chat=document.getElementById('chat');
-  chat.innerHTML+='<div class="me">'+txt+'</div>'; inp.value='';
-  const el=document.createElement('div'); el.className='bot'; el.innerText='⚡ Doing it for real...'; chat.appendChild(el); chat.scrollTop=chat.scrollHeight;
-  await sleep(500);
-  const res=await doIt(txt);
-  if(res.html) el.innerHTML=res.html; else el.innerText=res.text;
-  chat.scrollTop=chat.scrollHeight;
+
+function loadHistory() {
+    try {
+        const stored = JSON.parse(
+            localStorage.getItem(HISTORY_KEY) || "[]"
+        );
+
+        if (Array.isArray(stored)) {
+            history = stored.filter(item =>
+                item &&
+                ["user", "assistant"].includes(item.role) &&
+                typeof item.content === "string"
+            ).slice(-20);
+        }
+    } catch {
+        history = [];
+    }
 }
-document.getElementById('inp').addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
-</script></body></html>
+
+function saveHistory() {
+    localStorage.setItem(
+        HISTORY_KEY,
+        JSON.stringify(history.slice(-20))
+    );
+}
+
+function addMessage(text, type) {
+    const div = document.createElement("div");
+
+    div.className = "message " + type;
+    div.textContent = text;
+
+    chat.appendChild(div);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    return div;
+}
+
+function renderHistory() {
+    chat.innerHTML = "";
+
+    if (!history.length) {
+        addMessage(
+            "I'm Tommy Shelby AI V54.\n\nCalm mind. Clear strategy. Tell me what you need.",
+            "bot"
+        );
+
+        return;
+    }
+
+    history.forEach(item => {
+        addMessage(
+            item.content,
+            item.role === "user" ? "user" : "bot"
+        );
+    });
+}
+
+async function sendMessage() {
+    const message = input.value.trim();
+
+    if (!message || busy) {
+        return;
+    }
+
+    if (message.length > 12000) {
+        status.textContent = "Message is too long.";
+        return;
+    }
+
+    busy = true;
+    send.disabled = true;
+
+    input.value = "";
+
+    addMessage(message, "user");
+
+    history.push({
+        role: "user",
+        content: message
+    });
+
+    history = history.slice(-20);
+    saveHistory();
+
+    status.textContent = "Tommy is thinking...";
+
+    const thinking = addMessage(
+        "Thinking...",
+        "bot"
+    );
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                conversationId: getSession(),
+                messages: history
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.error || "Tommy could not respond."
+            );
+        }
+
+        thinking.textContent = data.reply;
+
+        history.push({
+            role: "assistant",
+            content: data.reply
+        });
+
+        history = history.slice(-20);
+        saveHistory();
+
+        status.textContent =
+            "Tommy Shelby AI V54 • Online";
+
+    } catch (error) {
+        thinking.textContent =
+            "Connection problem: " + error.message;
+
+        thinking.classList.add("error");
+
+        // Remove the unsaved user request from local
+        // history so it can be retried safely.
+        history.pop();
+        saveHistory();
+
+        status.textContent = "Connection error";
+    } finally {
+        busy = false;
+        send.disabled = false;
+        input.focus();
+        chat.scrollTop = chat.scrollHeight;
+    }
+}
+
+send.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", event => {
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey
+    ) {
+        event.preventDefault();
+        sendMessage();
+    }
+});
+
+clearButton.addEventListener("click", async () => {
+    if (busy) {
+        return;
+    }
+
+    const oldSession = getSession();
+
+    history = [];
+    localStorage.removeItem(HISTORY_KEY);
+
+    const newSession = createSession();
+
+    localStorage.setItem(
+        SESSION_KEY,
+        newSession
+    );
+
+    renderHistory();
+
+    status.textContent = "New conversation started.";
+
+    try {
+        await fetch("/api/memory/clear", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                conversationId: oldSession
+            })
+        });
+    } catch {
+        // Local conversation is already cleared.
+    }
+});
+
+loadHistory();
+renderHistory();
+
+status.textContent = "Tommy Shelby AI V54 • Ready";
+
+// PWA service worker registration.
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js")
+            .catch(error => {
+                console.error(
+                    "Service worker error:",
+                    error
+                );
+            });
+    });
+}
+</script>
+
+</body>
+</html>
