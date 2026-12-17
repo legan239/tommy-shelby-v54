@@ -326,37 +326,40 @@ app.post("/api/chat", async (req, res) => {
             reply: reply
         });
 
-    } catch (error) {
-        console.error(
-            "Tommy AI Error:",
-            error.message
-        );
+     
+} catch (error) {
+    console.error("========== TOMMY AI ERROR ==========");
+    console.error("Message:", error.message);
+    console.error("Status:", error.status);
+    console.error("Code:", error.code);
+    console.error("Type:", error.type);
+    console.error("Name:", error.name);
+    console.error("Request ID:", error.requestID);
+    console.error("====================================");
 
-        if (
-            error.status === 401 ||
-            error.status === 403
-        ) {
-            return res.status(502).json({
-                success: false,
-                error: "AI provider authentication failed. Check the server API key."
-            });
-        }
+    let message = "Tommy AI processing failed.";
 
-        if (
-            error.status === 429
-        ) {
-            return res.status(503).json({
-                success: false,
-                error: "AI provider rate limit or quota reached. Please try again later."
-            });
-        }
-
-        return res.status(500).json({
-            success: false,
-            error: "Tommy encountered an AI processing error. Check Render logs."
-        });
+    if (error.status === 401) {
+        message = "Invalid AI API key.";
+    } else if (error.status === 429) {
+        message = "AI API quota or rate limit exceeded.";
+    } else if (error.status === 403) {
+        message = "AI provider denied access. Check permissions.";
+    } else if (error.status === 404) {
+        message = "AI model or API endpoint not found.";
+    } else if (
+        error.code === "ETIMEDOUT" ||
+        error.code === "ECONNRESET"
+    ) {
+        message = "AI provider connection timed out.";
     }
-});
+
+    return res.status(500).json({
+        success: false,
+        error: message
+    });
+}
+
 
 // =========================================================
 // MEMORY RESET
